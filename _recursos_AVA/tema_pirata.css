@@ -1,0 +1,114 @@
+/* Tema pirata.ifro — Campus Vilhena (AVA offline)
+   Paleta: Vermelho #DC0000 · Preto #000000 · Branco #FFFFFF · Cinza #554F4F · Vinho #7F1010 */
+:root {
+  --pirata-vermelho: #DC0000;
+  --pirata-preto: #000000;
+  --pirata-branco: #FFFFFF;
+  --pirata-cinza: #554F4F;
+  --pirata-vinho: #7F1010;
+  --pirata-borda: #E7C9C9;
+  --primary: #DC0000;
+  --secondary: #554F4F;
+}
+
+
+/* Barra superior */
+.navbar.fixed-top, nav.navbar {
+  background-color: var(--pirata-branco) !important;
+  border-bottom: 1px solid #EBDCDC;
+  box-shadow: none;
+}
+.navbar .logo { max-height: 44px; width: auto; border-radius: 2px; }
+.navbar-brand { padding: 0 !important; }
+.primary-navigation .navigation .nav-link,
+.navbar .moremenu .nav-link,
+.navbar .moremenu .dropdown-toggle { color: var(--pirata-vermelho) !important; }
+.primary-navigation .navigation .nav-link:hover { color: var(--pirata-vinho) !important; }
+.primary-navigation .navigation .nav-link.active,
+.moremenu .nav-link.active { border-bottom-color: var(--pirata-vermelho) !important; color: var(--pirata-vermelho) !important; }
+.navbar .popover-region-toggle .icon, .navbar .nav-link .icon { color: var(--pirata-cinza); }
+.navbar .count-container { background-color: var(--pirata-vermelho) !important; color: #fff !important; }
+.userinitials, .avatar.current .userinitials {
+  background-color: #FBE3E3 !important;
+  color: var(--pirata-vinho) !important;
+  border: 0;
+}
+
+/* Links e textos */
+a { color: var(--pirata-vermelho); }
+a:hover, a:focus { color: var(--pirata-vinho); }
+.text-primary { color: var(--pirata-vermelho) !important; }
+.text-muted, .text-secondary, .dimmed_text { color: var(--pirata-cinza) !important; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .page-header-headings h1 { color: var(--pirata-preto); }
+
+/* Botões */
+.btn-primary, .btn-primary:not(:disabled):not(.disabled) {
+  background-color: var(--pirata-vermelho); border-color: var(--pirata-vermelho); color: #fff;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active {
+  background-color: var(--pirata-vinho) !important; border-color: var(--pirata-vinho) !important; color: #fff;
+}
+.btn-secondary, .btn-outline-secondary {
+  background-color: var(--pirata-branco); border-color: var(--pirata-borda); color: var(--pirata-preto);
+}
+.btn-secondary:hover, .btn-outline-secondary:hover, .btn-outline-secondary:focus,
+.btn-outline-secondary:not(:disabled):not(.disabled):active, .show > .btn-outline-secondary.dropdown-toggle {
+  background-color: #FCEDED; border-color: var(--pirata-vermelho); color: var(--pirata-vinho);
+}
+.btn-link { color: var(--pirata-vermelho); }
+.btn-icon:hover, .btn-icon:focus { background-color: #FBE3E3; }
+
+/* Campos de formulário */
+.form-control, .custom-select { border-color: var(--pirata-borda); color: var(--pirata-preto); }
+.form-control:focus, .custom-select:focus, .btn:focus, .btn.focus {
+  border-color: var(--pirata-vermelho);
+  box-shadow: 0 0 0 .2rem rgba(220, 0, 0, .2);
+}
+.custom-control-input:checked ~ .custom-control-label::before { background-color: var(--pirata-vermelho); border-color: var(--pirata-vermelho); }
+
+/* Cartões e menus suspensos */
+.card, .dashboard-card { border-color: var(--pirata-borda); }
+.dashboard-card .coursename, .dashboard-card .coursename a, .card .coursename { color: var(--pirata-vermelho); }
+.dashboard-card .coursename:hover { color: var(--pirata-vinho); }
+.icon.fa-star, .fa-star, .coursemenubtn ~ .icon { color: var(--pirata-vermelho); }
+.dropdown-item.active, .dropdown-item:active { background-color: var(--pirata-vermelho); color: #fff; }
+.dropdown-item:hover, .dropdown-item:focus { background-color: #FCEDED; color: var(--pirata-vinho); }
+.page-item.active .page-link { background-color: var(--pirata-vermelho); border-color: var(--pirata-vermelho); }
+.page-link { color: var(--pirata-vermelho); }
+.badge-primary, .bg-primary { background-color: var(--pirata-vermelho) !important; }
+.nav-tabs .nav-link.active { border-bottom-color: var(--pirata-vermelho); color: var(--pirata-preto); }
+.border-primary { border-color: var(--pirata-vermelho) !important; }
+
+/* Gavetas (índice do curso e blocos) */
+.courseindex .courseindex-item.pageitem { background-color: var(--pirata-vermelho); color: #fff; }
+.courseindex .courseindex-item.pageitem a { color: #fff; }
+.courseindex .courseindex-link, .courseindex .courseindex-chevron { color: var(--pirata-preto); }
+.courseindex .courseindex-item:hover .courseindex-link { color: var(--pirata-vermelho); }
+.drawer-toggler .btn, .drawertoggle { color: var(--pirata-cinza); }
+
+/* Rodapé */
+#page-footer, footer#page-footer { background-color: var(--pirata-preto); color: #fff; }
+#page-footer a { color: #fff; }
+.btn-footer-popover { background-color: var(--pirata-vinho); color: #fff; border-color: var(--pirata-vinho); }
+
+/* Barra de progresso */
+.progress-bar { background-color: var(--pirata-vermelho); }
+
+
+/* Grade de cursos: cinco cartões por linha em telas largas */
+@media (min-width: 1200px) {
+  .dashboard-card-deck:not(.fixed-width-cards) .dashboard-card { width: calc(20% - .5rem); }
+}
+.dashboard-card-deck .dashboard-card .dashboard-card-img { height: 6.3rem; }
+
+
+/* Índice do curso: itens em preto, destaque em vermelho */
+.courseindex .courseindex-link, .courseindex .courseindex-section-title a,
+.courseindex .courseindex-chevron { color: var(--pirata-preto) !important; }
+.courseindex .courseindex-item:hover > .courseindex-link,
+.courseindex a.courseindex-link:hover { color: var(--pirata-vermelho) !important; }
+.courseindex .courseindex-item.pageitem a.courseindex-link { color: #fff !important; }
+
+/* Evita o "pulo" de largura dos links ao passar o mouse (negrito do CSS original) */
+a:hover { font-weight: inherit !important; }
+

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boas práticas e padrões de nomenclatura - Procedimentos armazenados</title>
+<style>
+:root{--verde:#009639;--texto:#1d2125;--borda:#dee2e6;--borda2:#ced4da;--azul:#0f6cbf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;font-size:.9375rem;line-height:1.5;color:var(--texto);background:#fff}
+a{color:var(--verde);text-decoration:none}a:hover{text-decoration:underline}
+.navbar{position:sticky;top:0;z-index:10;height:61px;display:flex;align-items:center;gap:24px;padding:0 16px;background:#fff;border-bottom:1px solid var(--borda)}
+.navbar{gap:28px}
+.navbar img{height:52px;display:block}
+.primary-nav{display:flex;align-self:stretch;gap:0;overflow-x:auto;scrollbar-width:none}
+.primary-nav .nav-link{display:flex;align-items:center;padding:0 8px;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+.primary-nav .nav-link:hover{text-decoration:none;background:#f5f5f5}
+.primary-nav .nav-link.active{border-bottom-color:var(--azul)}
+.nb-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nb-icon{position:relative;display:flex}
+.nb-icon .badge{position:absolute;top:-7px;right:-6px;background:#ca3120;color:#fff;font-size:.6rem;line-height:1;padding:2px 3px;border-radius:2px}
+.avatar{width:35px;height:35px;border-radius:50%;background:#e9ecef;color:#1d2125;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.avatar:hover{text-decoration:none}
+.layout{display:flex}
+.drawer{width:285px;flex:0 0 285px;border-right:1px solid var(--borda);height:calc(100vh - 61px);position:sticky;top:61px;overflow-y:auto;padding:12px 8px 24px 4px;background:#f8f9fa}
+.drawer-close{background:none;border:0;font-size:1.15rem;font-weight:700;line-height:1;cursor:pointer;color:#1d2125;padding:10px 12px;margin-bottom:8px}
+.drawer ul{list-style:none;margin:0;padding:0}
+.ci-section{margin-bottom:6px}
+.ci-section summary{list-style:none;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;cursor:pointer}
+.ci-section summary::-webkit-details-marker{display:none}
+.ci-section summary .chevron{width:8px;height:8px;border-width:0 2.5px 2.5px 0;margin:0 6px 4px 2px;flex:0 0 auto}
+.ci-section details:not([open]) summary .chevron{margin-bottom:0}
+.ci-section summary a{color:var(--verde);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-section ul a{display:block;color:var(--verde);padding:9px 10px 9px 42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer a:hover{text-decoration:underline}
+.drawer-open{position:fixed;left:12px;top:73px;z-index:9;width:44px;height:44px;border-radius:50%;border:0;background:#e9ecef;cursor:pointer;font-size:1.1rem;display:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+body.fechado .drawer{display:none}
+body.fechado .drawer-open{display:block}
+main{flex:1;min-width:0}
+.main-inner{max-width:878px;margin:0 auto;padding:24px 8px 64px}
+.page-header h1{font-size:1.71rem;font-weight:700;margin:16px 0 20px}
+.secondary-nav{display:flex;gap:4px;border-bottom:1px solid var(--borda);margin-bottom:24px}
+.secondary-nav a{padding:8px 13px;border-bottom:3px solid transparent}
+.secondary-nav a.active{border-bottom-color:var(--azul)}
+.toolbar{display:flex;justify-content:flex-end;margin:-8px 0 4px}
+.toolbar button{background:none;border:0;color:var(--verde);font:inherit;cursor:pointer;padding:4px}
+.course-section{border-bottom:1px solid var(--borda2);padding:16px 0}
+.course-section summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+.course-section summary::-webkit-details-marker{display:none}
+.course-section h3{font-size:1.516rem;font-weight:700;margin:0}
+.chevron{width:12px;height:12px;border-right:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(45deg);margin:0 4px 6px 4px;transition:transform .15s}
+details:not([open]) .chevron{transform:rotate(-45deg);margin-bottom:0}
+.activities{list-style:none;margin:16px 0 0;padding:0}
+.activity{margin-bottom:12px;scroll-margin-top:72px}
+.course-section{scroll-margin-top:61px}
+.activity-item{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--borda);border-radius:8px;padding:24px}
+.activity-icon{width:50px;height:50px;flex:0 0 50px;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.activity-icon img{width:24px;height:24px;filter:brightness(0) invert(1)}
+.activity-body{display:flex;flex-direction:column;min-width:0}
+.activity-type{font-size:.72rem;text-transform:uppercase;color:#1d2125;letter-spacing:.02em}
+.activity-name{font-size:.9375rem}
+.meta{font-size:.78rem;color:#6a737b;margin-top:2px}
+.activity-desc{margin-top:10px}
+.label-content{padding:4px 0;overflow-x:auto}
+.label-content img{max-width:100%;height:auto}
+.label-content pre{white-space:pre-wrap;background:#f5f5f5;border:1px solid var(--borda);border-radius:6px;padding:10px}
+.label-content table{max-width:100%}
+footer{border-top:1px solid var(--borda);color:#6a737b;font-size:.8rem;padding:16px;text-align:center}
+@media (max-width:900px){.drawer{display:none}}
+@media print{.navbar,.drawer,.toolbar{display:none}details>*{display:block}}
+ .livro{max-width:878px;margin:0 auto;padding:24px 16px 64px} .livro img{max-width:100%;height:auto} .livro table{border-collapse:collapse} .livro td,.livro th{border:1px solid var(--borda);padding:4px 8px}</style>
+</head><body><header class="navbar"><a href="../MeusCursos_offline/index.html"><img src="imagens/img54.png" alt="virtual.ifro – Campus Vilhena"></a><nav class="primary-nav"><a class="nav-link" href="../PaginaInicial_offline/index.html" target="_blank" rel="noopener">Página inicial</a><a class="nav-link" href="../Painel_offline/index.html" target="_blank" rel="noopener">Painel</a><a class="nav-link active" href="../MeusCursos_offline/index.html" >Meus cursos</a><a class="nav-link" href="../PaginaInicial_offline/index.html" target="_blank" rel="noopener">INÍCIO</a><a class="nav-link" href="../MeusCursos_offline/index.html" >MEUS CURSOS</a><a class="nav-link" href="javascript:void(0)" data-sem-copia="1" rel="noopener">IFRO - +IDIOMAS</a><a class="nav-link" href="javascript:void(0)" data-sem-copia="1" rel="noopener">MEU PERFIL</a><a class="nav-link" href="javascript:void(0)" data-sem-copia="1" rel="noopener">MENSAGENS</a><a class="nav-link" href="javascript:void(0)" data-sem-copia="1" rel="noopener">USUÁRIOS</a></nav><div class="nb-right"><a class="nb-icon" href="javascript:void(0)" data-sem-copia="1" rel="noopener" aria-label="Notificações"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d2125" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge">3</span></a><a class="nb-icon" href="javascript:void(0)" data-sem-copia="1" rel="noopener" aria-label="Mensagens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#009639" stroke-width="2.2"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a><a class="avatar" href="javascript:void(0)" data-sem-copia="1" rel="noopener" aria-label="Perfil">VB</a></div></header><div class="livro"><p><a href="index.html">← Voltar ao curso</a></p></div>
+<div class="livro"><div vw="" class="enabled">
+    <div vw-access-button="" class="active"></div>
+    <div vw-plugin-wrapper="">
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  
+  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<div class="toast-wrapper mx-auto py-0 fixed-top" role="status" aria-live="polite"></div>
+
+<div>
+    
+</div>
+
+
+
+
+<div id="page">
+    <section class="embedded-main">
+            <span id="maincontent"></span>
+            <div class="activity-header" data-for="page-activity-header"></div>
+        <div role="main"><div class="book p-4">
+    <div class="text-right"><a onclick="window.print();return false;" class="hidden-print" href="javascript:void(0)" data-sem-copia="1"><img class="icon icon" alt="Imprimir o livro todo" title="Imprimir o livro todo" src="imagens/livro55.svg">Imprimir o livro todo</a></div>
+    <div class="text-center pb-3 book_title"><h1>Boas práticas e padrões de nomenclatura - Procedimentos armazenados</h1></div>
+    <div class="book_info w-100 pt-6 d-inline-block">
+        <div class="w-50 float-left">
+            <table>
+                <tbody><tr>
+                    <td>
+                        Site:
+                    </td>
+                    <td class="pl-3">
+                        <a href="../PaginaInicial_offline/index.html">Ambiente Virtual de Aprendizagem - Vilhena</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Curso:
+                    </td>
+                    <td class="pl-3">
+                        Banco de Dados II
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Livro:
+                    </td>
+                    <td class="pl-3">
+                        Boas práticas e padrões de nomenclatura - Procedimentos armazenados
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+        <div class="w-50 float-left">
+            <table class="float-right">
+                <tbody><tr>
+                    <td>
+                        Impresso por:
+                    </td>
+                    <td class="pl-3">
+                        Vitor Gabriel Martins Blan
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Data:
+                    </td>
+                    <td class="pl-3">
+                        quinta-feira, 12 nov. 2026, 21:32
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+    </div>
+    <div class="w-100 book_description">
+        <div class="py-5">
+            <h2 class="text-center pb-5">Descrição</h2>
+             <p class="book_summary"></p><p></p><p></p><br><p></p><p></p>
+        </div>
+    </div>
+    <div class="w-100">
+        <div class="py-5"><div class="book_toc_numbered"><a name="toc"></a><h2 class="text-center pb-5">Índice</h2><ul><li><a title="1. INTRODUÇÃO" class="font-weight-bold text-decoration-none" href="javascript:void(0)" data-sem-copia="1">1. INTRODUÇÃO</a></li><li><a title="2. REGRAS DE NOMENCLATURA" class="font-weight-bold text-decoration-none" href="javascript:void(0)" data-sem-copia="1">2. REGRAS DE NOMENCLATURA</a><ul><li><a title="2.1. TRIGGERS" class="text-decoration-none" href="javascript:void(0)" data-sem-copia="1">2.1. TRIGGERS</a></li><li><a title="2.2. STORED PROCEDURES (Procedimentos Armazenados)" class="text-decoration-none" href="javascript:void(0)" data-sem-copia="1">2.2. STORED PROCEDURES (Procedimentos Armazenados)</a></li></ul></li><li><a title="3. PADRÕES PARA PROGRAMAÇÃO EM LINGUAGEM PROCEDURAL" class="font-weight-bold text-decoration-none" href="javascript:void(0)" data-sem-copia="1">3. PADRÕES PARA PROGRAMAÇÃO EM LINGUAGEM PROCEDURAL</a><ul><li><a title="3.1. BOAS PRÁTICAS" class="text-decoration-none" href="javascript:void(0)" data-sem-copia="1">3.1. BOAS PRÁTICAS</a></li><li><a title="3.2. NOMES DE VARIÁVEIS" class="text-decoration-none" href="javascript:void(0)" data-sem-copia="1">3.2. NOMES DE VARIÁVEIS</a></li><li><a title="3.3. COMENTÁRIOS" class="text-decoration-none" href="javascript:void(0)" data-sem-copia="1">3.3. COMENTÁRIOS</a></li></ul></li></ul></div></div>
+    </div>
+    <div class="w-100">
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1317"><h2 class="text-center pb-5">1. INTRODUÇÃO</h2><p></p><p>O objetivo deste livro é prover informações para formalizar padrão de nomenclatura dos objetos de banco de dados, bem como apresentar padrões e "boas práticas" para programação nas linguagens procedurais (PL) existentes no SGBD utilizados nas disciplinas de Banco de Dados II.</p><p>Entenda-se aqui por definição tanto a questão da nomenclatura quanto a questão de como devem ser constituídos os objetos de banco de dados nas atividades da disciplina.</p><p><b>Essas regras&nbsp;deverão ser aplicadas nas atividades, trabalhos e provas da disciplina de Banco de Dados II.</b></p><p>O documento apresenta os objetos de banco de dados com três itens: sintaxe, regras e exemplo. Isto para facilitar o entendimento do aluno.</p><p></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1319"><h2 class="text-center pb-5">2. REGRAS DE NOMENCLATURA</h2><p>A seguir são exibidas as
+regras de nomenclatura para objetos do Banco de Dados.<br></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1325"><h3 class="text-center pb-5">2.1. TRIGGERS</h3><p></p><p>Triggers ou gatilhos, classificado também como um procedimento armazenado, terá o tamanho máximo para o nome de
+30 caracteres, obedecendo à restrição de formação descrita para tabelas/colunas.</p>
+
+<p>A
+regra de formação será: TG_NOME_TABELA_OCASIÃO_DISPARO_OPERAÇÕES</p>
+
+<p>Onde:&nbsp;&nbsp;&nbsp; TG
+– indica que é um trigger de banco de dados.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; NOME_TABELA
+– nome da tabela associada ao trigger.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; OCASIÃO_DISPARO
+– indica se a ocasião do disparo do <i>trigger. </i>Será
+informada</p>
+
+<p>conforme o quadro abaixo:</p>
+
+<p>&nbsp;</p>
+
+<table border="1" cellspacing="0" cellpadding="0">
+ <tbody><tr>
+  <td width="104">
+  <p><b>Abreviatura</b></p>
+  </td>
+  <td width="416">
+  <p align="center"><b>Descrição</b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104">
+  <p align="center">PRE</p>
+  </td>
+  <td width="416">
+  <p>Antes (before) da operação de inserção,
+  alteração ou exclusão.</p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104">
+  <p align="center">POS</p>
+  </td>
+  <td width="416">
+  <p>Depois (after) da operação de inserção,
+  alteração ou exclusão.</p>
+  </td>
+ </tr>
+</tbody></table>
+
+<p>&nbsp;</p>
+
+<p>OPERAÇÕES – indica o tipo de operação sobre o registro, será informada
+conforme</p>
+
+<p>o quadro abaixo:</p>
+
+<table border="1" cellspacing="0" cellpadding="0">
+ <tbody><tr>
+  <td width="104">
+  <p><b>Abreviatura</b></p>
+  </td>
+  <td width="416">
+  <p align="center"><b>Descrição</b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104">
+  <p align="center">INS</p>
+  </td>
+  <td width="416">
+  <p>Inserção.</p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104">
+  <p align="center">UPD</p>
+  </td>
+  <td width="416">
+  <p>Alteração.</p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104">
+  <p align="center">DEL</p>
+  </td>
+  <td width="416">
+  <p>Exclusão.</p>
+  </td>
+ </tr>
+</tbody></table>
+
+<p>&nbsp;</p>
+
+<p>Por
+exemplo:&nbsp;&nbsp;&nbsp; <b>TG_CLIENTE_POS_INS</b></p>
+
+<p>Significa
+uma trigger de after (depois) de insert na tabela TB_CLIENTE</p><br><p></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1321"><h3 class="text-center pb-5">2.2. STORED PROCEDURES (Procedimentos Armazenados)</h3><p></p><p>O tamanho máximo para o nome de uma stored procedure (procedimento armazenado) é de 30 caracteres, obedecendo à restrição de formação descrita para tabelas/colunas.</p>
+
+<p>A regra de formação será:
+PC_NOME_DO_PROCEDIMENTO</p>
+
+<p>Onde:&nbsp;&nbsp;&nbsp; PC
+– indica que é um procedimento de banco de dados.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; NOME_DO_PROCEDIMENTO
+– indica o nome do procedimento.</p>
+
+<p>Por
+exemplo: &nbsp;&nbsp; <b>PC_BUSCA_MAIOR_SALARIO,&nbsp; &nbsp;</b><b style="font-size: 0.9375rem;">PC_TOTALIZA_COMPRAS</b><span style="font-size: 0.9375rem;">.</span></p><p></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1322"><h2 class="text-center pb-5">3. PADRÕES PARA PROGRAMAÇÃO EM LINGUAGEM PROCEDURAL</h2><p>A seguir são apresentadas "boas práticas", estilo de código e um formato de nome de variáveis, comentários, dentre outros, para criação de procedimentos armazenados (stored procedures e triggers) e functions a serem aplicados nas atividades, provas da disciplina Banco de Dados II<br></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1330"><h3 class="text-center pb-5">3.1. BOAS PRÁTICAS</h3><p></p><ol><li>Escreva os procedimentos armazenados e/ou functions de maneira bem simples e direta.</li><li>Escolha nomes significativos para os procedimentos armazenados e suas variáveis obedecendo os padrões de nomenclatura conforme item&nbsp;<a title="NOMES DE VARIÁVEIS" href="javascript:void(0)" data-sem-copia="1">4.2. NOMES DE VARIÁVEIS</a></li><li>Comece toda stored procedure com um comentário descrevendo a sua finalidade conforme item&nbsp;<a title="COMENTÁRIOS" href="javascript:void(0)" data-sem-copia="1" style="background-color: rgb(255, 255, 255); font-size: 0.9375rem;">4.3. COMENTÁRIOS</a></li><li>Faça indentação no corpo de uma estrutura para organizar seu código e torná-lo visualmente mais compreensível conforme orientações apresentadas no tópico "Estilo de Código" abaixo.&nbsp;</li><li>Comente as etapas do seu código</li><li>Declare as variáveis locais sempre no início das procedures;</li><li>Coloque sempre uma linha em branco entre a declaração de variáveis e os comandos seguintes;</li><li>Coloque parênteses, ainda que redundantes, para facilitar o entendimento de expressões aritméticas;</li><li>Trabalhe com exceções, imprimindo mensagens de erros quando ocorridos</li><li>Leia e estude cada mensagem de erro mostrada no Output;</li><li>Inicialize as variáveis ao declará-las, sempre que possível podendo usar o comando DEFAULT;&nbsp;</li><li>Finalmente, teste os procedimentos armazenados exaustivamente analisando cada possibilidade.</li></ol><p></p><p><br></p><p></p><p></p><ul><li><b>Estilo
+de Código&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </b></li></ul><p></p>
+
+<p><!--[if !supportLists]-->·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<!--[endif]-->Para o melhor entendimento do código todas as
+palavras reservadas, de comandos mencionados no código sejam escritos em letras
+maiúsculas.</p>
+
+<p><!--[if !supportLists]--><span lang="EN-US">o&nbsp;&nbsp;
+</span><!--[endif]--><span lang="EN-US">Palavras
+reservadas: BEGIN, DECLARE, IF, THEN, LOOP etc.</span></p>
+
+<p><!--[if !supportLists]-->o&nbsp;&nbsp;
+<!--[endif]-->Comandos DML: SELECT, UPDATE etc.</p>
+
+<p><!--[if !supportLists]-->·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<!--[endif]-->Para facilitar a leitura do código e o melhor
+entendimento das estruturas criadas, deve-se procurar sempre indentar o código,
+conforme o exemplo:</p>
+
+<p><b><span lang="EN-US">IF vs_codigo = ‘A’ THEN</span></b></p>
+
+<p><b><span lang="EN-US">&nbsp;&nbsp;&nbsp;
+IF vi_nr = 1 THEN</span></b></p>
+
+<p><b><span lang="EN-US">&nbsp;&nbsp;&nbsp; END IF;</span></b></p>
+
+<p><b><span lang="EN-US">END IF;</span></b></p>
+
+<p><span lang="EN-US">&nbsp;</span></p><br><p></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1328"><h3 class="text-center pb-5">3.2. NOMES DE VARIÁVEIS</h3><p></p><p>O nome das variáveis deve ser escrito com letras minúsculas da seguinte forma:</p><p>TipoVar[TipoDado]_NomeVar</p><p>Exemplos:&nbsp;<b>vs_nome_benef, ps_id_func_out</b></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tipo da Variável – TipoVar</p><p>São aquelas definidas conforme o quadro abaixo:</p><p></p><table border="1" cellspacing="0" cellpadding="0"><tbody><tr><td width="104"><p><b>Abreviatura</b></p></td><td width="94"><p><b>Descrição</b></p></td><td width="376"><p><b>Utilização</b></p></td></tr><tr><td width="104"><p align="center">v</p></td><td width="94"><p>Variável</p></td><td width="376"><p>Variável de programa. Ex.:&nbsp;<b>vi_cod_benef</b></p></td></tr><tr><td width="104"><p align="center">p</p></td><td width="94"><p>Parâmetro</p></td><td width="376"><p>Parâmetro de entrada/saída em procedures e functions.&nbsp;<span lang="EN-US">Ex.:&nbsp;<b>ps_id_func, pi_cod_benef_out</b></span></p></td></tr></tbody></table><br><p></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tipo de Dado – TipoDado</p><p>São aqueles definidos conforme o quadro abaixo:</p><p></p><table border="1" cellspacing="0" cellpadding="0"><tbody><tr><td width="85" valign="top"><p><b>Família</b></p></td><td width="104" valign="top"><p><b>Abreviatura</b></p></td><td width="85" valign="top"><p><b>Descrição</b></p></td><td width="300" valign="top"><p align="center"><b>Utilização</b></p></td></tr><tr><td width="85" valign="top"><p>Caracter</p></td><td width="104" valign="top"><p align="center">s</p></td><td width="85" valign="top"><p align="center">String</p></td><td width="300" valign="top"><p>Tipos de dado varchar2, char etc. Ex.:&nbsp;<b>ps_id_func</b></p></td></tr><tr><td width="85" valign="top"><p>Numerica</p></td><td width="104" valign="top"><p align="center">n</p></td><td width="85" valign="top"><p align="center">Inteiros e Decimal</p></td><td width="300" valign="top"><p>Tipos de dado numéricos inteiros. Ex.:&nbsp;<b>vn_salario</b></p></td></tr><tr><td width="85" valign="top"><p>Booleana</p></td><td width="104" valign="top"><p align="center">b</p></td><td width="85" valign="top"><p align="center">Boolean</p></td><td width="300" valign="top"><p>Tipo de dado booleano. Ex.:&nbsp;<b>vb_atrasa_entrega</b></p></td></tr><tr><td width="85" rowspan="2" valign="top"><p>Data</p></td><td width="104" valign="top"><p align="center">dt</p></td><td width="85" valign="top"><p align="center">Data</p></td><td width="300" valign="top"><p>Tipo de dado data. Ex.:&nbsp;<b>vdt_pagto_salario</b></p></td></tr><tr><td width="104" valign="top"><p align="center">dh</p></td><td width="85" valign="top"><p align="center">Data Time</p></td><td width="300" valign="top"><p>Tipo de dado datetime. Ex:<b>dh_fechamento</b></p></td></tr></tbody></table><p></p><p><br></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nome de Variável - NomeVar</p><p>O nome de uma variável tem o seguinte formato: XX_Nome1_nomeN</p><p>Onde:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; XX – respeita as tabelas descritas acima (tipo de variável e tipo de dado)</p><p>deve ser escrito com letras minúsculas&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p><p>nomes separados por “_” (underline).</p><p>Por exemplo:&nbsp;&nbsp;&nbsp;&nbsp;<b>vn_ano_entrada</b>&nbsp;- é uma variável do tipo numérica</p><p><b>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ps_nr_max_func</b>&nbsp;- é um parâmetro de valor string (texto)</p><p><b>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;vdh_fechamento</b>&nbsp;- é uma variável do tipo datetime</p><br><br><p></p></div>
+            </div>
+            <div class="pb-5">
+            <div class="book_chapter pt-3" id="ch1314"><h3 class="text-center pb-5">3.3. COMENTÁRIOS</h3><p></p><p>Os comentários são muito úteis para documentar informações
+importantes sobre o procedimentos armazenado como data de criação, autor e
+objetivo. Seria inserir um cabeçalho de identificação, um resumo em forma de
+comentário do seu procedimento. no
+MySQL podemos comentar uma stored procedure
+utilizando:</p>
+
+<p><b><span lang="EN-GB">- Comando COMMENT:</span></b></p>
+
+<p><b><span lang="EN-GB" class="" style="color: rgb(0, 46, 184);">CREATE
+PROCEDURE</span></b><span lang="EN-GB"><span class="" style="color: rgb(0, 46, 184);">&nbsp;</span> pc_nome_procedure&nbsp; ()</span></p>
+
+<p><span lang="EN-GB" class="" style="color: rgb(0, 46, 184);">&nbsp;</span><b><span class="" style="color: rgb(0, 46, 184);">COMMENT</span> </b></p>
+
+<p><span class="" style="color: rgb(245, 184, 0);">'</span></p>
+
+<p><i><span class="" style="color: rgb(245, 184, 0);">Data: data em que foi criada</span></i></p>
+
+<p><i><span class="" style="color: rgb(245, 184, 0);">&nbsp;Autor: </span></i></p>
+
+<p><i><span class="" style="color: rgb(245, 184, 0);">Objetivo: descrição
+clara e resumida sobre o objetivo da procedure </span></i></p>
+
+<p><span class="" style="color: rgb(245, 184, 0);">'</span></p>
+
+<p><b><span class="" style="color: rgb(0, 46, 184);">BEGIN</span></b><span class="" style="color: rgb(0, 46, 184);"> ...</span></p>
+
+<p><b>&nbsp;</b></p>
+
+<p><b>- Utilizando as tags
+(/* texto */) </b>após a instrução BEGIN</p>
+
+<p><b>(opção mais
+utilizada)</b></p>
+
+<p><b><span class="" style="color: rgb(0, 46, 184);">BEGIN</span></b><span class="" style="color: rgb(0, 46, 184);"> ...</span></p>
+
+<p><span class="" style="color: rgb(51, 102, 255);">/*</span></p>
+
+<p><i><span class="" style="color: rgb(51, 102, 255);">Data: data em que foi
+criada</span></i></p>
+
+<p><i><span class="" style="color: rgb(51, 102, 255);">&nbsp;Autor: </span></i></p>
+
+<p><i><span class="" style="color: rgb(51, 102, 255);">Objetivo: descrição clara
+e resumida sobre o objetivo da procedure </span></i></p>
+
+<p><span class="" style="color: rgb(51, 102, 255);">*/</span></p><br><p></p></div>
+            </div>
+    </div>
+</div></div>
+    </section>
+</div>
+
+
+
+
+
+
+
+</div></body></html>

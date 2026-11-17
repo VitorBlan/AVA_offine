@@ -1,0 +1,172 @@
+-- Procedure - paramentro in
+DELIMITER $$
+create procedure pc_saudacao (IN ps_nome varchar(50))
+begin 
+    declare vs_msg varchar (100);
+    set vs_msg = concat("Olá ", ps_nome, " seja bem vindo!");
+    select vs_msg as "Saudaçao";
+    
+end $$
+DELIMITER ;
+drop procedure pc_saudacao;
+call pc_saudacao("Wesley");
+
+-- Procedure - paramentro out 
+DELIMITER $$
+CREATE PROCEDURE pc_dobro_num (IN pn_numero decimal(6,2), out pn_dobro decimal(6,2))
+BEGIN
+	set pn_dobro = pn_numero * 2;
+END $$
+DELIMITER ;
+CALL pc_dobro_num(2,@valor);
+select @valor as "Dobro";
+
+-- Procedure - paramentro inout 
+DELIMITER $$
+CREATE PROCEDURE pc_eleva_quadrado(INOUT pn_numero decimal(10,2))
+begin 
+	set pn_numero = pn_numero * pn_numero;
+end$$
+DELIMITER ;
+
+set @numero = 58;
+call pc_eleva_quadrado(@numero);
+select @numero as "Numero ao Dobro";
+
+-- --------------------------------------------------------------- out
+DELIMITER $$
+CREATE PROCEDURE pc_qtd_usuarios(OUT ps_qtd INT)
+BEGIN
+/*
+Data: DD/MM/AAAA
+Autor: Wesley Jhonnes 
+Objetivo: Calcula quantidade de usuarios existentes na tabela, aplicando consulta em tabela (SELECT)
+*/
+     -- atribui valor do SELECT a variável através do INTO
+     SELECT COUNT(*)
+     INTO ps_qtd
+     FROM usuarios;
+
+END $$
+DELIMITER ;
+
+-- Invoca o procedimento
+CALL pc_qtd_usuarios(@valor);
+select @valor as "qtd usuarios";
+-- --------------------------------------------------------------- in
+DELIMITER $$
+CREATE PROCEDURE pc_liv_func (IN pn_numero INT(11))
+BEGIN
+/*
+Data: DD/MM/AAAA
+Autor: Wesley Jhonnes 
+Objetivo: Verifica e retorna o funcionario que cadastrou o livro (SELECT)
+*/
+   SELECT 
+			l.titulo, f.nome as "Func. adicionou" from livros l 
+			inner join funcionarios f 
+			on l.CPF_funcionario=f.CPF where l.numero = pn_numero;
+END$$
+DELIMITER ;
+
+-- Invoca o procedimento
+CALL pc_liv_func (32176500);
+
+-- --------------------------------------------------------------- in
+DELIMITER $$
+CREATE PROCEDURE pc_insere_usuario (IN ps_cpf VARCHAR(11), 
+									IN ps_nome VARCHAR(45), 
+									IN ps_endereco VARCHAR(45), 		
+                                    IN ps_telefone VARCHAR(45))
+BEGIN 
+/*
+Data: 29/03/2022
+Autor: Wesley Jhonnes 
+Objetivo: incluir usuario
+*/	
+	INSERT INTO usuarios (CPF_usuario, nome, endereco, telefone) 
+    values				(ps_cpf, ps_nome, ps_endereco, ps_telefone);
+END $$
+DELIMITER ;
+
+call pc_insere_usuario ("78945612365", "Carlinhos Brow", "rua 321", "69854123025");
+
+DELIMITER $$
+CREATE PROCEDURE pc_insere_usuario_valida (IN ps_cpf VARCHAR(11), 
+											IN ps_nome VARCHAR(45), 
+											IN ps_endereco VARCHAR(45), 		
+											IN ps_telefone VARCHAR(45),
+                                            OUT ps_msg VARCHAR(45)	)
+BEGIN 
+/*
+Data: 29/03/2022
+Autor: Wesley Jhonnes 
+Objetivo: incluir usuario
+*/	
+	SET @nlocalNome = (SELECT count(*) from usuarios u where u.nome = ps_nome);
+    IF (@nlocalNome > 0) THEN
+			SET ps_msg = "Usuario Já Cadastrado!";
+		ELSEIF (ps_cpf is null) OR (ps_nome ='') THEN 
+			SET ps_msg = "Favor informar CPF ";	
+	ELSE		
+		INSERT INTO usuarios (CPF_usuario, nome, endereco, telefone) 
+			values			(ps_cpf, ps_nome, ps_endereco, ps_telefone);
+		SET ps_msg = "Inserido com Sucesso! ";	
+        END IF;
+END $$
+DELIMITER ;
+
+call pc_insere_usuario_valida ("78945612365", "Carlinhos Brow", "rua 321", "69854123025", @ps_msg);
+select @ps_msg;
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+DELIMITER $$
+CREATE PROCEDURE pc_verif_num_par_impar(IN pn_numero INT, OUT ps_resposta VARCHAR(50))
+BEGIN
+/*
+Data: 29/03/2022
+Autor: Wesley Jhonnes 
+Objetivo: Verificar se um numero é par ou impar
+*/
+	IF (MOD(pn_numero, 2) = 0 )THEN
+		SET ps_resposta = "Par";
+    ELSE
+		SET ps_resposta = "Impar";
+	END IF;
+END $$
+DELIMITER ;
+
+CALL pc_verif_num_par_impar(26,@valor);
+select @valor as "resposta";
+----------------------------------------------------------------------------------------------------------------------------------
+DELIMITER $$
+CREATE PROCEDURE pc_classif_temp_corporal (IN pn_temperatura DECIMAL(5,2),
+										   OUT pv_resultado VARCHAR(50))
+BEGIN 
+/*
+Data: 29/03/2022
+Autor: Wesley Jhonnes 
+Objetivo: classificar a temperatura com base na especificação recebida
+Hipertermia - Temperatura acima de 41
+Febre alta - Temperatura na faixa de 39.6° a 41°
+Febre - Temperatura na faixa de 37.6° a 39.5°
+Hipotermia - Temperatura de 35° ou menos
+Normal - Temperatura na faixa de 36° a 37.5°
+*/
+	CASE
+		WHEN pn_temperatura > 41 THEN
+			SET pv_resultado = "Hipertermia - Temperatura de 41 ";
+		WHEN ( pn_temperatura >= 39.6 AND pn_temperatura <= 41 ) THEN
+			SET pv_resultado = "Febre alta - Temperatura na faixa de 39.6° a 41°";
+		WHEN ( pn_temperatura >= 37.6 AND pn_temperatura <= 39.6 ) THEN
+			SET pv_resultado = "Febre - Temperatura na faixa de 37.6° a 39.5°";
+		WHEN ( pn_temperatura <= 35) THEN
+			SET pv_resultado = "Hipotermia - Temperatura de 35° ou menos";
+            ELSE 
+            SET pv_resultado = "Normal - Temperatura na faixa de 36° a 37.5°";
+		END CASE;
+END $$
+DELIMITER ;
+CALL pc_classif_temp_corporal (36,@resultado);
+select @resultado as "Temperatura Corporal";

@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 01 — Fundamentos de SO e Ambiente Linux</title>
+  <link rel="stylesheet" href="aula.css" />
+  <script src="aula-nav.js" defer></script>
+</head>
+<body>
+
+<div class="canvas-shell">
+
+  <!-- ── Main ── -->
+  <div class="canvas-main">
+
+
+    <!-- ── Course Banner ── -->
+    <div class="course-banner">
+      <a href="javascript:void(0)" data-sem-copia="1" class="banner-back">← Voltar</a>
+      <div class="banner-eyebrow">LPI — LPIC-1 / Linux Essentials · Módulo 01</div>
+      <h1 class="banner-title">Fundamentos de SO e Ambiente Linux</h1>
+      <div class="banner-meta">
+        <span>⏱ 4 horas</span>
+        <span>👥 Expositivo + Laboratórios práticos</span>
+        <span>🎯 Iniciante–Intermediário</span>
+        <span>📚 LPI Linux Essentials + LPIC-1 (101–102)</span>
+        <span>📅 240 minutos</span>
+      </div>
+    </div>
+
+    <!-- ── Page Content ── -->
+    <div class="page-content">
+
+  <!-- ════════════════ OBJETIVOS ════════════════ -->
+  <h2>Objetivos de Aprendizagem</h2>
+  <p style="color:var(--text-muted); margin-bottom:16px;">
+    Ao final deste módulo, o aluno será capaz de:
+  </p>
+  <ul class="obj-list">
+    <li>Explicar o papel do kernel e a diferença entre kernel space e user space</li>
+    <li>Descrever o ciclo de uma chamada de sistema (syscall)</li>
+    <li>Identificar as principais distribuições Linux e suas diferenças</li>
+    <li>Navegar pela hierarquia de diretórios FHS com fluência</li>
+    <li>Usar o shell Bash para executar comandos essenciais</li>
+    <li>Entender o que é um processo e como o kernel o gerencia</li>
+    <li>Ler e interpretar as páginas de manual (<code>man</code>)</li>
+    <li>Executar os dois laboratórios guiados com autonomia</li>
+  </ul>
+
+  <!-- ════════════════ PRÉ-REQUISITOS ════════════════ -->
+  <h2>Pré-Requisitos</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3 style="margin-top:0;">Conhecimentos prévios</h3>
+      <ul class="prereq-list">
+        <li>Noções básicas de computação (o que é CPU, memória, disco)</li>
+        <li>Experiência mínima com qualquer sistema operacional (Windows / macOS)</li>
+        <li>Conceito de arquivo e pasta/diretório</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Ambiente necessário</h3>
+      <ul class="prereq-list">
+        <li>VM com Ubuntu 22.04 LTS <em>ou</em> Debian 12 instalada</li>
+        <li>Acesso a um terminal (TTY ou emulador)</li>
+        <li>Usuário não-root criado e senha definida</li>
+        <li>Conexão com a internet (opcional, para <code>apt</code>)</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ════════════════ COMPATIBILIDADE LXD ════════════════ -->
+  <div class="warn-box" style="margin:20px 0;">
+    <strong>Compatibilidade com o laboratório (container LXD não privilegiado)</strong>
+    <ul style="margin:8px 0 0 20px; line-height:1.9;">
+      <li><strong>Não funciona:</strong> <code>modprobe</code> (o container não carrega módulos), <code>ls -l /dev/sda</code> e <code>fdisk -l</code> (não há discos), <code>dmesg</code> (<em>Operation not permitted</em>).</li>
+      <li><strong>Cuidado ao interpretar:</strong> <code>lsmod</code> lista os módulos do <em>host</em>, em modo leitura — não são "do seu sistema". <code>lsblk</code> mostra apenas um <code>sr0</code> fantasma.</li>
+      <li><strong>Instalar antes:</strong> <code>sudo apt install build-essential</code> — necessário para compilar o <code>le_arquivo.c</code> do Bloco 2.</li>
+      <li><strong>Funciona normalmente:</strong> <code>/proc</code>, <code>strace</code>, <code>uname</code>, <code>man</code>/<code>apropos</code>, <code>ps</code>, pipes, redirecionamentos e os dois laboratórios.</li>
+    </ul>
+  </div>
+
+  <!-- ════════════════ BLOCO 1 ════════════════ -->
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-block-title">Bloco 1 — O que é um Sistema Operacional</span>
+    </div>
+    <div class="time-block-body">
+
+      <h3>Conceitos-chave</h3>
+      <p>
+        Um <strong>Sistema Operacional (SO)</strong> é o software que atua como intermediário entre
+        o hardware e os programas do usuário. Ele fornece abstrações (arquivos, processos, sockets)
+        e garante isolamento, segurança e compartilhamento de recursos entre múltiplos programas
+        simultâneos.
+      </p>
+      <p>
+        Segundo a LPI (Linux Essentials, Topic 4 — <em>The Linux Operating System</em>), o termo
+        "Linux" refere-se tecnicamente apenas ao <strong>kernel</strong>. O que instalamos e usamos
+        no dia a dia é uma <strong>distribuição</strong>: o kernel Linux somado a milhares de
+        programas do projeto <strong>GNU</strong>, bibliotecas, um sistema de init, um gerenciador
+        de pacotes e utilitários. Por isso a Free Software Foundation defende o nome
+        <strong>GNU/Linux</strong> para o sistema completo.
+      </p>
+
+      <h4>As duas grandes responsabilidades do kernel</h4>
+      <p>
+        Todo SO existe para resolver dois problemas fundamentais que aparecem quando vários
+        programas disputam um mesmo computador:
+      </p>
+      <ul style="margin:8px 0 0 20px; line-height:2;">
+        <li><strong>Abstração</strong> — transformar hardware complicado e heterogêneo em interfaces
+          simples e uniformes. O programa lê um "arquivo" sem saber se ele está num SSD NVMe, num
+          HD SATA ou num pen-drive USB; abre um "socket" sem conhecer o driver da placa de rede.</li>
+        <li><strong>Arbitragem</strong> — decidir <em>quem</em> usa a CPU, a memória e os dispositivos,
+          <em>quando</em> e por <em>quanto tempo</em>, impedindo que um programa interfira nos outros
+          (isolamento) ou monopolize os recursos (escalonamento justo).</li>
+      </ul>
+
+      <h4>Abstrações fundamentais oferecidas pelo SO</h4>
+      <div class="dir-tree">
+        <div class="dir-entry"><span class="dir-name">Processo</span><span class="dir-desc">— um programa em execução, com sua própria memória virtual e contexto</span></div>
+        <div class="dir-entry"><span class="dir-name">Arquivo</span><span class="dir-desc">— fluxo de bytes nomeado; no Unix "tudo é arquivo" (discos, terminais, sockets)</span></div>
+        <div class="dir-entry"><span class="dir-name">Memória virtual</span><span class="dir-desc">— cada processo enxerga um espaço de endereços contínuo e privado</span></div>
+        <div class="dir-entry"><span class="dir-name">Sistema de arquivos</span><span class="dir-desc">— hierarquia de diretórios sobre blocos de disco brutos</span></div>
+        <div class="dir-entry"><span class="dir-name">Socket / pipe</span><span class="dir-desc">— canais de comunicação entre processos e pela rede</span></div>
+        <div class="dir-entry"><span class="dir-name">Usuário / permissão</span><span class="dir-desc">— identidade (UID/GID) que define o que cada um pode acessar</span></div>
+      </div>
+
+      <h4>O princípio "tudo é um arquivo"</h4>
+      <p>
+        Uma das ideias centrais herdadas do Unix é que a maioria dos recursos é exposta como
+        arquivos, manipuláveis com as mesmas syscalls (<code>open</code>, <code>read</code>,
+        <code>write</code>, <code>close</code>). Isso dá uma coerência enorme ao sistema:
+      </p>
+      <div class="cmd-label">O mesmo verbo (ler/escrever) serve para tudo</div>
+      <pre><span class="comment"># Um terminal é um arquivo — escrever nele mostra texto na tela de outro TTY</span>
+<span class="prompt">$</span> tty
+<span class="out">/dev/pts/0</span>
+<span class="prompt">$</span> echo "olá" > /dev/pts/0     <span class="comment"># aparece no próprio terminal</span>
+
+<span class="comment"># Um disco é um arquivo de bloco</span>
+<span class="prompt">$</span> ls -l /dev/sda
+<span class="out">brw-rw---- 1 root disk 8, 0 Jul 20 10:00 /dev/sda</span>
+
+<span class="comment"># /dev/null descarta tudo; /dev/zero produz zeros infinitos</span>
+<span class="prompt">$</span> echo "isto some" > /dev/null
+<span class="prompt">$</span> head -c 8 /dev/zero | xxd
+<span class="out">00000000: 0000 0000 0000 0000                      ........</span></pre>
+
+      <h4>Multitarefa e multiusuário</h4>
+      <p>
+        Diferente de sistemas antigos, o Linux é <strong>multitarefa preemptiva</strong> (o kernel
+        pode interromper um processo a qualquer momento para dar a vez a outro) e
+        <strong>multiusuário</strong> (vários usuários com identidades e permissões distintas podem
+        trabalhar simultaneamente). O escalonador (<em>scheduler</em>) cria a <em>ilusão</em> de
+        que tudo roda ao mesmo tempo, alternando processos na CPU em fatias de milissegundos.
+      </p>
+
+      <h4>Monolítico vs. microkernel</h4>
+      <p>
+        O Linux é um <strong>kernel monolítico modular</strong>: drivers, sistema de arquivos e
+        pilha de rede rodam todos em kernel space (desempenho alto), mas podem ser carregados e
+        descarregados em tempo real como <strong>módulos</strong>. Isso o diferencia de
+        microkernels (como o Minix), que mantêm o mínimo em kernel space e empurram serviços para
+        user space (maior isolamento, menor desempenho).
+      </p>
+      <div class="cmd-label">Ver e gerenciar módulos do kernel</div>
+      <pre><span class="prompt">$</span> lsmod | head -5           <span class="comment"># módulos carregados</span>
+<span class="out">Module                  Size  Used by
+ext4                  980992  1
+xhci_pci               24576  0
+snd_hda_intel         57344  3</span>
+
+<span class="prompt">$</span> modinfo ext4 | head -3    <span class="comment"># metadados de um módulo</span>
+<span class="prompt">#</span> modprobe -r módulo        <span class="comment"># descarrega (necessita root)</span></pre>
+
+      <div class="flex-gap" style="margin-top:12px;">
+        <span class="tag tag-blue">Gerenciamento de processos</span>
+        <span class="tag tag-green">Gerenciamento de memória</span>
+        <span class="tag tag-yellow">Sistema de arquivos</span>
+        <span class="tag tag-purple">Gerenciamento de I/O</span>
+        <span class="tag tag-orange">Segurança e permissões</span>
+        <span class="tag tag-red">Comunicação entre processos (IPC)</span>
+      </div>
+
+      <h4>Linha do tempo do Linux</h4>
+      <pre><span class="comment"># Marcos históricos relevantes</span>
+1969  → Unix (Bell Labs — Thompson, Ritchie)
+1983  → Projeto GNU (Richard Stallman)
+1991  → Linux Kernel 0.01 (Linus Torvalds)
+1992  → GPL + GNU + Linux = GNU/Linux
+1993  → Slackware (1ª distro popular)
+1994  → Red Hat Linux
+2004  → Ubuntu (Canonical)
+Hoje  → +600 distribuições ativas</pre>
+
+      <div class="info-box">
+        <strong>LPI Reference:</strong> Linux Essentials — Topic 1: The Linux Community and a Career in Open Source;
+        LPIC-1 Objective 101.1 — Determine and configure hardware settings.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ BLOCO 2 ════════════════ -->
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-block-title">Bloco 2 — Kernel, User Space e Syscalls</span>
+    </div>
+    <div class="time-block-body">
+
+      <h3>Arquitetura em camadas</h3>
+
+      <div style="max-width:520px;">
+        <div class="arch-box arch-user">
+          <strong>USER SPACE</strong><br>
+          Aplicações: bash, vim, Python, nginx, Firefox…<br>
+          Bibliotecas: glibc, libpthread…
+        </div>
+        <div class="arch-box arch-syscall" style="margin:4px 40px;">
+          ↕ &nbsp; System Call Interface &nbsp; ↕<br>
+          <span style="font-size:0.8rem;">(open, read, write, fork, exec, mmap…)</span>
+        </div>
+        <div class="arch-box arch-kernel">
+          <strong>KERNEL SPACE</strong><br>
+          Scheduler · Memory Manager · VFS · Drivers · Network Stack
+        </div>
+        <div class="arch-box arch-hw" style="margin:4px 0 0;">
+          <strong>HARDWARE</strong> — CPU · RAM · Disco · NIC · GPU…
+        </div>
+      </div>
+
+      <h3>Modos de operação da CPU</h3>
+      <p>
+        A separação entre kernel e aplicações não é apenas uma convenção de software: ela é
+        <strong>imposta pelo hardware</strong>. A CPU possui pelo menos dois níveis de privilégio
+        (<em>rings</em> ou <em>protection rings</em>):
+      </p>
+      <ul style="margin:8px 0 0 20px; line-height:2;">
+        <li><strong>Ring 0 (Kernel Mode / modo supervisor)</strong> — acesso irrestrito a hardware,
+          a todas as instruções da CPU e a toda a memória física; código do kernel roda aqui.</li>
+        <li><strong>Ring 3 (User Mode)</strong> — acesso restrito; instruções privilegiadas (acessar
+          diretamente disco, configurar a MMU, mascarar interrupções) são <em>proibidas</em>. Todo
+          código de aplicação roda aqui.</li>
+      </ul>
+      <p>
+        Se um programa em Ring 3 tenta executar uma instrução privilegiada ou acessar memória que
+        não é sua, a CPU dispara uma <strong>exceção</strong> (fault) e o kernel assume o controle —
+        tipicamente enviando o sinal <code>SIGSEGV</code> (o clássico "Segmentation fault"). É esse
+        mecanismo que garante o <strong>isolamento</strong>: um bug ou um programa malicioso não
+        consegue derrubar o sistema inteiro nem espionar a memória de outro processo.
+      </p>
+
+      <h3>Por que precisamos de syscalls?</h3>
+      <p>
+        Como o código de usuário <em>não pode</em> tocar o hardware diretamente, ele precisa
+        <strong>pedir</strong> ao kernel que faça a operação em seu nome. Esse pedido é a
+        <strong>chamada de sistema (system call)</strong> — a única porta de entrada controlada do
+        user space para o kernel space. Abrir um arquivo, criar um processo, enviar um pacote de
+        rede, alocar memória: tudo passa por uma syscall.
+      </p>
+      <p>
+        Na prática, o programador raramente invoca a syscall "crua". A <strong>glibc</strong>
+        (biblioteca C padrão do GNU) oferece <em>funções wrapper</em> com o mesmo nome
+        (<code>open()</code>, <code>read()</code>, <code>fork()</code>…) que preparam os argumentos,
+        disparam a instrução <code>syscall</code> e traduzem erros para a variável global
+        <code>errno</code>. A LPI (LPIC-1 101.1) trata justamente dessa fronteira entre aplicação,
+        biblioteca e kernel.
+      </p>
+
+      <h3>Ciclo de uma Syscall</h3>
+      <div class="steps">
+        <div class="step">Programa em user space chama a função <code>open("/etc/passwd", O_RDONLY)</code> da glibc</div>
+        <div class="step">glibc coloca o número da syscall em <code>rax</code> (<code>2</code> = <code>open</code> no x86-64) e os argumentos em <code>rdi, rsi, rdx…</code></div>
+        <div class="step">glibc executa a instrução <code>syscall</code>; a CPU muda para Ring 0 e salta para o <em>entry point</em> do kernel</div>
+        <div class="step">Kernel valida os parâmetros (o ponteiro é válido? o usuário tem permissão?), executa a operação e coloca o retorno em <code>rax</code></div>
+        <div class="step">CPU volta para Ring 3; a glibc converte retornos negativos em <code>errno</code> e devolve o descritor de arquivo ao programa</div>
+      </div>
+
+      <h3>A syscall vista do código C</h3>
+      <p>
+        O exemplo abaixo abre um arquivo e lê seus primeiros bytes usando <em>apenas</em> syscalls
+        (via wrappers da glibc) — sem <code>fopen</code>/<code>printf</code> de alto nível. Note o
+        padrão universal do Unix: <strong>retorno &lt; 0 indica erro</strong>, e o motivo fica em
+        <code>errno</code>.
+      </p>
+      <div class="cmd-label">le_arquivo.c — syscalls open / read / write / close</div>
+      <pre><span class="comment">#include &lt;fcntl.h&gt;      // open, O_RDONLY</span>
+<span class="comment">#include &lt;unistd.h&gt;     // read, write, close</span>
+<span class="comment">#include &lt;stdio.h&gt;      // perror</span>
+
+int main(void) {
+    int fd = open("/etc/hostname", O_RDONLY);   <span class="comment">// syscall open()</span>
+    if (fd &lt; 0) { perror("open"); return 1; }    <span class="comment">// erro -> errno</span>
+
+    char buf[128];
+    ssize_t n = read(fd, buf, sizeof buf);       <span class="comment">// syscall read()</span>
+    if (n &lt; 0) { perror("read"); return 1; }
+
+    write(1, buf, n);   <span class="comment">// syscall write() no fd 1 = stdout</span>
+    close(fd);          <span class="comment">// syscall close()</span>
+    return 0;
+}</pre>
+      <div class="cmd-label">Compilar, executar e observar as syscalls reais</div>
+      <pre><span class="prompt">$</span> gcc -Wall le_arquivo.c -o le_arquivo
+<span class="prompt">$</span> ./le_arquivo
+<span class="out">ubuntu-lab</span>
+
+<span class="comment"># strace mostra EXATAMENTE as syscalls que o programa fez</span>
+<span class="prompt">$</span> strace -e trace=open,openat,read,write,close ./le_arquivo
+<span class="out">openat(AT_FDCWD, "/etc/hostname", O_RDONLY) = 3
+read(3, "ubuntu-lab\n", 128)                = 11
+write(1, "ubuntu-lab\n", 11)               = 11
+close(3)                                    = 0</span></pre>
+
+      <div class="info-box" style="margin:12px 0;">
+        <strong>Descritores de arquivo (file descriptors):</strong> todo processo começa com três
+        FDs abertos — <code>0 = stdin</code>, <code>1 = stdout</code>, <code>2 = stderr</code>.
+        Por isso <code>write(1, …)</code> escreve na tela. Novos <code>open()</code> recebem o
+        menor FD livre (por isso o arquivo acima virou o descritor <code>3</code>).
+      </div>
+
+      <h3>Categorias de syscalls (Linux tem ~350)</h3>
+      <div class="dir-tree">
+        <div class="dir-entry"><span class="dir-name">Arquivos</span><span class="dir-desc">— open, read, write, close, lseek, stat, unlink</span></div>
+        <div class="dir-entry"><span class="dir-name">Processos</span><span class="dir-desc">— fork, execve, wait4, exit, getpid, clone</span></div>
+        <div class="dir-entry"><span class="dir-name">Memória</span><span class="dir-desc">— mmap, munmap, brk, mprotect</span></div>
+        <div class="dir-entry"><span class="dir-name">Sinais</span><span class="dir-desc">— kill, sigaction, rt_sigprocmask</span></div>
+        <div class="dir-entry"><span class="dir-name">Rede</span><span class="dir-desc">— socket, bind, listen, accept, connect, sendto</span></div>
+        <div class="dir-entry"><span class="dir-name">Tempo / info</span><span class="dir-desc">— clock_gettime, uname, gettimeofday</span></div>
+      </div>
+      <div class="cmd-label">Consultar o manual de uma syscall (seção 2 do man)</div>
+      <pre><span class="prompt">$</span> man 2 read        <span class="comment"># documentação da syscall read()</span>
+<span class="prompt">$</span> man 2 syscalls    <span class="comment"># lista todas as syscalls do Linux</span>
+<span class="prompt">$</span> man 2 open        <span class="comment"># flags: O_RDONLY, O_CREAT, O_APPEND…</span></pre>
+
+      <div class="cmd-label">Demonstração ao vivo — strace</div>
+      <pre><span class="prompt">$</span> strace -e trace=openat ls /etc 2>&1 | head -20
+<span class="out">openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libselinux.so.1", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/etc", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</span></pre>
+
+      <div class="cmd-label">Ver informações do kernel em execução</div>
+      <pre><span class="prompt">$</span> uname -r
+<span class="out">6.8.0-51-generic</span>
+
+<span class="prompt">$</span> uname -a
+<span class="out">Linux hostname 6.8.0-51-generic #52-Ubuntu SMP Wed Jan 15 2025 x86_64 GNU/Linux</span>
+
+<span class="prompt">$</span> cat /proc/version
+<span class="out">Linux version 6.8.0-51-generic (buildd@...) (gcc version 13.3.0)</span></pre>
+
+      <div class="info-box">
+        <strong>LPI Reference:</strong> LPIC-1 Objective 101.1 — Determine and configure hardware settings;
+        Linux Essentials Topic 4: The Linux Operating System.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ BLOCO 3 ════════════════ -->
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-block-title">Bloco 3 — Shell, Terminal e Bash</span>
+    </div>
+    <div class="time-block-body">
+
+      <h3>O que é o Shell?</h3>
+      <p>
+        O <strong>shell</strong> é um interpretador de comandos — um programa em user space que lê
+        linhas de texto, interpreta-as e instrui o kernel (via syscalls) a executar as ações
+        desejadas. O <strong>Bash</strong> (Bourne Again SHell) é o shell padrão na grande maioria
+        das distribuições Linux.
+      </p>
+
+      <h4>Shells mais comuns</h4>
+      <div class="flex-gap">
+        <span class="tag tag-yellow">bash (padrão)</span>
+        <span class="tag tag-blue">zsh (macOS default)</span>
+        <span class="tag tag-green">fish (user-friendly)</span>
+        <span class="tag tag-purple">dash (POSIX, scripts)</span>
+        <span class="tag tag-orange">ksh (Korn Shell)</span>
+      </div>
+
+      <h3>Anatomia de um comando</h3>
+      <pre><span class="comment"># comando  [opções]  [argumentos]</span>
+ls      -lah      /var/log
+
+<span class="comment"># ls   → nome do programa (executável em /bin/ls)</span>
+<span class="comment"># -lah → flags: long format, all files, human-readable sizes</span>
+<span class="comment"># /var/log → argumento: diretório alvo</span></pre>
+      <p>
+        Quando você tecla <kbd>Enter</kbd>, o Bash faz muito mais do que "rodar o programa". Ele
+        percorre um pipeline de etapas: <strong>expansões</strong> (curinga, variáveis, aritmética),
+        <strong>tokenização</strong>, resolve se a palavra é um <em>builtin</em>, <em>alias</em>,
+        <em>função</em> ou executável no <code>PATH</code>, e então usa as syscalls
+        <code>fork()</code> + <code>execve()</code> para criar o processo. Entender essas etapas é o
+        que separa "decorar comandos" de realmente dominar a linha de comando (LPI, Linux
+        Essentials Topic 3; LPIC-1 103.1).
+      </p>
+
+      <h3>Builtin, alias ou executável?</h3>
+      <p>
+        Nem todo comando é um arquivo no disco. Alguns são <strong>builtins</strong> — implementados
+        dentro do próprio Bash (como <code>cd</code>, que <em>precisa</em> ser builtin para mudar o
+        diretório do próprio shell). Use <code>type</code> para descobrir a natureza de qualquer
+        comando:
+      </p>
+      <pre><span class="prompt">$</span> type cd echo ls ll
+<span class="out">cd is a shell builtin
+echo is a shell builtin
+ls is aliased to `ls --color=auto'
+ll is aliased to `ls -alF'</span>
+
+<span class="prompt">$</span> type -a echo     <span class="comment"># mostra TODAS as formas de echo (builtin + /usr/bin/echo)</span>
+<span class="out">echo is a shell builtin
+echo is /usr/bin/echo</span></pre>
+
+      <h3>Variáveis: do shell e de ambiente</h3>
+      <p>
+        Uma <strong>variável de shell</strong> existe só na sessão atual. Ao usar
+        <code>export</code>, ela vira uma <strong>variável de ambiente</strong>, herdada por todos
+        os processos-filho. Não use espaços ao redor do <code>=</code>.
+      </p>
+      <pre><span class="prompt">$</span> nome="Marco"          <span class="comment"># variável de shell (local)</span>
+<span class="prompt">$</span> echo "Olá, $nome"
+<span class="out">Olá, Marco</span>
+
+<span class="prompt">$</span> export EDITOR=vim     <span class="comment"># vira variável de ambiente</span>
+<span class="prompt">$</span> env | grep EDITOR     <span class="comment"># aparece no ambiente</span>
+<span class="out">EDITOR=vim</span>
+
+<span class="comment"># Variáveis de ambiente importantes</span>
+<span class="prompt">$</span> echo $HOME $USER $SHELL $PATH
+<span class="out">/home/marco marco /usr/bin/bash /usr/local/bin:/usr/bin:/bin</span></pre>
+      <div class="info-box" style="margin:12px 0;">
+        <strong>O PATH:</strong> ao digitar <code>ls</code>, o shell procura um executável chamado
+        <code>ls</code> percorrendo os diretórios de <code>$PATH</code> na ordem, e usa o primeiro
+        que encontrar. Por isso <code>which comando</code> mostra <em>qual</em> arquivo será
+        executado.
+      </div>
+
+      <h3>Expansões do shell</h3>
+      <p>
+        Antes de executar, o Bash reescreve a linha de comando. As expansões mais usadas:
+      </p>
+      <pre><span class="comment"># Curinga (globbing): * ? [ ]</span>
+<span class="prompt">$</span> ls *.txt              <span class="comment"># todos que terminam em .txt</span>
+<span class="prompt">$</span> ls arquivo?.log       <span class="comment"># ? = exatamente 1 caractere</span>
+<span class="prompt">$</span> ls foto[1-3].png      <span class="comment"># foto1, foto2 ou foto3</span>
+
+<span class="comment"># Expansão de chaves (brace) — gera sequências</span>
+<span class="prompt">$</span> echo arq_{a,b,c}.txt
+<span class="out">arq_a.txt arq_b.txt arq_c.txt</span>
+<span class="prompt">$</span> mkdir -p projeto/{src,bin,docs}   <span class="comment"># cria 3 subpastas de uma vez</span>
+
+<span class="comment"># Til (~) = home; e substituição de comando $( )</span>
+<span class="prompt">$</span> echo ~                <span class="out">/home/marco</span>
+<span class="prompt">$</span> echo "Hoje é $(date +%A)"
+<span class="out">Hoje é Monday</span>
+
+<span class="comment"># Expansão aritmética $(( ))</span>
+<span class="prompt">$</span> echo $((2 + 3 * 4))   <span class="out">14</span></pre>
+
+      <h3>Quoting: aspas simples × duplas × escape</h3>
+      <p>
+        Controlar <em>quando</em> o shell expande é essencial. Aspas <strong>duplas</strong>
+        preservam espaços mas ainda expandem <code>$variáveis</code>; aspas <strong>simples</strong>
+        preservam <em>tudo</em> literalmente.
+      </p>
+      <pre><span class="prompt">$</span> preco=50
+<span class="prompt">$</span> echo "Custa $preco reais"     <span class="out">Custa 50 reais</span>
+<span class="prompt">$</span> echo 'Custa $preco reais'     <span class="out">Custa $preco reais</span>
+<span class="prompt">$</span> echo "Aspas: \" e cifrão: \$"  <span class="out">Aspas: " e cifrão: $</span></pre>
+
+      <h3>Comandos essenciais — prática imediata</h3>
+      <div class="cmd-label">Identidade e localização</div>
+      <pre><span class="prompt">$</span> whoami            <span class="comment"># nome do usuário atual</span>
+<span class="out">marcos</span>
+
+<span class="prompt">$</span> id               <span class="comment"># UID, GID e grupos</span>
+<span class="out">uid=1000(marcos) gid=1000(marcos) groups=1000(marcos),27(sudo)</span>
+
+<span class="prompt">$</span> pwd              <span class="comment"># diretório atual</span>
+<span class="out">/home/marcos</span>
+
+<span class="prompt">$</span> hostname         <span class="comment"># nome da máquina</span>
+<span class="out">ubuntu-lab</span></pre>
+
+      <div class="cmd-label">Navegação</div>
+      <pre><span class="prompt">$</span> cd /             <span class="comment"># vai para a raiz</span>
+<span class="prompt">$</span> ls               <span class="comment"># lista o conteúdo</span>
+<span class="out">bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  srv  sys  tmp  usr  var</span>
+
+<span class="prompt">$</span> cd ~             <span class="comment"># vai para o home do usuário</span>
+<span class="prompt">$</span> ls -lah          <span class="comment"># lista com detalhes</span></pre>
+
+      <div class="cmd-label">Ajuda e documentação</div>
+      <pre><span class="prompt">$</span> man ls           <span class="comment"># manual completo</span>
+<span class="prompt">$</span> ls --help        <span class="comment"># ajuda rápida</span>
+<span class="prompt">$</span> type ls          <span class="comment"># é builtin, alias ou executável?</span>
+<span class="out">ls is /usr/bin/ls</span>
+
+<span class="prompt">$</span> which bash       <span class="comment"># localiza o executável</span>
+<span class="out">/usr/bin/bash</span></pre>
+
+      <h3>Redirecionamentos e pipes — o coração do Unix</h3>
+      <p>
+        A filosofia Unix diz: "faça programas pequenos que façam uma coisa bem, e que trabalhem
+        juntos". Isso só é possível porque cada processo tem três canais padrão — os descritores
+        <code>0</code> (stdin), <code>1</code> (stdout) e <code>2</code> (stderr) vistos no Bloco 2 —
+        e o shell permite <strong>redirecioná-los</strong> para arquivos ou <strong>conectá-los</strong>
+        entre processos com pipes.
+      </p>
+      <pre><span class="comment"># >  redireciona stdout para arquivo (SOBRESCREVE)</span>
+<span class="prompt">$</span> ls /etc > lista.txt
+
+<span class="comment"># >> ANEXA ao final do arquivo (não apaga)</span>
+<span class="prompt">$</span> date >> lista.txt
+
+<span class="comment"># <  lê stdin de um arquivo</span>
+<span class="prompt">$</span> wc -l < lista.txt
+<span class="out">142</span>
+
+<span class="comment"># 2>  redireciona apenas stderr (erros)</span>
+<span class="prompt">$</span> ls /naoexiste 2> erros.txt
+<span class="comment"># 2>/dev/null → descarta mensagens de erro</span>
+<span class="prompt">$</span> find / -name "*.conf" 2>/dev/null | head
+
+<span class="comment"># &>  redireciona stdout E stderr juntos para o mesmo lugar</span>
+<span class="prompt">$</span> comando &> saida_completa.log</pre>
+
+      <div class="cmd-label">Pipes ( | ) — a saída de um vira a entrada do outro</div>
+      <pre><span class="comment"># Encadeie filtros para construir consultas poderosas</span>
+<span class="prompt">$</span> cat /etc/passwd | grep "/bin/bash" | wc -l
+<span class="out">3</span>   <span class="comment"># quantos usuários têm o bash como shell de login</span>
+
+<span class="comment"># Os 5 comandos mais usados no seu histórico</span>
+<span class="prompt">$</span> history | awk '{print $2}' | sort | uniq -c | sort -rn | head -5
+<span class="out">   87 git
+   64 ls
+   41 cd
+   30 vim
+   22 cat</span></pre>
+      <div class="info-box" style="margin:12px 0;">
+        <strong>Diferença crucial:</strong> <code>&gt;</code> conecta um processo a um
+        <em>arquivo</em>; o pipe <code>|</code> conecta <em>dois processos</em> diretamente na
+        memória, sem passar por disco — muito mais rápido e a base da composição de comandos.
+      </div>
+
+      <div class="info-box">
+        <strong>LPI Reference:</strong> Linux Essentials Topic 3: The Power of the Command Line;
+        LPIC-1 Objective 103.1 — Work on the command line; 103.4 — Streams, pipes and redirects.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ BLOCO 4 ════════════════ -->
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-block-title">Bloco 4 — Distribuições Linux e o FHS</span>
+    </div>
+    <div class="time-block-body">
+
+      <h3>O que é (e o que não é) uma distribuição</h3>
+      <p>
+        Como visto no Bloco 1, o kernel Linux sozinho não faz nada de útil para o usuário final.
+        Uma <strong>distribuição</strong> (distro) é a montagem de um sistema completo e instalável:
+        kernel + utilitários GNU + bibliotecas + sistema de init + gerenciador de pacotes +
+        instalador + política de atualizações. A LPI (Linux Essentials Topic 1) destaca que a
+        principal diferença prática entre distros para o administrador está em <strong>três
+        eixos</strong>:
+      </p>
+      <ul style="margin:8px 0 0 20px; line-height:2;">
+        <li><strong>Gerenciador de pacotes</strong> e formato (<code>.deb</code> via
+          <code>apt/dpkg</code> × <code>.rpm</code> via <code>dnf/rpm</code>).</li>
+        <li><strong>Modelo de lançamento</strong>: <em>fixed release</em> (versões estáveis
+          periódicas, ex.: Debian, Ubuntu LTS) × <em>rolling release</em> (atualização contínua,
+          ex.: Arch).</li>
+        <li><strong>Filosofia e público</strong>: estabilidade corporativa (RHEL), facilidade
+          (Ubuntu), minimalismo/containers (Alpine), controle total (Arch).</li>
+      </ul>
+
+      <h3>Principais famílias de distribuições</h3>
+      <div class="distro-grid">
+        <div class="distro-card">
+          <div class="distro-name" style="color:#f97316;">Debian / Ubuntu</div>
+          <div class="distro-desc">Gerenciador <code>apt</code> · pacotes <code>.deb</code> · foco em estabilidade e uso em desktop/servidor</div>
+        </div>
+        <div class="distro-card">
+          <div class="distro-name" style="color:#ef4444;">Red Hat / Fedora / Rocky</div>
+          <div class="distro-desc">Gerenciador <code>dnf/yum</code> · pacotes <code>.rpm</code> · padrão em ambiente corporativo</div>
+        </div>
+        <div class="distro-card">
+          <div class="distro-name" style="color:#22c55e;">openSUSE</div>
+          <div class="distro-desc">Gerenciador <code>zypper</code> · pacotes <code>.rpm</code> · ferramenta YaST para administração</div>
+        </div>
+        <div class="distro-card">
+          <div class="distro-name" style="color:#0770A3;">Arch Linux</div>
+          <div class="distro-desc">Gerenciador <code>pacman</code> · rolling release · alta personalização, curva íngreme</div>
+        </div>
+        <div class="distro-card">
+          <div class="distro-name" style="color:#6936C4;">Alpine Linux</div>
+          <div class="distro-desc">Gerenciador <code>apk</code> · ~5 MB base · padrão em containers Docker</div>
+        </div>
+        <div class="distro-card">
+          <div class="distro-name" style="color:#7A5C00;">Slackware</div>
+          <div class="distro-desc">A mais antiga ainda mantida · sem gerenciador de dependências automático · purismo Unix</div>
+        </div>
+      </div>
+
+      <h3>Gerenciadores de pacotes — comandos equivalentes</h3>
+      <p>
+        Saber "traduzir" a mesma operação entre famílias é uma habilidade cobrada na LPIC-1
+        (Objectives 102.4 e 102.5). Todos resolvem o mesmo problema — instalar software e suas
+        <em>dependências</em> — com sintaxes diferentes:
+      </p>
+      <div class="card" style="padding:0; overflow-x:auto; margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Operação</th>
+              <th>Debian / Ubuntu (<code>apt</code>)</th>
+              <th>Red Hat / Fedora (<code>dnf</code>)</th>
+              <th>Arch (<code>pacman</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Atualizar índice</td><td><code>apt update</code></td><td><code>dnf check-update</code></td><td><code>pacman -Sy</code></td></tr>
+            <tr><td>Instalar pacote</td><td><code>apt install nginx</code></td><td><code>dnf install nginx</code></td><td><code>pacman -S nginx</code></td></tr>
+            <tr><td>Remover pacote</td><td><code>apt remove nginx</code></td><td><code>dnf remove nginx</code></td><td><code>pacman -R nginx</code></td></tr>
+            <tr><td>Atualizar tudo</td><td><code>apt upgrade</code></td><td><code>dnf upgrade</code></td><td><code>pacman -Su</code></td></tr>
+            <tr><td>Buscar pacote</td><td><code>apt search termo</code></td><td><code>dnf search termo</code></td><td><code>pacman -Ss termo</code></td></tr>
+            <tr><td>Que pacote tem o arquivo?</td><td><code>dpkg -S /caminho</code></td><td><code>rpm -qf /caminho</code></td><td><code>pacman -Qo /caminho</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cmd-label">Identificar qual distribuição você está usando</div>
+      <pre><span class="comment"># O arquivo padronizado /etc/os-release funciona em QUALQUER distro moderna</span>
+<span class="prompt">$</span> cat /etc/os-release
+<span class="out">PRETTY_NAME="Ubuntu 22.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+ID=ubuntu
+ID_LIKE=debian</span>
+
+<span class="prompt">$</span> lsb_release -a 2>/dev/null   <span class="comment"># alternativa (nem sempre instalada)</span></pre>
+
+      <h3>Hierarquia do Sistema de Arquivos (FHS)</h3>
+      <p style="margin-bottom:12px; color:var(--muted);">
+        O <strong>Filesystem Hierarchy Standard</strong> é uma especificação que define onde cada
+        tipo de arquivo deve ficar, garantindo que um administrador saiba encontrar as coisas em
+        <em>qualquer</em> distribuição. Duas ideias organizam a hierarquia (LPIC-1 104.7):
+      </p>
+      <ul style="margin:0 0 12px 20px; line-height:2;">
+        <li><strong>Estático × variável</strong>: <code>/usr</code> e <code>/bin</code> quase não
+          mudam (podem ser read-only); <code>/var</code> e <code>/tmp</code> mudam o tempo todo.</li>
+        <li><strong>Compartilhável × local</strong>: <code>/usr</code> pode ser compartilhado por
+          rede entre máquinas; <code>/etc</code> e <code>/boot</code> são específicos de cada host.</li>
+      </ul>
+
+      <div class="dir-tree">
+        <div class="dir-entry"><span class="dir-name">/</span><span class="dir-desc">— raiz; tudo começa aqui</span></div>
+        <div class="dir-entry"><span class="dir-name">/bin</span><span class="dir-desc">— binários essenciais para todos os usuários (ls, cp, mv…)</span></div>
+        <div class="dir-entry"><span class="dir-name">/sbin</span><span class="dir-desc">— binários de administração do sistema (fdisk, ifconfig…)</span></div>
+        <div class="dir-entry"><span class="dir-name">/etc</span><span class="dir-desc">— arquivos de configuração do sistema e serviços</span></div>
+        <div class="dir-entry"><span class="dir-name">/home</span><span class="dir-desc">— diretórios pessoais dos usuários</span></div>
+        <div class="dir-entry"><span class="dir-name">/root</span><span class="dir-desc">— home do superusuário root</span></div>
+        <div class="dir-entry"><span class="dir-name">/lib</span><span class="dir-desc">— bibliotecas compartilhadas (.so) usadas por /bin e /sbin</span></div>
+        <div class="dir-entry"><span class="dir-name">/usr</span><span class="dir-desc">— programas instalados pelo sistema (multi-usuário, read-only)</span></div>
+        <div class="dir-entry"><span class="dir-name">/usr/bin</span><span class="dir-desc">— maioria dos executáveis de usuário</span></div>
+        <div class="dir-entry"><span class="dir-name">/usr/local</span><span class="dir-desc">— software compilado/instalado manualmente pelo admin</span></div>
+        <div class="dir-entry"><span class="dir-name">/var</span><span class="dir-desc">— dados variáveis: logs (/var/log), spool, cache</span></div>
+        <div class="dir-entry"><span class="dir-name">/tmp</span><span class="dir-desc">— arquivos temporários (apagados no boot)</span></div>
+        <div class="dir-entry"><span class="dir-name">/proc</span><span class="dir-desc">— pseudo-FS com info do kernel e processos em tempo real</span></div>
+        <div class="dir-entry"><span class="dir-name">/sys</span><span class="dir-desc">— pseudo-FS com informações de hardware e drivers (sysfs)</span></div>
+        <div class="dir-entry"><span class="dir-name">/dev</span><span class="dir-desc">— arquivos de dispositivo (disco, terminal, zero, null…)</span></div>
+        <div class="dir-entry"><span class="dir-name">/mnt</span><span class="dir-desc">— ponto de montagem temporário convencional</span></div>
+        <div class="dir-entry"><span class="dir-name">/media</span><span class="dir-desc">— mídia removível montada automaticamente (pen-drive, CD)</span></div>
+        <div class="dir-entry"><span class="dir-name">/opt</span><span class="dir-desc">— software de terceiros auto-contido (Oracle, VSCode…)</span></div>
+        <div class="dir-entry"><span class="dir-name">/boot</span><span class="dir-desc">— arquivos de inicialização: kernel, initrd, grub</span></div>
+      </div>
+
+      <div class="info-box" style="margin:12px 0;">
+        <strong>O "/usr merge":</strong> em distros modernas <code>/bin</code>, <code>/sbin</code> e
+        <code>/lib</code> são apenas <em>links simbólicos</em> para <code>/usr/bin</code>,
+        <code>/usr/sbin</code> e <code>/usr/lib</code>. Confirme com <code>ls -ld /bin</code> — você
+        verá algo como <code>/bin -&gt; usr/bin</code>. A separação histórica existia porque
+        <code>/usr</code> podia estar em outro disco montado depois do boot.
+      </div>
+
+      <h4>Caminho absoluto × relativo</h4>
+      <p>
+        Um <strong>caminho absoluto</strong> começa em <code>/</code> (a raiz) e é sempre o mesmo,
+        independente de onde você esteja. Um <strong>caminho relativo</strong> parte do diretório
+        atual. <code>.</code> é o diretório atual, <code>..</code> é o pai e <code>~</code> é o home.
+      </p>
+      <pre><span class="prompt">$</span> cd /var/log
+<span class="prompt">$</span> cat syslog          <span class="comment"># relativo → /var/log/syslog</span>
+<span class="prompt">$</span> cat /etc/hostname   <span class="comment"># absoluto → sempre o mesmo</span>
+<span class="prompt">$</span> cd ../..            <span class="comment"># sobe dois níveis → /</span>
+<span class="prompt">$</span> cd -                <span class="comment"># volta ao diretório anterior</span></pre>
+
+      <div class="cmd-label">Explorar o FHS no terminal</div>
+      <pre><span class="prompt">$</span> ls -ld /bin /sbin /lib   <span class="comment"># veja os symlinks do /usr merge</span>
+<span class="prompt">$</span> ls -lah /
+<span class="prompt">$</span> du -sh /var/log/*  2>/dev/null | sort -rh | head -10
+<span class="prompt">$</span> file /dev/null /dev/zero /dev/random
+<span class="out">/dev/null:   character special (1/3)
+/dev/zero:   character special (1/5)
+/dev/random: character special (1/8)</span></pre>
+
+      <div class="info-box">
+        <strong>LPI Reference:</strong> Linux Essentials Topic 4.2 — Understanding Computer Hardware;
+        LPIC-1 Objective 104.7 — Find system files and place files in the correct location (FHS).
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ BLOCO 5 ════════════════ -->
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-block-title">Bloco 5 — O Processo e sua Gestão pelo Kernel</span>
+    </div>
+    <div class="time-block-body">
+
+      <h3>O que é, afinal, um processo?</h3>
+      <p>
+        No Bloco 1 vimos o processo como uma das grandes <em>abstrações</em> do SO. Agora vamos
+        abrir a caixa. Um <strong>processo</strong> é um <strong>programa em execução</strong>: não é
+        o arquivo no disco (isso é o <em>programa</em>), mas a <em>instância viva</em> dele —
+        código carregado na memória, mais todo o estado que o kernel mantém para acompanhá-lo. O
+        mesmo programa (<code>/usr/bin/vim</code>) pode originar dezenas de processos simultâneos e
+        independentes.
+      </p>
+
+      <h4>A imagem de um processo na memória</h4>
+      <p>
+        Cada processo enxerga seu próprio espaço de endereços virtual (Bloco 2), organizado em
+        regiões bem definidas:
+      </p>
+      <div class="dir-tree">
+        <div class="dir-entry"><span class="dir-name">text (código)</span><span class="dir-desc">— as instruções da CPU; read-only e compartilhável entre processos do mesmo binário</span></div>
+        <div class="dir-entry"><span class="dir-name">data / bss</span><span class="dir-desc">— variáveis globais/estáticas (inicializadas e não inicializadas)</span></div>
+        <div class="dir-entry"><span class="dir-name">heap</span><span class="dir-desc">— memória dinâmica (malloc/brk/mmap); cresce "para cima"</span></div>
+        <div class="dir-entry"><span class="dir-name">stack</span><span class="dir-desc">— variáveis locais e quadros de chamada de função; cresce "para baixo"</span></div>
+      </div>
+      <p style="margin-top:12px;">
+        Além da memória, o kernel guarda para cada processo um bloco de controle
+        (o <strong>PCB</strong>, no Linux a estrutura <code>task_struct</code>) com sua identidade e
+        contexto:
+      </p>
+      <div class="flex-gap" style="margin-top:8px;">
+        <span class="tag tag-blue">PID — identificador único</span>
+        <span class="tag tag-green">PPID — PID do processo pai</span>
+        <span class="tag tag-yellow">UID/GID — dono e grupo</span>
+        <span class="tag tag-purple">tabela de descritores (0,1,2…)</span>
+        <span class="tag tag-orange">estado + prioridade (nice)</span>
+        <span class="tag tag-red">registradores salvos (contexto)</span>
+      </div>
+
+      <h3>Como um processo nasce: fork() + execve()</h3>
+      <p>
+        No Unix, um processo não é criado do nada — ele é sempre <strong>clonado</strong> de um pai.
+        O par de syscalls <code>fork()</code> + <code>execve()</code> é o coração do modelo:
+      </p>
+      <div class="steps">
+        <div class="step"><code>fork()</code> — o processo pai se <strong>duplica</strong>; o kernel cria um filho com uma cópia do espaço de endereços (via <em>copy-on-write</em>, sem copiar de fato até haver escrita). O filho recebe um novo PID.</div>
+        <div class="step"><code>fork()</code> retorna <strong>duas vezes</strong>: <code>0</code> no filho e o <code>PID do filho</code> no pai — é assim que cada um sabe quem é.</div>
+        <div class="step">O filho geralmente chama <code>execve("/bin/ls", …)</code>, que <strong>substitui</strong> sua imagem de memória pelo novo programa, mantendo o mesmo PID e os descritores herdados.</div>
+        <div class="step">O pai chama <code>wait()</code>/<code>waitpid()</code> para <strong>aguardar</strong> o término do filho e coletar seu código de saída (<em>reaping</em>).</div>
+      </div>
+      <div class="info-box" style="margin:12px 0;">
+        <strong>É esse o mecanismo do shell:</strong> quando você digita <code>ls</code>, o Bash faz
+        <code>fork()</code> de si mesmo e o filho faz <code>execve()</code> do <code>ls</code>. Por
+        isso o filho herda o <code>stdout</code> (fd 1) do terminal — e por isso o resultado aparece
+        na sua tela. O PID <code>1</code> (<code>systemd</code>/<code>init</code>) é o ancestral de
+        todos: veja com <code>pstree</code>.
+      </div>
+
+      <h3>Estados de um processo</h3>
+      <p>
+        O kernel move cada processo entre estados conforme ele disputa a CPU ou espera por I/O. A
+        coluna <code>STAT</code> de <code>ps aux</code> mostra a letra do estado:
+      </p>
+      <div class="card" style="padding:0; overflow-x:auto; margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Estado</th><th>Significado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>R</code></td><td>Running / Runnable</td><td>Executando na CPU ou na fila pronto para executar</td></tr>
+            <tr><td><code>S</code></td><td>Sleeping (interruptível)</td><td>Aguardando um evento (teclado, rede, timer); pode ser acordado por sinal</td></tr>
+            <tr><td><code>D</code></td><td>Uninterruptible sleep</td><td>Bloqueado em I/O de disco; não pode ser interrompido (nem por <code>kill -9</code>)</td></tr>
+            <tr><td><code>T</code></td><td>Stopped</td><td>Suspenso por <code>Ctrl+Z</code> ou sinal <code>SIGSTOP</code></td></tr>
+            <tr><td><code>Z</code></td><td>Zombie</td><td>Já terminou, mas o pai ainda não coletou seu código de saída</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Um <strong>zumbi</strong> (Z) é normal e efêmero — some assim que o pai faz <code>wait()</code>.
+        Vira problema só quando o pai esquece de coletar e acumula zumbis. Um <strong>órfão</strong>
+        (pai morreu antes do filho) é <em>adotado</em> pelo PID 1, que faz o <code>wait()</code> por ele.
+      </p>
+
+      <h3>Como o kernel decide quem roda: o escalonador</h3>
+      <p>
+        Há sempre mais processos prontos (<code>R</code>) do que núcleos de CPU. O
+        <strong>escalonador</strong> (<em>scheduler</em>, no Linux o CFS — <em>Completely Fair
+        Scheduler</em>) reparte a CPU em <strong>fatias de tempo</strong> de milissegundos e alterna
+        os processos tão rápido que criam a <em>ilusão</em> de simultaneidade (multitarefa preemptiva,
+        Bloco 1). Trocar de processo exige um <strong>context switch</strong>: salvar os registradores
+        do atual e carregar os do próximo — barato, mas não gratuito.
+      </p>
+      <p>
+        A <strong>prioridade</strong> influencia quanto tempo cada um recebe. O valor
+        <code>nice</code> vai de <code>-20</code> (mais prioritário) a <code>+19</code> (mais
+        "gentil", cede a CPU). Usuários comuns só conseguem <em>aumentar</em> o nice (baixar a
+        prioridade); baixá-lo exige root.
+      </p>
+      <div class="cmd-label">Observar e controlar processos e prioridades</div>
+      <pre><span class="prompt">$</span> ps -o pid,ppid,stat,ni,comm -p $$   <span class="comment"># dados do próprio shell ($$ = PID atual)</span>
+<span class="out">    PID    PPID STAT  NI COMMAND
+   2841    2833 Ss     0 bash</span>
+
+<span class="comment"># Iniciar um processo com prioridade reduzida</span>
+<span class="prompt">$</span> nice -n 10 sleep 100 &amp;
+<span class="prompt">$</span> renice -n 15 -p 4567   <span class="comment"># mudar a prioridade de um processo já rodando</span>
+
+<span class="comment"># O kernel expõe TUDO sobre um processo em /proc/PID</span>
+<span class="prompt">$</span> cat /proc/$$/status | grep -E "State|Pid|PPid|Uid"
+<span class="out">State:  S (sleeping)
+Pid:    2841
+PPid:   2833
+Uid:    1000    1000    1000    1000</span>
+
+<span class="prompt">$</span> ls /proc/$$/fd     <span class="comment"># descritores de arquivo abertos pelo shell</span>
+<span class="out">0  1  2  255</span></pre>
+
+      <h4>Sinais: conversando com processos</h4>
+      <p>
+        O kernel entrega <strong>sinais</strong> — interrupções assíncronas — para pedir que um
+        processo pare, recarregue ou termine. Você os dispara com <code>Ctrl+C</code>, <code>Ctrl+Z</code>
+        ou o comando <code>kill</code> (que, apesar do nome, apenas <em>envia um sinal</em>):
+      </p>
+      <div class="flex-gap">
+        <span class="tag tag-blue">SIGINT (2) — Ctrl+C, interromper</span>
+        <span class="tag tag-yellow">SIGTSTP (20) — Ctrl+Z, suspender</span>
+        <span class="tag tag-green">SIGTERM (15) — término educado (padrão)</span>
+        <span class="tag tag-red">SIGKILL (9) — mata na hora, não capturável</span>
+        <span class="tag tag-purple">SIGHUP (1) — recarregar config</span>
+      </div>
+
+      <div class="info-box">
+        <strong>LPI Reference:</strong> LPIC-1 Objective 103.5 — Create, monitor and kill processes;
+        103.6 — Modify process execution priorities.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ BLOCO 6 ════════════════ -->
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-block-title">Bloco 6 — Páginas de Manual e Documentação</span>
+    </div>
+    <div class="time-block-body">
+
+      <h3>Por que aprender a ler o <code>man</code> vale mais que decorar comandos</h3>
+      <p>
+        Ninguém memoriza todas as flags de todos os comandos — nem precisa. Um administrador
+        proficiente sabe <strong>encontrar</strong> a resposta na documentação que já vem instalada
+        na própria máquina, offline. A porta de entrada é o <code>man</code> (<em>manual</em>): cada
+        comando, syscall, arquivo de configuração e função de biblioteca tem sua página. Saber
+        navegá-las é objetivo explícito da LPI (LPIC-1 103.1).
+      </p>
+
+      <h3>As seções do manual</h3>
+      <p>
+        O manual é dividido em <strong>seções numeradas</strong>. Isso importa porque o mesmo nome
+        pode existir em várias — por exemplo, existe o <em>comando</em> <code>printf</code> (seção 1)
+        <em>e</em> a <em>função C</em> <code>printf</code> (seção 3):
+      </p>
+      <div class="card" style="padding:0; overflow-x:auto; margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr><th>Seção</th><th>Conteúdo</th><th>Exemplo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>1</code></td><td>Comandos de usuário</td><td><code>man 1 ls</code></td></tr>
+            <tr><td><code>2</code></td><td>Chamadas de sistema (syscalls)</td><td><code>man 2 read</code></td></tr>
+            <tr><td><code>3</code></td><td>Funções de biblioteca (glibc)</td><td><code>man 3 printf</code></td></tr>
+            <tr><td><code>4</code></td><td>Arquivos de dispositivo (/dev)</td><td><code>man 4 null</code></td></tr>
+            <tr><td><code>5</code></td><td>Formatos de arquivo e config</td><td><code>man 5 passwd</code></td></tr>
+            <tr><td><code>6</code></td><td>Jogos e diversões</td><td><code>man 6 fortune</code></td></tr>
+            <tr><td><code>7</code></td><td>Miscelânea (convenções, protocolos)</td><td><code>man 7 signal</code></td></tr>
+            <tr><td><code>8</code></td><td>Comandos de administração (root)</td><td><code>man 8 mount</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box" style="margin:12px 0;">
+        <strong>Note a diferença:</strong> <code>man passwd</code> abre a seção 1 (o comando que
+        troca a senha); <code>man 5 passwd</code> abre a seção 5 (o formato do arquivo
+        <code>/etc/passwd</code>). Quando há ambiguidade, o número da seção é obrigatório.
+      </div>
+
+      <h3>Anatomia de uma página de manual</h3>
+      <p>
+        Toda página segue a mesma estrutura padronizada — aprenda a "saltar" direto para a parte que
+        interessa:
+      </p>
+      <div class="dir-tree">
+        <div class="dir-entry"><span class="dir-name">NAME</span><span class="dir-desc">— nome do comando e resumo de uma linha</span></div>
+        <div class="dir-entry"><span class="dir-name">SYNOPSIS</span><span class="dir-desc">— forma de uso; <code>[ ]</code> = opcional, <code>...</code> = repetível</span></div>
+        <div class="dir-entry"><span class="dir-name">DESCRIPTION</span><span class="dir-desc">— explicação detalhada do comportamento</span></div>
+        <div class="dir-entry"><span class="dir-name">OPTIONS</span><span class="dir-desc">— cada flag e o que faz</span></div>
+        <div class="dir-entry"><span class="dir-name">EXAMPLES</span><span class="dir-desc">— usos práticos (nem toda página tem)</span></div>
+        <div class="dir-entry"><span class="dir-name">EXIT STATUS</span><span class="dir-desc">— códigos de retorno (0 = sucesso)</span></div>
+        <div class="dir-entry"><span class="dir-name">SEE ALSO</span><span class="dir-desc">— páginas relacionadas — o fio para continuar aprendendo</span></div>
+      </div>
+
+      <h3>Navegando dentro do <code>man</code></h3>
+      <p>
+        O <code>man</code> usa o paginador <code>less</code>. As teclas essenciais para não ficar
+        perdido:
+      </p>
+      <div class="card" style="padding:0; overflow-x:auto; margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr><th>Tecla</th><th>Ação</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Espaço</kbd> / <kbd>b</kbd></td><td>Avançar / voltar uma tela</td></tr>
+            <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Rolar linha a linha</td></tr>
+            <tr><td><kbd>/</kbd>padrão <kbd>Enter</kbd></td><td>Buscar "padrão" para frente</td></tr>
+            <tr><td><kbd>n</kbd> / <kbd>N</kbd></td><td>Próxima / anterior ocorrência da busca</td></tr>
+            <tr><td><kbd>g</kbd> / <kbd>G</kbd></td><td>Ir ao início / fim da página</td></tr>
+            <tr><td><kbd>q</kbd></td><td>Sair</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Quando você não sabe o nome do comando</h3>
+      <p>
+        O maior valor do sistema de manuais aparece quando você sabe <em>o que</em> quer fazer, mas
+        não <em>qual</em> comando usar. É aí que entram a busca por palavra-chave e o resumo:
+      </p>
+      <div class="cmd-label">Descobrir comandos e consultar rápido</div>
+      <pre><span class="comment"># Buscar por palavra-chave em TODAS as descrições (NAME) das páginas</span>
+<span class="prompt">$</span> apropos "copy files"      <span class="comment"># idêntico a: man -k "copy files"</span>
+<span class="out">cp (1)               - copy files and directories
+install (1)          - copy files and set attributes
+scp (1)              - secure copy (remote file copy program)</span>
+
+<span class="comment"># Resumo de uma linha de um comando (a seção NAME)</span>
+<span class="prompt">$</span> whatis ls             <span class="comment"># idêntico a: man -f ls</span>
+<span class="out">ls (1)               - list directory contents</span>
+
+<span class="comment"># Em quais seções existe uma página com esse nome?</span>
+<span class="prompt">$</span> man -f printf
+<span class="out">printf (1)           - format and print data
+printf (3)           - formatted output conversion</span></pre>
+
+      <h3>Além do <code>man</code>: outras fontes na máquina</h3>
+      <pre><span class="prompt">$</span> ls --help            <span class="comment"># ajuda rápida embutida no próprio programa (builtins e GNU)</span>
+<span class="prompt">$</span> help cd              <span class="comment"># ajuda de um BUILTIN do Bash (cd não tem man próprio)</span>
+<span class="prompt">$</span> info coreutils       <span class="comment"># manual hipertexto do GNU, mais extenso que o man</span>
+<span class="prompt">$</span> ls /usr/share/doc/   <span class="comment"># READMEs, changelogs e exemplos dos pacotes instalados</span></pre>
+      <div class="info-box" style="margin:12px 0;">
+        <strong>Regra prática:</strong> use <code>--help</code> para lembrar rápido uma flag,
+        <code>man</code> para entender um comando a fundo, <code>apropos</code> quando não sabe o
+        nome, e sempre siga o <strong>SEE ALSO</strong> — é como um comando "puxa" o próximo.
+      </div>
+
+      <div class="info-box">
+        <strong>LPI Reference:</strong> LPIC-1 Objective 103.1 — Work on the command line (uso de
+        <code>man</code>, <code>info</code>, <code>/usr/share/doc</code>).
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ LAB 1 ════════════════ -->
+  <h2>Laboratórios Guiados</h2>
+
+  <div class="card">
+    <div class="lab-header">
+      <div class="lab-num">01</div>
+      <div>
+        <h3>Exploração do Sistema de Arquivos e do /proc</h3>
+        <p>Navegação FHS, leitura de arquivos do kernel e coleta de informações do sistema</p>
+      </div>
+    </div>
+
+    <div class="flex-gap" style="margin-bottom:16px;">
+      <span class="tag tag-purple">40 min</span>
+      <span class="tag tag-blue">Individual</span>
+      <span class="tag tag-green">Sem root necessário</span>
+    </div>
+
+    <h4>Objetivos do Lab 1</h4>
+    <ul style="margin:0 0 16px 20px; line-height:2;">
+      <li>Navegar pela hierarquia FHS com <code>cd</code> e <code>ls</code></li>
+      <li>Ler informações do kernel via <code>/proc</code></li>
+      <li>Entender o que são arquivos de dispositivo em <code>/dev</code></li>
+      <li>Usar <code>find</code> para localizar arquivos</li>
+    </ul>
+
+    <h4>Parte A — Explorando a raiz e /proc</h4>
+    <div class="cmd-label">Comandos e resultados esperados</div>
+    <pre><span class="comment"># 1. Ver informações do processador</span>
+<span class="prompt">$</span> cat /proc/cpuinfo | grep "model name" | head -1
+<span class="out">model name  : Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz</span>
+
+<span class="comment"># 2. Ver informações de memória RAM</span>
+<span class="prompt">$</span> cat /proc/meminfo | head -5
+<span class="out">MemTotal:       16384000 kB
+MemFree:         8192000 kB
+MemAvailable:   10240000 kB
+Buffers:          512000 kB
+Cached:          2048000 kB</span>
+
+<span class="comment"># 3. Ver tempo ligado (uptime do kernel)</span>
+<span class="prompt">$</span> cat /proc/uptime
+<span class="out">3600.12 7120.45</span>
+<span class="comment"># 1o campo: segundos ligado | 2o: soma do tempo idle de todos os CPUs</span>
+
+<span class="comment"># 4. Ver sistemas de arquivos suportados pelo kernel</span>
+<span class="prompt">$</span> cat /proc/filesystems
+<span class="out">nodev   sysfs
+nodev   tmpfs
+nodev   bdev
+        ext3
+        ext4
+        xfs
+nodev   proc</span>
+
+<span class="comment"># 5. Informações do PID 1 (init/systemd)</span>
+<span class="prompt">$</span> cat /proc/1/cmdline | tr '\0' ' '
+<span class="out">/sbin/init splash</span>
+
+<span class="prompt">$</span> ls -la /proc/1/
+<span class="comment"># Explore: fd/, maps, status, environ…</span></pre>
+
+    <h4>Parte B — Dispositivos e Filesystem</h4>
+    <pre><span class="comment"># 6. Ver dispositivos de bloco montados</span>
+<span class="prompt">$</span> lsblk
+<span class="out">NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0    20G  0 disk
+├─sda1   8:1    0   512M  0 part /boot/efi
+├─sda2   8:2    0     1G  0 part /boot
+└─sda3   8:3    0  18.5G  0 part /</span>
+
+<span class="comment"># 7. Ver sistemas de arquivos montados</span>
+<span class="prompt">$</span> df -hT
+<span class="out">Filesystem     Type      Size  Used Avail Use% Mounted on
+/dev/sda3      ext4       19G  5.2G   13G  29% /
+tmpfs          tmpfs     7.9G     0  7.9G   0% /dev/shm</span>
+
+<span class="comment"># 8. Procurar arquivos de configuração modificados recentemente</span>
+<span class="prompt">$</span> find /etc -name "*.conf" -mtime -7 -ls 2>/dev/null | head -10
+
+<span class="comment"># 9. Contar linhas em /var/log/syslog</span>
+<span class="prompt">$</span> wc -l /var/log/syslog 2>/dev/null || wc -l /var/log/kern.log
+<span class="out">8472 /var/log/syslog</span>
+
+<span class="comment"># 10. Ver últimas 5 linhas do log do sistema</span>
+<span class="prompt">$</span> tail -5 /var/log/syslog
+<span class="out">Jun  7 10:00:01 ubuntu CRON[1234]: (root) CMD (command -v debian-sa1 &gt; /dev/null &amp;&amp; debian-sa1 1 1)</span></pre>
+
+    <h4>Parte C — Redirecionamentos e pipes</h4>
+    <pre><span class="comment"># 11. Redirecionar saída para arquivo</span>
+<span class="prompt">$</span> uname -a > /tmp/sysinfo.txt
+<span class="prompt">$</span> cat /proc/cpuinfo >> /tmp/sysinfo.txt
+<span class="prompt">$</span> wc -l /tmp/sysinfo.txt
+
+<span class="comment"># 12. Filtrar com grep e contar</span>
+<span class="prompt">$</span> grep -c "processor" /proc/cpuinfo
+<span class="out">8</span>    <span class="comment"># número de CPUs lógicas</span>
+
+<span class="comment"># 13. Pipeline: listar arquivos maiores em /usr/bin</span>
+<span class="prompt">$</span> ls -lhS /usr/bin | head -10</pre>
+
+    <div class="warn-box">
+      <strong>Ponto de verificação:</strong> O aluno deve conseguir responder:
+      Quantos processadores lógicos o sistema tem? Quanta RAM total disponível?
+      Qual filesystem está em <code>/</code>? Quando o sistema foi iniciado?
+    </div>
+  </div>
+
+  <!-- ════════════════ LAB 2 ════════════════ -->
+  <div class="card" style="margin-top:24px;">
+    <div class="lab-header">
+      <div class="lab-num">02</div>
+      <div>
+        <h3>Processos, Permissões e Scripts Básicos</h3>
+        <p>Gerenciamento de processos, modelo de permissões Unix e criação do primeiro script</p>
+      </div>
+    </div>
+
+    <div class="flex-gap" style="margin-bottom:16px;">
+      <span class="tag tag-purple">40 min</span>
+      <span class="tag tag-blue">Individual</span>
+      <span class="tag tag-yellow">Requer sudo em alguns passos</span>
+    </div>
+
+    <h4>Parte A — Processos</h4>
+    <pre><span class="comment"># 1. Listar todos os processos</span>
+<span class="prompt">$</span> ps aux | head -15
+<span class="out">USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1 169460 13520 ?        Ss   09:00   0:02 /sbin/init splash
+root           2  0.0  0.0      0     0 ?        S    09:00   0:00 [kthreadd]</span>
+
+<span class="comment"># 2. Árvore de processos</span>
+<span class="prompt">$</span> pstree -p | head -20
+
+<span class="comment"># 3. Ver processos em tempo real</span>
+<span class="prompt">$</span> top      <span class="comment"># pressione 'q' para sair</span>
+<span class="prompt">$</span> htop     <span class="comment"># versão melhorada (instalar se necessário)</span>
+
+<span class="comment"># 4. Executar processo em background</span>
+<span class="prompt">$</span> sleep 300 &amp;
+<span class="out">[1] 4567</span>
+
+<span class="prompt">$</span> jobs
+<span class="out">[1]+  Running    sleep 300 &amp;</span>
+
+<span class="prompt">$</span> ps -p 4567
+<span class="out">  PID TTY          TIME CMD
+ 4567 pts/0    00:00:00 sleep</span>
+
+<span class="comment"># 5. Matar o processo</span>
+<span class="prompt">$</span> kill 4567
+<span class="out">[1]+  Terminated   sleep 300</span>
+
+<span class="comment"># 6. Ver sinais disponíveis</span>
+<span class="prompt">$</span> kill -l | head -5
+<span class="out"> 1) SIGHUP   2) SIGINT   3) SIGQUIT  4) SIGILL   5) SIGTRAP</span></pre>
+
+    <h4>Parte B — Modelo de Permissões Unix</h4>
+    <pre><span class="comment"># 7. Criar arquivo e ver permissões</span>
+<span class="prompt">$</span> touch /tmp/teste.txt
+<span class="prompt">$</span> ls -l /tmp/teste.txt
+<span class="out">-rw-r--r-- 1 marcos marcos 0 Jun  7 10:15 /tmp/teste.txt</span>
+
+<span class="comment">#  _ rw- r-- r--</span>
+<span class="comment">#  │  │   │   └── outros:   leitura</span>
+<span class="comment">#  │  │   └────── grupo:    leitura</span>
+<span class="comment">#  │  └────────── dono:     leitura + escrita</span>
+<span class="comment">#  └───────────── tipo: '-' arquivo, 'd' dir, 'l' symlink</span>
+
+<span class="comment"># 8. Chmod em notação octal e simbólica</span>
+<span class="prompt">$</span> chmod 755 /tmp/teste.txt
+<span class="prompt">$</span> ls -l /tmp/teste.txt
+<span class="out">-rwxr-xr-x 1 marcos marcos 0 Jun  7 10:15 /tmp/teste.txt</span>
+
+<span class="prompt">$</span> chmod u-x,o-r /tmp/teste.txt
+<span class="out">-rw-r-x--- ...</span>
+
+<span class="comment"># 9. Criar diretório e ver herança</span>
+<span class="prompt">$</span> mkdir -p /tmp/lab2/subdir
+<span class="prompt">$</span> ls -la /tmp/lab2/
+
+<span class="comment"># 10. Verificar identidade de um arquivo</span>
+<span class="prompt">$</span> stat /tmp/teste.txt
+<span class="out">  File: /tmp/teste.txt
+  Size: 0          Blocks: 0       IO Block: 4096  regular empty file
+Device: 8,3     Inode: 131073     Links: 1
+Access: (0640/-rw-r-----)  Uid: (1000/marcos)  Gid: (1000/marcos)</span></pre>
+
+    <h4>Parte C — Primeiro Script Bash</h4>
+    <pre><span class="comment"># 11. Criar o script</span>
+<span class="prompt">$</span> cat > ~/sysreport.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+echo "=== Relatório do Sistema ==="
+echo "Data/Hora : $(date)"
+echo "Hostname  : $(hostname)"
+echo "Usuário   : $(whoami)"
+echo "Kernel    : $(uname -r)"
+echo "Uptime    : $(uptime -p)"
+echo ""
+echo "--- CPU ---"
+grep "model name" /proc/cpuinfo | head -1 | cut -d: -f2
+echo ""
+echo "--- Memória ---"
+free -h
+echo ""
+echo "--- Disco ---"
+df -h /
+EOF
+
+<span class="comment"># 12. Tornar executável e rodar</span>
+<span class="prompt">$</span> chmod +x ~/sysreport.sh
+<span class="prompt">$</span> ~/sysreport.sh</pre>
+
+    <pre><span class="out">=== Relatório do Sistema ===
+Data/Hora : Sat Jun  7 10:20:00 UTC 2026
+Hostname  : ubuntu-lab
+Usuário   : marcos
+Kernel    : 6.8.0-51-generic
+Uptime    : up 1 hour, 20 minutes
+
+--- CPU ---
+ Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+
+--- Memória ---
+               total        used        free
+Mem:            16Gi        5.2Gi       8.1Gi
+Swap:          2.0Gi          0B        2.0Gi
+
+--- Disco ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3        19G  5.2G   13G  29% /</span></pre>
+
+    <div class="warn-box">
+      <strong>Ponto de verificação:</strong> O script deve executar sem erros, mostrar todas as
+      seções e o aluno deve conseguir explicar cada linha do código.
+    </div>
+  </div>
+
+  <!-- ════════════════ DESAFIO ════════════════ -->
+  <h2>Desafio Prático Individual</h2>
+
+  <div class="challenge">
+    <div class="challenge-title">
+      ⚡ Desafio — "Investigador de Sistema"
+    </div>
+    <p style="margin-bottom:16px;">
+      <strong>Duração:</strong> 25 minutos &nbsp;|&nbsp;
+      <strong>Formato:</strong> Individual &nbsp;|&nbsp;
+      <strong>Entregável:</strong> Arquivo <code>/tmp/relatorio_individual.txt</code>
+    </p>
+
+    <h4 style="color:#7A5C00;">Missão</h4>
+    <p style="margin-bottom:12px;">
+      Você recebeu acesso a um servidor Linux desconhecido. Produza um relatório de reconhecimento do sistema respondendo às perguntas abaixo
+      <em>usando apenas a linha de comando</em>. Todos os comandos devem ser registrados
+      no arquivo de relatório.
+    </p>
+
+    <h4 style="color:#7A5C00;">Perguntas a responder</h4>
+    <pre><span class="comment"># Crie o arquivo de relatório</span>
+<span class="prompt">$</span> exec > >(tee /tmp/relatorio_individual.txt) 2>&1
+<span class="prompt">$</span> echo "Aluno: [Seu Nome] — $(date)"
+
+<span class="comment"># Q1: Qual versão exata do kernel está em uso?</span>
+<span class="prompt">$</span> uname -r
+
+<span class="comment"># Q2: Quantos usuários existem no sistema (linhas em /etc/passwd)?</span>
+<span class="prompt">$</span> wc -l /etc/passwd
+
+<span class="comment"># Q3: Qual é o shell padrão do usuário atual?</span>
+<span class="prompt">$</span> echo $SHELL
+
+<span class="comment"># Q4: Quais shells estão disponíveis no sistema?</span>
+<span class="prompt">$</span> cat /etc/shells
+
+<span class="comment"># Q5: Qual é o maior arquivo em /usr/bin? (nome e tamanho)</span>
+<span class="prompt">$</span> ls -lhS /usr/bin | head -3
+
+<span class="comment"># Q6: Quantos processos estão rodando agora?</span>
+<span class="prompt">$</span> ps aux | wc -l
+
+<span class="comment"># Q7: Qual processo consome mais CPU no momento?</span>
+<span class="prompt">$</span> ps aux --sort=-%cpu | head -3
+
+<span class="comment"># Q8: Qual é o inode do arquivo /etc/passwd?</span>
+<span class="prompt">$</span> stat /etc/passwd | grep Inode
+
+<span class="comment"># Q9: Crie um arquivo em /tmp com seu nome e exiba suas permissões em octal</span>
+<span class="prompt">$</span> touch /tmp/prova.txt
+<span class="prompt">$</span> stat -c "%a %n" /tmp/prova.txt
+
+<span class="comment"># Q10: Escreva uma linha de comando ONE-LINER que mostre</span>
+<span class="comment">#      apenas o nome dos 5 processos que mais consomem memória</span>
+<span class="prompt">$</span> ps aux --sort=-%mem | awk 'NR>1{print $11}' | head -5</pre>
+
+    <h4 style="color:#7A5C00; margin-top:20px;">Bônus (para alunos avançados)</h4>
+    <pre><span class="comment"># Crie um script que monitora o uso de CPU a cada 2 segundos por 10 vezes</span>
+<span class="prompt">$</span> for i in $(seq 1 10); do
+    echo -n "$(date +%T) CPU: "
+    top -bn1 | grep "Cpu(s)" | awk '{print $2}' | tr -d '%us,'
+    sleep 2
+  done</pre>
+  </div>
+
+  <!-- ════════════════ REFERÊNCIA DE COMANDOS ════════════════ -->
+  <h2>Referência Rápida de Comandos</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3 style="margin-top:0;">Navegação</h3>
+      <pre style="margin:0; font-size:0.82rem;">pwd    → diretório atual
+cd     → mudar diretório
+ls -la → listar com detalhes
+tree   → árvore visual
+find   → buscar arquivos</pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Arquivos</h3>
+      <pre style="margin:0; font-size:0.82rem;">cat / less / more → ler
+head / tail       → início/fim
+cp / mv / rm      → copiar/mover/apagar
+touch             → criar/atualizar timestamp
+stat / file       → metadados</pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Sistema</h3>
+      <pre style="margin:0; font-size:0.82rem;">uname -a  → info do kernel
+uptime    → tempo ligado
+free -h   → memória
+df -h     → disco
+lsblk     → dispositivos</pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Processos</h3>
+      <pre style="margin:0; font-size:0.82rem;">ps aux    → listar processos
+top/htop  → monitor interativo
+kill PID  → encerrar processo
+jobs/bg/fg → controle de jobs
+pstree    → árvore de processos</pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Permissões</h3>
+      <pre style="margin:0; font-size:0.82rem;">chmod 755 → alterar permissões
+chown     → mudar dono
+chgrp     → mudar grupo
+umask     → máscara padrão
+id / whoami → identidade</pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Texto / Filtros</h3>
+      <pre style="margin:0; font-size:0.82rem;">grep      → buscar padrões
+wc -l     → contar linhas
+sort      → ordenar
+cut       → extrair campos
+awk       → processamento avançado</pre>
+    </div>
+  </div>
+
+  <!-- ════════════════ CHECKLIST DE AVALIAÇÃO ════════════════ -->
+  <h2>Checklist de Avaliação Prática</h2>
+
+  <div class="card" style="padding:0; overflow:hidden;">
+    <table>
+      <thead>
+        <tr>
+          <th>Critério</th>
+          <th><span class="tag tag-green">Iniciante</span></th>
+          <th><span class="tag tag-yellow">Intermediário</span></th>
+          <th><span class="tag tag-red">Avançado</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Kernel e Syscall</strong></td>
+          <td>Sabe dizer o que é o kernel e ler <code>uname -r</code></td>
+          <td>Explica a diferença entre kernel/user space e o papel das syscalls</td>
+          <td>Usa <code>strace</code> e interpreta as chamadas de sistema de um processo</td>
+        </tr>
+        <tr>
+          <td><strong>Navegação FHS</strong></td>
+          <td>Navega entre diretórios com <code>cd</code> e lista com <code>ls</code></td>
+          <td>Sabe o propósito de cada diretório raiz e usa <code>find</code></td>
+          <td>Localiza arquivos de configuração, logs e explica a hierarquia sem ajuda</td>
+        </tr>
+        <tr>
+          <td><strong>Shell / Bash</strong></td>
+          <td>Executa comandos básicos com opções simples</td>
+          <td>Usa pipes, redirecionamentos e variáveis de ambiente</td>
+          <td>Escreve scripts com loops, condicionais e tratamento de saída</td>
+        </tr>
+        <tr>
+          <td><strong>Processos</strong></td>
+          <td>Lista processos com <code>ps</code> e usa <code>top</code></td>
+          <td>Envia sinais, controla jobs em background e usa <code>pstree</code></td>
+          <td>Analisa <code>/proc/PID</code>, explica o scheduler e estados de processo</td>
+        </tr>
+        <tr>
+          <td><strong>Permissões</strong></td>
+          <td>Lê a saída de <code>ls -l</code> e entende rwx</td>
+          <td>Usa <code>chmod</code> em notação octal e simbólica; entende dono/grupo</td>
+          <td>Configura permissões especiais (SUID, SGID, sticky) e usa <code>umask</code></td>
+        </tr>
+        <tr>
+          <td><strong>Distribuições</strong></td>
+          <td>Nomeia pelo menos 3 distribuições conhecidas</td>
+          <td>Diferencia famílias (Debian, Red Hat, Arch) e gerenciadores de pacotes</td>
+          <td>Explica o modelo de desenvolvimento, ciclos de release e filosofia de cada família</td>
+        </tr>
+        <tr>
+          <td><strong>Documentação</strong></td>
+          <td>Usa <code>--help</code> para ver opções</td>
+          <td>Navega no <code>man</code> e busca seções específicas</td>
+          <td>Usa <code>info</code>, <code>apropos</code> e a documentação LPI online como referência</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ════════════════ PONTUAÇÃO ════════════════ -->
+  <h3>Pontuação Sugerida</h3>
+  <div class="card-grid">
+    <div class="card" style="border-color:rgba(34,197,94,0.3);">
+      <div class="tag tag-green" style="margin-bottom:8px;">Iniciante — 0 a 5 pts</div>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Executa comandos básicos com orientação; precisa de ajuda para navegar;
+        entende conceitualmente o que é um SO mas não sabe explorar autonomamente.
+      </p>
+    </div>
+    <div class="card" style="border-color:rgba(234,179,8,0.3);">
+      <div class="tag tag-yellow" style="margin-bottom:8px;">Intermediário — 6 a 8 pts</div>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Navega e usa filtros sem ajuda; escreve scripts simples; explica syscalls e FHS;
+        resolve o desafio com referência à documentação.
+      </p>
+    </div>
+    <div class="card" style="border-color:rgba(239,68,68,0.3);">
+      <div class="tag tag-red" style="margin-bottom:8px;">Avançado — 9 a 10 pts</div>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Resolve o desafio completo com bônus; usa <code>strace</code> e <code>/proc</code>
+        proficientemente; explica trade-offs entre distribuições; scripts robustos.
+      </p>
+    </div>
+  </div>
+
+  <!-- ════════════════ TAREFA DE FIXAÇÃO ════════════════ -->
+  <h2>Tarefa de Fixação (para casa)</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Entrega: próxima aula</h3>
+    <p style="color:var(--muted); margin-bottom:20px;">
+      A tarefa deve ser entregue como um arquivo <code>tarefa01.sh</code> — um script Bash
+      executável que, quando rodado, exibe todos os resultados abaixo.
+    </p>
+
+    <h4>Requisitos do script</h4>
+    <ul class="checklist">
+      <li><span class="check-box"></span>Exibir nome, versão do kernel e distribuição (leia <code>/etc/os-release</code>)</li>
+      <li><span class="check-box"></span>Listar os 5 maiores arquivos em <code>/var/log</code> com tamanhos legíveis</li>
+      <li><span class="check-box"></span>Mostrar quantos processos cada usuário tem rodando (dica: <code>ps aux | awk</code>)</li>
+      <li><span class="check-box"></span>Exibir as 3 partições com maior uso percentual de disco</li>
+      <li><span class="check-box"></span>Criar um diretório <code>~/lab01</code> com 3 subdiretórios e permissões diferentes</li>
+      <li><span class="check-box"></span>Escrever um <em>here-document</em> com um mini-relatório em <code>~/lab01/relatorio.txt</code></li>
+      <li><span class="check-box"></span>Usar pelo menos 1 loop, 1 condicional e 1 pipe no script</li>
+      <li><span class="check-box"></span><strong>Bônus:</strong> Detectar se <code>systemd</code> é o init e listar os 5 serviços ativos</li>
+    </ul>
+
+    <div class="cmd-label">Esqueleto inicial (modifique e expanda)</div>
+    <pre>#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== Tarefa 01 — Fundamentos de SO e Linux ==="
+echo "Aluno: SEU NOME AQUI"
+echo "Data:  $(date '+%Y-%m-%d %H:%M:%S')"
+echo ""
+
+<span class="comment"># 1. Informações do sistema</span>
+echo "--- Sistema ---"
+source /etc/os-release
+echo "Distro  : $PRETTY_NAME"
+echo "Kernel  : $(uname -r)"
+echo "Arch    : $(uname -m)"
+echo ""
+
+<span class="comment"># 2. Maiores arquivos em /var/log</span>
+echo "--- Maiores arquivos em /var/log ---"
+<span class="comment"># ... seu código aqui ...</span>
+echo ""
+
+<span class="comment"># 3. Processos por usuário</span>
+echo "--- Processos por usuário ---"
+<span class="comment"># ... seu código aqui ...</span>
+echo ""
+
+<span class="comment"># 4–8: complete os demais requisitos...</span></pre>
+  </div>
+
+  <!-- ════════════════ RECURSOS ════════════════ -->
+  <h2>Recursos e Referências</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3 style="margin-top:0;">LPI (referência principal)</h3>
+      <ul style="list-style:none; line-height:2.2;">
+        <li>📄 <a href="https://learning.lpi.org/en/learning-materials/010-160/" target="_blank" rel="noopener">Linux Essentials — Topics 3 &amp; 4</a></li>
+        <li>📄 <a href="https://www.lpi.org/our-certifications/lpic-1-overview/" target="_blank" rel="noopener">LPIC-1 Objectives 101.1, 103.1, 104.7</a></li>
+        <li>📄 <a href="https://learning.lpi.org/en/" target="_blank" rel="noopener">LPI Learning Materials</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Documentação online</h3>
+      <ul style="list-style:none; line-height:2.2;">
+        <li>📖 <code>man bash</code> — manual completo do Bash</li>
+        <li>📖 <a href="https://www.kernel.org/doc/html/latest/" target="_blank" rel="noopener">The Linux Kernel Documentation</a></li>
+        <li>📖 <a href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener">Filesystem Hierarchy Standard (FHS 3.0)</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Leitura complementar</h3>
+      <ul style="list-style:none; line-height:2.2;">
+        <li>📚 <a href="https://linuxcommand.org/tlcl.php" target="_blank" rel="noopener">"The Linux Command Line" — W. Shotts (PDF grátis)</a></li>
+        <li>📚 <a href="https://nostarch.com/howlinuxworks3" target="_blank" rel="noopener">"How Linux Works" — B. Ward</a></li>
+        <li>📚 <a href="https://tldr.sh/" target="_blank" rel="noopener">tldr.sh — exemplos rápidos de comandos</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ════════════════ ORIENTAÇÕES GERAIS ════════════════ -->
+  <h2>Orientações Gerais</h2>
+
+  <div class="card" style="border-color:rgba(105,54,196,0.3);">
+    <h4>Como aproveitar melhor este módulo</h4>
+    <ul style="line-height:2.2; margin-left:20px;">
+      <li>Rode o <code>strace</code> em um simples <code>ls</code> para ver, ao vivo, quantas chamadas de sistema um comando trivial dispara — é o que torna o conceito de syscall concreto</li>
+      <li>Não apenas execute os comandos: procure <em>explicar em voz alta</em> a saída de cada um antes de seguir para o próximo</li>
+      <li>Sempre que possível, relacione cada comando ao objetivo LPI correspondente — isso constrói consciência do caminho de certificação</li>
+      <li>Refaça os dois laboratórios sem olhar o passo a passo; a autonomia é o objetivo final</li>
+      <li>Tente o bônus do desafio: é onde os conceitos de processo, filtro e script se juntam</li>
+      <li>Mantenha o <code>man</code> aberto ao lado — consultar a documentação é uma habilidade tão importante quanto memorizar comandos</li>
+    </ul>
+
+    <h4>Erros comuns a evitar</h4>
+    <ul style="line-height:2.2; margin-left:20px;">
+      <li>Confundir <code>/</code> (raiz) com <code>~</code> (home) ao copiar caminhos</li>
+      <li>Esquecer o espaço entre o comando e as opções (<code>ls-la</code> vs <code>ls -la</code>)</li>
+      <li>Usar <code>rm</code> sem cuidado — lembre-se de que não há lixeira no terminal</li>
+      <li>Interpretar mal a saída de <code>ps aux</code>: ela mostra os processos de <em>todos</em> os usuários, não apenas os seus</li>
+    </ul>
+  </div>
+
+    </div><!-- /page-content -->
+
+    <!-- ── Page Navigation ── -->
+    <div class="page-nav">
+      <div class="page-nav-inner">
+        <span class="nav-disabled">‹ Anterior</span>
+        <span class="nav-center">Módulo 01 · 1 de 1 disponível</span>
+        <span class="nav-disabled">Módulo 02 · Em breve ›</span>
+      </div>
+    </div>
+
+  </div><!-- /canvas-main -->
+</div><!-- /canvas-shell -->
+
+<script>
+(function(){
+  var b = document.querySelector('.course-banner') || document.querySelector('.course-header');
+  if(!b) return;
+  var onScroll = function(){ b.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

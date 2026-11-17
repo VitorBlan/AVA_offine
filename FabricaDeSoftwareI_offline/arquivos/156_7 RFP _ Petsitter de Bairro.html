@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RFP — Petsitter de Bairro · Fábrica de Software I</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2a5298;
+      --accent: #0ea5e9;
+      --accent-light: #e0f2fe;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      line-height: 1.7;
+    }
+    .doc-nav {
+      position:sticky; top:0; z-index:999;
+      background:#1e3a5f;
+      display:flex; align-items:center; gap:.5rem;
+      padding:.55rem 1.2rem;
+      box-shadow:0 2px 8px rgba(0,0,0,.25);
+      font-size:.8rem;
+    }
+    .doc-nav a {
+      color:rgba(255,255,255,.75); text-decoration:none;
+      padding:.3rem .65rem; border-radius:6px;
+      display:flex; align-items:center; gap:.35rem;
+      transition:background .15s,color .15s; white-space:nowrap;
+    }
+    .doc-nav a:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .doc-nav .sep { color:rgba(255,255,255,.25); }
+    .doc-nav .current {
+      color:#fff; font-weight:600;
+      background:rgba(255,255,255,.12); border-radius:6px;
+      padding:.3rem .65rem;
+    }
+    .doc-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--success), var(--accent));
+    }
+    .doc-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      margin-bottom: .5rem;
+      color: #fff;
+      border-bottom: none;
+    }
+    .doc-header .subtitle {
+      font-size: .95rem;
+      opacity: .85;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #fff;
+    }
+    .doc-header .badge {
+      display: inline-block;
+      margin: 1rem .25rem 0;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      letter-spacing: .3px;
+    }
+    .content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+    h1.sec {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin: 2.4rem 0 .9rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--gray-200);
+    }
+    h1.sec:first-of-type { margin-top: 0; }
+    .section-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: .75rem;
+      padding: .15rem .5rem;
+      border-radius: 4px;
+      margin-right: .5rem;
+      vertical-align: middle;
+    }
+    p { margin: .6rem 0; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      background: #fff;
+    }
+    thead { background: var(--primary); color: #fff; }
+    thead th {
+      padding: .7rem .8rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: .82rem;
+      letter-spacing: .2px;
+    }
+    tbody tr { border-bottom: 1px solid var(--gray-100); }
+    tbody tr:nth-child(even) { background: var(--gray-50); }
+    tbody td { padding: .6rem .8rem; vertical-align: top; }
+    code {
+      font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
+      font-size: .85em;
+      background: var(--gray-100);
+      padding: .15em .4em;
+      border-radius: 4px;
+      color: var(--primary-light);
+    }
+    ul, ol { margin: .5rem 0 .8rem 1.5rem; }
+    li { margin: .35rem 0; }
+    li::marker { color: var(--accent); }
+    blockquote {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: .8rem 1.2rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: .9rem;
+      color: var(--gray-700);
+    }
+    blockquote strong { color: var(--primary); }
+    .callout-warning {
+      border-left: 4px solid var(--warning);
+      background: #fffbeb;
+      padding: .8rem 1.2rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: .9rem;
+      color: var(--gray-700);
+    }
+    .callout-warning strong { color: #92400e; }
+    .doc-footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--gray-100);
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-500);
+      font-size: .82rem;
+    }
+    @media print {
+      .doc-nav { display: none; }
+      .content { max-width: 100%; padding: 0 1rem; }
+      .doc-header { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="doc-nav">
+  <a href="#top">&#8962; Documentação</a>
+  <span class="sep">/</span>
+  <a href="150_Diretrizes GERAIS de Trabalho em Equipe _ Fa_brica de Software.html">Diretrizes GERAIS</a>
+  <span class="sep">/</span>
+  <span class="current">RFP — Petsitter de Bairro</span>
+</nav>
+
+<header class="doc-header" id="top">
+  <h1>RFP — Petsitter de Bairro</h1>
+  <p class="subtitle">Conecta tutores de pets a cuidadores/passeadores próximos, com agenda e avaliação.</p>
+  <span class="badge">Cliente: Daniele</span>
+  <span class="badge">Fábrica de Software I — 2026/2</span>
+  <span class="badge">Metodologia: Kanban</span>
+</header>
+
+<div class="content">
+
+<h1 class="sec"><span class="section-num">1</span>Contexto e Oportunidade</h1>
+<p>Tutores de pets que precisam viajar ou se ausentar no dia a dia costumam recorrer a indicações informais para encontrar quem cuide ou passeie com o animal, sem um jeito fácil de comparar avaliações, agenda de disponibilidade ou combinar os detalhes do serviço.</p>
+
+<h1 class="sec"><span class="section-num">2</span>Objetivo do Produto</h1>
+<p>Conectar tutores de pets a cuidadores/passeadores da região, organizando agenda, combinação do serviço e avaliação após o atendimento.</p>
+<blockquote>Este é o <strong>ponto de partida</strong> da conversa com o cliente — não uma especificação fechada. O grupo deve validar, ajustar e detalhar esta visão na reunião de kickoff.</blockquote>
+
+<h1 class="sec"><span class="section-num">3</span>Quem Decide as Regras de Negócio</h1>
+<div class="callout-warning">
+  <strong>Este documento não define regras de negócio.</strong> Ele apresenta a oportunidade e o cliente responsável — cabe ao grupo levantar, com <strong>Daniele</strong>, como o processo funciona de fato, quais são as exceções, prioridades e critérios de aceite. Nenhuma regra aqui deve ser tratada como definitiva antes da reunião com o cliente.
+</div>
+
+<h1 class="sec"><span class="section-num">4</span>Escopo desta Fase — Fábrica de Software I</h1>
+<p>O escopo da FS I é <strong>elicitação e análise de requisitos</strong> — não há codificação nesta fase. As entregas seguem os milestones já configurados no GitLab do grupo:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Entregas</th><th>Apresentação</th></tr></thead>
+  <tbody>
+  
+<tr><td><strong>Milestone 1</strong><br><span style="color:var(--gray-500);font-size:.82rem">Semanas 3ª–7ª</span></td>
+    <td>PM Canvas, Requisitos, Métricas do Processo</td>
+    <td>Apresentação de 10 min · monitoria na 5ª semana</td></tr>
+<tr><td><strong>Milestone 2</strong><br><span style="color:var(--gray-500);font-size:.82rem">Semanas 8ª–12ª</span></td>
+    <td>Wireframes, Protótipos e Site Map</td>
+    <td>Apresentação de 10–15 min · monitoria na 10ª semana</td></tr>
+<tr><td><strong>Milestone 3 (Final)</strong><br><span style="color:var(--gray-500);font-size:.82rem">Semanas 13ª–18ª</span></td>
+    <td>Modelagem do banco de dados</td>
+    <td>Apresentação final de 10–15 min · monitoria na 16ª semana</td></tr>
+
+  </tbody>
+</table>
+</div>
+
+<h1 class="sec"><span class="section-num">5</span>Fora de Escopo</h1>
+<ul>
+  <li>Codificação, implementação ou deploy do sistema (fica para as fases seguintes da Fábrica de Software).</li>
+  <li>Regras de negócio detalhadas — devem ser levantadas com o cliente, não assumidas a partir deste documento.</li>
+  <li>Definição de tecnologia/stack (não se aplica ainda nesta fase de elicitação).</li>
+</ul>
+
+<h1 class="sec"><span class="section-num">6</span>Roteiro Sugerido para a Primeira Reunião com o Cliente</h1>
+<p>Perguntas de partida — abertas, para não induzir a resposta:</p>
+<ul>
+  <li>Que tipos de serviço devem ser cobertos (passeio, hospedagem, visita diária)?</li>
+  <li>Como o tutor hoje decide em quem confiar para cuidar do pet?</li>
+  <li>É necessário registrar informações específicas do pet (alimentação, remédios, comportamento)?</li>
+  <li>Como deve funcionar o combinado de preço e forma de pagamento?</li>
+  <li>A avaliação deve ser só do cuidador pelo tutor, ou também do tutor/pet pelo cuidador?</li>
+</ul>
+
+<h1 class="sec"><span class="section-num">7</span>Onde Registrar o Trabalho</h1>
+<p>Todo o processo deve ser registrado no projeto GitLab do grupo, em <code>fabrica-de-software-i-2026</code>:</p>
+<ul>
+  <li>Board Kanban com as colunas <code>workflow::Opened</code> → <code>workflow::Doing</code> → <code>workflow::Closed</code>.</li>
+  <li>Issues criadas a partir dos templates <code>Milestone 1</code>, <code>Milestone 2</code> e <code>Milestone 3 (Final)</code>.</li>
+  <li>Cada integrante cria e movimenta suas próprias issues — é isso que evidencia a contribuição individual.</li>
+</ul>
+
+</div>
+
+<footer class="doc-footer">
+  RFP — Petsitter de Bairro · Fábrica de Software I · 2026/2 · Cliente: Daniele
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
++---------------------------------------------------------------------------------+
+| Aula Backup e Recuperação - Parte I                                             |
+----------------------------------------------------------------------------------+
+
+-- ## Prática --------------------------------------------------------------------
+
+-- Backup banco
+mysqldump -u root -p aula_sincrona > c:\backups\bkp_aula_sincrona_23112025.sql
+
+-- Backup banco somente estrutura
+mysqldump -u root -p --no-data aula_sincrona > c:\backups\bkp_aula_sincrona_estrutura_23112025.sql
+
+-- Backup banco incluíndo funções, procedures e triggers
+mysqldump -u root –p root aula_sincrona --routines --triggers > c:\backups\bkp_aula_sincrona_completo_23112025.sql
+
+-- Backup + de 1 banco
+mysqldump -u root –p  --databases aula_sincrona aula_sql > c:\backups\bkp_bancos_23112025.sql
+
+-- Backup tabela
+mysqldump -u root -p aula_sincrona funcionario > c:\backups\bkp_aula_funcionario_23112025.sql
+
+-- Backup + de 1 tabela
+mysqldump -u root -p aula_sincrona funcionario local departamento > c:\backups\bkp_aula_tabelas_23112025.sql
+
+-- Restore de um Banco
+
+create database aula;
+
+mysql -u root –p aula_sincrona < c:\backups\bkp_aula_sincrona_23112025.sql
+
+-- restaurando backup em outro database
+mysql -u root –p aula < c:\backups\bkp_aula_sincrona_completo_23112025.sql
+
+-- Backup Todos bancos na instancia
+mysql -u root -p < c:\backups\bkp_full_23112025.sql

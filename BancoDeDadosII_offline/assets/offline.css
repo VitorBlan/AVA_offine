@@ -1,0 +1,3 @@
+/* Ajustes mínimos para a cópia offline */
+.collapse:not(.show){display:none}
+.dropdown-menu.show{display:block}

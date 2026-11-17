@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronograma de Atividades — Fábrica de Software I · 2026/2</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2a5298;
+      --accent: #0ea5e9;
+      --accent-light: #e0f2fe;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      line-height: 1.7;
+    }
+    .doc-nav {
+      position:sticky; top:0; z-index:999;
+      background:#1e3a5f;
+      display:flex; align-items:center; gap:.5rem;
+      padding:.55rem 1.2rem;
+      box-shadow:0 2px 8px rgba(0,0,0,.25);
+      font-size:.8rem;
+    }
+    .doc-nav a {
+      color:rgba(255,255,255,.75); text-decoration:none;
+      padding:.3rem .65rem; border-radius:6px;
+      display:flex; align-items:center; gap:.35rem;
+      transition:background .15s,color .15s; white-space:nowrap;
+    }
+    .doc-nav a:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .doc-nav .sep { color:rgba(255,255,255,.25); }
+    .doc-nav .current {
+      color:#fff; font-weight:600;
+      background:rgba(255,255,255,.12); border-radius:6px;
+      padding:.3rem .65rem;
+    }
+    .doc-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--success), var(--accent));
+    }
+    .doc-header h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: .5px;
+      margin-bottom: .5rem; color: #fff;
+      display:flex; align-items:center; justify-content:center; gap:.6rem;
+    }
+    .doc-header h1 .ic { width:2rem; height:2rem; }
+    .doc-header .subtitle {
+      font-size: .95rem; opacity: .85; max-width: 700px; margin: 0 auto; color: #fff;
+    }
+    .doc-header .badge {
+      display: inline-block; margin: 1rem .25rem 0;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .3rem .9rem; border-radius: 999px;
+      font-size: .8rem; letter-spacing: .3px;
+    }
+    .content { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+    h1.sec {
+      font-size: 1.4rem; color: var(--primary);
+      margin: 2.4rem 0 .9rem; padding-bottom: .5rem;
+      border-bottom: 2px solid var(--gray-200);
+      display:flex; align-items:center; gap:.5rem;
+    }
+    h1.sec:first-of-type { margin-top: 0; }
+    h1.sec .ic { width:1.35rem; height:1.35rem; color:var(--primary); }
+    p { margin: .6rem 0; }
+    .table-wrap {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; background: #fff; }
+    thead { background: var(--primary); color: #fff; }
+    thead th {
+      padding: .7rem .8rem; text-align: left; font-weight: 600;
+      font-size: .82rem; letter-spacing: .2px;
+    }
+    tbody tr { border-bottom: 1px solid var(--gray-100); }
+    tbody td { padding: .55rem .8rem; vertical-align: middle; }
+    tbody td.data { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    tbody td.data .dow { color: var(--gray-400); font-size: .8em; margin-left:.3rem; }
+    .mes-sep td {
+      background: var(--gray-100); font-weight: 700; color: var(--primary);
+      font-size: .78rem; letter-spacing: .8px; text-transform: uppercase;
+      padding: .4rem .8rem;
+    }
+    .pill {
+      display: inline-block; padding: .12rem .6rem; border-radius: 999px;
+      font-size: .78rem; font-weight: 600; white-space: nowrap;
+    }
+    .p-dev   { background: var(--gray-100); color: var(--gray-600); font-weight:400; }
+    .p-mile  { background: #dcfce7; color: #166534; }
+    .p-moni  { background: var(--accent-light); color: #075985; }
+    .p-marco { background: #ede9fe; color: #5b21b6; }
+    .p-aval  { background: #fee2e2; color: #991b1b; }
+    .legend { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 .3rem; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.8rem; margin:1.2rem 0; }
+    .stat { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius);
+            padding:.9rem 1.1rem; box-shadow:var(--shadow); }
+    .stat .n { font-size:1.6rem; font-weight:700; color:var(--primary); line-height:1.2; }
+    .stat .l { font-size:.78rem; color:var(--gray-500); }
+    blockquote {
+      border-left: 4px solid var(--accent); background: var(--accent-light);
+      padding: .8rem 1.2rem; margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: .9rem; color: var(--gray-700);
+    }
+    blockquote strong { color: var(--primary); }
+    .callout-warning {
+      border-left: 4px solid var(--warning); background: #fffbeb;
+      padding: .8rem 1.2rem; margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: .9rem; color: var(--gray-700);
+    }
+    .callout-warning strong { color: #92400e; }
+    .doc-footer {
+      text-align: center; padding: 2rem; background: var(--gray-100);
+      border-top: 1px solid var(--gray-200); color: var(--gray-500); font-size: .82rem;
+    }
+    .ic { width:1.25em; height:1.25em; fill:currentColor; display:inline-block; vertical-align:middle; }
+    @media print {
+      .doc-nav { display: none; }
+      .content { max-width: 100%; padding: 0 1rem; }
+      .doc-header { padding: 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .content { padding: 1.5rem 1rem 3rem; }
+      .doc-header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10zM7 11h5v5H7v-5z"/></symbol>
+  <symbol id="ic-flag" viewBox="0 0 24 24"><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+</svg>
+
+<nav class="doc-nav">
+  <a href="#top">&#8962; Documentação</a>
+  <span class="sep">/</span>
+  <a href="150_Diretrizes GERAIS de Trabalho em Equipe _ Fa_brica de Software.html">Diretrizes GERAIS</a>
+  <span class="sep">/</span>
+  <span class="current">Cronograma de Atividades</span>
+</nav>
+
+<header class="doc-header" id="top">
+  <h1><svg class="ic"><use href="#ic-calendar"/></svg> Cronograma de Atividades</h1>
+  <p class="subtitle">Encontros semanais, monitorias e milestones da Fábrica de Software I.</p>
+  <span class="badge">Fábrica de Software I — 2026/2</span>
+  <span class="badge">Turma 2026</span>
+  <span class="badge">21/07 a 15/12/2026</span>
+  <span class="badge">Terças-feiras · 4h/encontro</span>
+</header>
+
+<div class="content">
+
+<h1 class="sec">Visão Geral</h1>
+
+<div class="stats">
+  <div class="stat"><div class="n">21</div><div class="l">encontros</div></div>
+  <div class="stat"><div class="n">84h</div><div class="l">carga horária total</div></div>
+  <div class="stat"><div class="n">3</div><div class="l">milestones</div></div>
+  <div class="stat"><div class="n">3</div><div class="l">monitorias</div></div>
+</div>
+
+<p>Os encontros da Fábrica de Software I acontecem às <strong>terças-feiras</strong>, com
+<strong>4 horas</strong> cada, de <strong>21 de julho</strong> a <strong>15 de dezembro de 2026</strong>.
+Cada milestone é precedido por uma monitoria, que serve de preparação para a entrega.</p>
+
+<div class="callout-warning">
+  <strong>Calendário ainda não definitivo.</strong> A planilha de origem traz a observação
+  <em>"Aguardando calendário definitivo"</em> — as datas abaixo podem mudar conforme o
+  calendário acadêmico final.
+</div>
+
+<h1 class="sec"><svg class="ic"><use href="#ic-calendar"/></svg>Encontros</h1>
+
+<div class="legend">
+  <span class="pill p-dev">Desenvolvimento do produto</span>
+  <span class="pill p-moni">Monitoria</span>
+  <span class="pill p-mile">Milestone</span>
+  <span class="pill p-marco">Marco do semestre</span>
+  <span class="pill p-aval">Avaliação da Fábrica</span>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th style="width:8%">#</th><th style="width:18%">Data</th><th style="width:60%">Atividade</th><th style="width:14%">CH</th></tr>
+  </thead>
+  <tbody>
+
+    <tr class="mes-sep"><td colspan="4">Julho</td></tr>
+    <tr><td class="num">1</td><td class="data">21/07<span class="dow">ter</span></td><td><span class="pill p-marco">Desenvolvimento do produto · AVA</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">2</td><td class="data">28/07<span class="dow">ter</span></td><td><span class="pill p-marco">Distribuição dos Grupos, Oficinas</span></td><td class="ch">4h</td></tr>
+    <tr class="mes-sep"><td colspan="4">Agosto</td></tr>
+    <tr><td class="num">3</td><td class="data">04/08<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">4</td><td class="data">11/08<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">5</td><td class="data">18/08<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">6</td><td class="data">25/08<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr class="mes-sep"><td colspan="4">Setembro</td></tr>
+    <tr><td class="num">7</td><td class="data">01/09<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">8</td><td class="data">08/09<span class="dow">ter</span></td><td><span class="pill p-moni">Monitoria 1</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">9</td><td class="data">15/09<span class="dow">ter</span></td><td><span class="pill p-mile">Milestone 1</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">10</td><td class="data">22/09<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">11</td><td class="data">29/09<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr class="mes-sep"><td colspan="4">Outubro</td></tr>
+    <tr><td class="num">12</td><td class="data">13/10<span class="dow">ter</span></td><td><span class="pill p-moni">Monitoria 2</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">13</td><td class="data">20/10<span class="dow">ter</span></td><td><span class="pill p-mile">Milestone 2</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">14</td><td class="data">27/10<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr class="mes-sep"><td colspan="4">Novembro</td></tr>
+    <tr><td class="num">15</td><td class="data">03/11<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">16</td><td class="data">10/11<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">17</td><td class="data">17/11<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">18</td><td class="data">24/11<span class="dow">ter</span></td><td><span class="pill p-dev">Desenvolvimento do produto</span></td><td class="ch">4h</td></tr>
+    <tr class="mes-sep"><td colspan="4">Dezembro</td></tr>
+    <tr><td class="num">19</td><td class="data">01/12<span class="dow">ter</span></td><td><span class="pill p-moni">Monitoria 3</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">20</td><td class="data">08/12<span class="dow">ter</span></td><td><span class="pill p-mile">Milestone 3</span></td><td class="ch">4h</td></tr>
+    <tr><td class="num">21</td><td class="data">15/12<span class="dow">ter</span></td><td><span class="pill p-aval">Avaliação da Fábrica</span></td><td class="ch">4h</td></tr>
+
+  </tbody>
+</table>
+</div>
+
+<h1 class="sec"><svg class="ic"><use href="#ic-flag"/></svg>Datas-Chave</h1>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:22%">Data</th><th>Evento</th><th style="width:42%">Entregas</th></tr></thead>
+  <tbody>
+    <tr><td class="data"><strong>08/09</strong></td><td><span class="pill p-moni">Monitoria 1</span></td>
+        <td style="color:var(--gray-500);font-size:.85rem">Preparação para o Milestone 1</td></tr>
+    <tr><td class="data"><strong>15/09</strong></td><td><span class="pill p-mile">Milestone 1</span></td>
+        <td>PM Canvas, Requisitos, Métricas do Processo</td></tr>
+    <tr><td class="data"><strong>13/10</strong></td><td><span class="pill p-moni">Monitoria 2</span></td>
+        <td style="color:var(--gray-500);font-size:.85rem">Preparação para o Milestone 2</td></tr>
+    <tr><td class="data"><strong>20/10</strong></td><td><span class="pill p-mile">Milestone 2</span></td>
+        <td>Wireframes, Protótipos e Site Map</td></tr>
+    <tr><td class="data"><strong>01/12</strong></td><td><span class="pill p-moni">Monitoria 3</span></td>
+        <td style="color:var(--gray-500);font-size:.85rem">Preparação para o Milestone 3</td></tr>
+    <tr><td class="data"><strong>08/12</strong></td><td><span class="pill p-mile">Milestone 3 (Final)</span></td>
+        <td>Modelagem do banco de dados</td></tr>
+    <tr><td class="data"><strong>15/12</strong></td><td><span class="pill p-aval">Avaliação da Fábrica</span></td>
+        <td style="color:var(--gray-500);font-size:.85rem">Encerramento do semestre</td></tr>
+  </tbody>
+</table>
+</div>
+
+<blockquote>
+  As entregas de cada milestone estão detalhadas nas
+  <strong><a href="150_Diretrizes GERAIS de Trabalho em Equipe _ Fa_brica de Software.html">Diretrizes GERAIS</a></strong>
+  (seções 8 e 9) e nas <strong>RFPs</strong> de cada projeto. Todo o trabalho é registrado no
+  board do grupo no GitLab.
+</blockquote>
+
+<h1 class="sec"><svg class="ic"><use href="#ic-info"/></svg>Glossário</h1>
+<p>Termos usados neste cronograma. O glossário completo está no
+<a href="javascript:void(0)" data-sem-copia="1">Plano de Ensino</a>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th style="width:18%">Termo</th><th>O que é</th><th style="width:26%">Fonte</th></tr></thead>
+  <tbody>
+            <tr><td><strong>AVA</strong></td><td>Plataforma institucional em que são publicados materiais, tarefas e prazos da disciplina.</td><td style="font-size:.82rem;color:var(--gray-500)">Organização didática — IFRO</td></tr>
+            <tr><td><strong>GitLab</strong></td><td>Plataforma oficial e obrigatória da Fábrica de Software (<code>gitlab.fslab.dev</code>): repositório, issues, milestones e board. Nenhuma entrega tem validade sem registro nela.</td><td style="font-size:.82rem;color:var(--gray-500)">GitLab Docs — docs.gitlab.com</td></tr>
+            <tr><td><strong>Milestone</strong></td><td>Ponto de controle do semestre em que o grupo apresenta e submete à avaliação um conjunto definido de artefatos. A Fábrica de Software I tem três.</td><td style="font-size:.82rem;color:var(--gray-500)">Diretrizes GERAIS de Trabalho em Equipe — Fábrica de Software, §8</td></tr>
+            <tr><td><strong>PM Canvas</strong></td><td>Quadro visual de uma página que organiza a concepção de um projeto em blocos (justificativas, objetivos, benefícios, produto, requisitos, stakeholders, riscos, prazos e custos), substituindo o plano textual extenso.</td><td style="font-size:.82rem;color:var(--gray-500)">FINOCCHIO JÚNIOR, José. <em>Project Model Canvas.</em> Saraiva, 2020 (referência básica do PPC)</td></tr>
+            <tr><td><strong>Protótipo</strong></td><td>Representação navegável do produto, em baixa, média ou alta fidelidade, usada para validar requisitos e fluxo com o usuário antes da construção.</td><td style="font-size:.82rem;color:var(--gray-500)">SOMMERVILLE, <em>Engenharia de Software</em>, cap. 2 (prototipação)</td></tr>
+            <tr><td><strong>RFP</strong></td><td>Documento que apresenta uma oportunidade ou demanda do cliente e convida à proposta de solução. Nesta disciplina, descreve o contexto e o problema — <strong>não</strong> define regras de negócio, que devem ser levantadas com o cliente.</td><td style="font-size:.82rem;color:var(--gray-500)">Documento próprio da disciplina — ver a RFP do seu grupo</td></tr>
+            <tr><td><strong>Site Map</strong></td><td>Representação hierárquica das telas ou seções de um sistema e das ligações entre elas. Artefato de arquitetura da informação, anterior ao wireframe.</td><td style="font-size:.82rem;color:var(--gray-500)">Ver referências de UX do PPC (TEIXEIRA, 2014)</td></tr>
+            <tr><td><strong>Wireframe</strong></td><td>Esboço de baixa fidelidade de uma tela: mostra estrutura, hierarquia e posição dos elementos, sem cor, tipografia final ou imagem. Serve para discutir organização, não aparência.</td><td style="font-size:.82rem;color:var(--gray-500)">Ver referências de UX do PPC (TEIXEIRA, 2014)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h1 class="sec"><svg class="ic"><use href="#ic-info"/></svg>Notas</h1>
+<ol>
+  <li>Carga horária de <strong>4 horas por encontro</strong> — 84h no semestre.</li>
+  <li>Fonte: <code>Cronograma de atividades - 2026_2</code>, aba <em>Turma 2026</em>.</li>
+</ol>
+
+</div>
+
+<footer class="doc-footer">
+  Cronograma de Atividades · Fábrica de Software I · 2026/2 · Turma 2026
+</footer>
+
+</body>
+</html>

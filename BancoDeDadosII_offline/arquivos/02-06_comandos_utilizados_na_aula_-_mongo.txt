@@ -1,0 +1,93 @@
+//Criando o schema e a colletion
+use biblioteca
+db.createColletion("aluno")
+
+//Inserção de um registro
+db.aluno.insertOne({
+"CPF":"12345647798", 
+"nome":"Carlos Pereira", 
+"endereco":"Rua 10 numero 40 bairro 3", 
+"telefone":"3322-3326"})
+
+//Inserção de varios registros
+db.aluno.insertMany([{
+"CPF":"12345647798", 
+"nome":"Carlos Pereira", 
+"endereco":"Rua 10 numero 40 bairro 3", 
+"telefone":"3322-3326"
+},{
+"CPF":"5656565655", 
+"nome":"Maria Ribas", 
+"endereco":"Rua 11 numero 41 bairro 5", 
+"telefone":"3322-3328"
+}])
+
+//lembre-se de selecionar o database para realizar as consultas
+//Consulta todos os documentos da collection series
+db.series.find()
+//Consulta todos os registros que tem ano de lançamento 2018
+db.series.find({"Ano de lançamento":2018})
+//Consulta todos os registros e retorna a projeção (campos) série ano de lançamento e exclui do resultado o id
+db.series.find({},{"Série":1,"Ano de lançamento":1,"_id":0})
+//Consulta todos os registros que em ano de lançamento tem 2019 e 2020
+db.series.find({"Ano de lançamento": {$in:[2019,2020]}})
+//Consulta todos os registros limitando a resposta a apenas 5
+db.series.find().limit(5)
+
+//Consultando todos os registros ordenados de forma crescente pela série
+db.series.find().sort({"Série":1})
+
+//Consultando registros que tenha temporadas disponíveis maior ou igual a 4
+db.series.find({"Temporadas disponíveis": {$gte: 4}})
+
+//Consulta registros que tenha ano de lançamento diferente de 2020
+db.series.find({"Ano de lançamento": {$ne: 2020}})
+
+//Consulta registros que dentro do array genero tenha ação e comédia
+db.series.find({"Genero": {$all:["Ação", "Comédia"]}})
+
+db.series.find({"Série": "Grimm"})
+
+mongosh> use Alura_Series
+switched to db Alura_Series
+Alura_Series> db.series.find({"Série": "Grimm"})
+[ 
+ {
+  _id: ObjectId("62f19a1daf663aad19e5e751"),
+  'Série': 'Grimm',
+  'Ano de lançamento': 2012,
+  'Temporadas disponíveis': 5,
+   Linguagem: 'Inglês',
+   Genero: ['Drama', 'Ação', 'Aventura']
+ }
+]
+
+db.series.updateOne({"Série": "Grimm"},{$set: {"Temporadas disponíveis": 6}})
+
+//Atualizando o documento que correponde a série grim adicionado um campo que não existia 
+db.series.updateOne({"Série": "Grimm"},{$set: {"Classificação": "16+"}})
+
+db.series.find({"Série": {$in: ["Four More Shots Please", "Fleabag"]}})
+
+
+db.series.updateMany({"Série":{$in:["Four More Shots Please", "Fleabag"]}},{$set: {"Classificação": "18+"}})
+
+
+
+Alura_Series> db.series.find({"Série": "The Boys"})
+
+db.series.deleteOne({"Série": "The Boys"})
+
+db.series.deleteMany({"Temporadas disponíveis": 1})
+
+db.series.deleteMany({})
+
+
+
+
+
+
+
+
+
+

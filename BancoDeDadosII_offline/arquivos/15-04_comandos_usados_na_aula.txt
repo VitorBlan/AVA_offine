@@ -1,0 +1,41 @@
+select nome 
+from funcionarios
+where CPF in 
+	(select CPF_funcionario 
+    from livros);
+
+
+select nome, 
+	(select COUNT(titulo) from livros 
+	where CPF_funcionario=funcionarios.CPF) 
+from funcionarios;
+
+
+
+select nome_editora, 
+	( select COUNT(titulo) from livros as l
+    where l.codigo_editora = e.codigo_editora) as "Total"
+from editoras as e;
+
+
+select l.titulo, l.preco from livros as l
+where l.codigo_editora in 
+		(select e.codigo_editora from editoras as e
+        where e.nome_editora="Pontes");
+        
+        
+        
+select l.titulo 
+from livros as l
+where l.numero in 
+		(select la.numero_livro 
+		from livros_autores as la 
+		where la.codigo_autor in 
+				(select a.codigo
+                from autores as a));
+
+update livros as l 
+set preco=preco*1.10 
+where codigo_editora = 
+	(select e.codigo_editora 
+    from editoras as e where e.nome_editora="Pontes");

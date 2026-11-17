@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diretrizes GERAIS de Trabalho em Equipe – Fábrica de Software</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2a5298;
+      --accent: #0ea5e9;
+      --accent-light: #e0f2fe;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    .doc-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--success), var(--accent));
+    }
+    .doc-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      margin-bottom: .5rem;
+      color: #fff;
+      border-bottom: none;
+    }
+    .doc-header .subtitle {
+      font-size: .95rem;
+      opacity: .85;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #fff;
+    }
+    .doc-header .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      letter-spacing: .3px;
+    }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      display: flex;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ── SIDEBAR / TOC ── */
+    .sidebar {
+      width: 300px;
+      min-width: 300px;
+      background: #fff;
+      border-right: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.5rem 0;
+      font-size: .85rem;
+      scrollbar-width: thin;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 4px; }
+    .sidebar .toc-title {
+      padding: 0 1.5rem 1rem;
+      font-weight: 700;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-400);
+    }
+    .sidebar a {
+      display: block;
+      padding: .4rem 1.5rem;
+      color: var(--gray-600);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all .15s;
+    }
+    .sidebar a:hover {
+      color: var(--primary);
+      background: var(--gray-50);
+      border-left-color: var(--accent);
+    }
+    .sidebar a.toc-h1 { font-weight: 600; color: var(--gray-800); padding-top: .6rem; }
+    .sidebar a.toc-h2 { padding-left: 2.2rem; font-size: .82rem; }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      flex: 1;
+      min-width: 0;
+      padding: 2.5rem 3rem 4rem;
+      max-width: 900px;
+    }
+
+    /* ── HEADINGS ── */
+    h1 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin: 3rem 0 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--gray-200);
+      scroll-margin-top: 1rem;
+    }
+    h1:first-of-type { margin-top: 0; }
+    h2 {
+      font-size: 1.25rem;
+      color: var(--primary-light);
+      margin: 2rem 0 .8rem;
+      scroll-margin-top: 1rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+      color: var(--gray-700);
+      margin: 1.5rem 0 .6rem;
+      scroll-margin-top: 1rem;
+    }
+    h4 {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      margin: 1.2rem 0 .4rem;
+    }
+
+    /* Section numbers */
+    .section-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: .75rem;
+      padding: .15rem .5rem;
+      border-radius: 4px;
+      margin-right: .5rem;
+      vertical-align: middle;
+    }
+
+    p { margin: .6rem 0; }
+
+    /* ── TABLES ── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      background: #fff;
+    }
+    thead { background: var(--primary); color: #fff; }
+    thead th {
+      padding: .7rem .8rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: .82rem;
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--gray-100); }
+    tbody tr:nth-child(even) { background: var(--gray-50); }
+    tbody tr:hover { background: var(--accent-light); }
+    tbody td {
+      padding: .6rem .8rem;
+      vertical-align: top;
+    }
+    tbody td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tfoot td {
+      padding: .6rem .8rem;
+      font-weight: 700;
+      border-top: 2px solid var(--gray-200);
+      background: var(--gray-50);
+    }
+    tfoot td.num { text-align: right; }
+
+    /* ── CODE ── */
+    code {
+      font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
+      font-size: .85em;
+      background: var(--gray-100);
+      padding: .15em .4em;
+      border-radius: 4px;
+      color: var(--primary-light);
+    }
+
+    /* ── LISTS ── */
+    ul, ol { margin: .5rem 0 .8rem 1.5rem; }
+    li { margin: .3rem 0; }
+    li::marker { color: var(--accent); }
+
+    /* ── BLOCKQUOTE ── */
+    blockquote {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: .8rem 1.2rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: .9rem;
+      color: var(--gray-700);
+    }
+    blockquote strong { color: var(--primary); }
+
+    /* ── HR ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--gray-200);
+      margin: 1.5rem 0;
+    }
+
+    /* ── METHOD BADGES (Kanban/Scrum) ── */
+    .method-badge {
+      display: inline-block;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .5px;
+      margin-right: .3rem;
+    }
+    .method-kanban { background: #dbeafe; color: #1d4ed8; }
+    .method-scrum { background: #dcfce7; color: #15803d; }
+    .method-free { background: #f1f5f9; color: #475569; }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--gray-100);
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-500);
+      font-size: .82rem;
+    }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transition: opacity .3s;
+      font-size: 1.2rem;
+    }
+    .back-top.visible { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .content { padding: 1.5rem; max-width: 100%; }
+    }
+
+    @media print {
+      .sidebar, .back-top { display: none; }
+      .content { max-width: 100%; padding: 0; }
+      .doc-header { padding: 1.5rem; }
+      h1 { break-before: page; }
+      table { font-size: .75rem; }
+    }
+
+    /* ── DOC-NAV ── */
+    .doc-nav {
+      position:sticky; top:0; z-index:999;
+      background:#1e3a5f;
+      display:flex; align-items:center; gap:.5rem;
+      padding:.55rem 1.2rem;
+      box-shadow:0 2px 8px rgba(0,0,0,.25);
+      font-size:.8rem;
+    }
+    .doc-nav a {
+      color:rgba(255,255,255,.75); text-decoration:none;
+      padding:.3rem .65rem; border-radius:6px;
+      display:flex; align-items:center; gap:.35rem;
+      transition:background .15s,color .15s; white-space:nowrap;
+    }
+    .doc-nav a:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .doc-nav .sep { color:rgba(255,255,255,.25); }
+    .doc-nav .current {
+      color:#fff; font-weight:600;
+      background:rgba(255,255,255,.12); border-radius:6px;
+      padding:.3rem .65rem;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="doc-nav">
+  <a href="#top">&#8962; Documentação</a>
+  <span class="sep">/</span>
+  <span class="current">Diretrizes GERAIS – Fábrica de Software</span>
+</nav>
+
+<!-- ════════════════════════ HEADER ════════════════════════ -->
+<header class="doc-header" id="top">
+  <h1>DIRETRIZES GERAIS DE TRABALHO EM EQUIPE</h1>
+  <div class="subtitle">Fábrica de Software — Curso de Análise e Desenvolvimento de Sistemas (ADS).</div>
+  <span class="badge">Abrangência: Fábrica de Software I a IV</span>
+</header>
+
+<div class="wrapper">
+
+<!-- ════════════════════════ SIDEBAR ════════════════════════ -->
+<nav class="sidebar">
+  <div class="toc-title">Sumário</div>
+  <a href="#sec-1" class="toc-h1">1. Visão Geral do Processo por Fase</a>
+  <a href="#sec-2" class="toc-h1">2. Metodologia de Gestão e Métricas</a>
+  <a href="#sec-3" class="toc-h1">3. Cronograma e Etapas Comuns</a>
+  <a href="#sec-3-1" class="toc-h2">3.1 Etapa Inicial</a>
+  <a href="#sec-3-2" class="toc-h2">3.2 Semanas e Marcos por Fase</a>
+  <a href="#sec-4" class="toc-h1">4. Organização e Trabalho em Grupo</a>
+  <a href="#sec-5" class="toc-h1">5. Uso Obrigatório de Ferramentas</a>
+  <a href="#sec-6" class="toc-h1">6. Fluxo de Trabalho no Board e Labels</a>
+  <a href="#sec-6-1" class="toc-h2">6.1 Labels Obrigatórias</a>
+  <a href="#sec-7" class="toc-h1">7. Redistribuição de Tarefas</a>
+  <a href="#sec-8" class="toc-h1">8. Entregas por Milestone</a>
+  <a href="#sec-8-1" class="toc-h2">8.1 Milestone 1</a>
+  <a href="#sec-8-2" class="toc-h2">8.2 Milestone 2</a>
+  <a href="#sec-8-3" class="toc-h2">8.3 Milestone 3 (Final)</a>
+  <a href="#sec-9" class="toc-h1">9. Critérios de Avaliação</a>
+  <a href="#sec-9-1" class="toc-h2">9.1 Pontuação — FS I</a>
+  <a href="#sec-9-2" class="toc-h2">9.2 Pontuação — FS II</a>
+  <a href="#sec-9-3" class="toc-h2">9.3 Pontuação — FS III</a>
+  <a href="#sec-9-4" class="toc-h2">9.4 Pontuação — FS IV</a>
+  <a href="#sec-10" class="toc-h1">10. Qualidade e Boas Práticas</a>
+  <a href="#sec-11" class="toc-h1">11. Compromisso Profissional</a>
+  <a href="#sec-12" class="toc-h1">12. Recursos de Apoio</a>
+  <a href="#sec-13" class="toc-h1">13. Relação com as Diretrizes Específicas</a>
+</nav>
+
+<!-- ════════════════════════ CONTENT ════════════════════════ -->
+<main class="content">
+
+<p>
+  Este documento reúne as diretrizes <strong>comuns a todas as fases</strong> da Fábrica de Software do curso de ADS,
+  com base no processo oficial descrito em <strong>"Processo FS-1"</strong> (Fábrica de Software I) e
+  <strong>"Processo FS-2-3-4"</strong> (Fábrica de Software II, III e IV). Ele não substitui as diretrizes
+  específicas de cada fase — os documentos <em>"Diretrizes de Trabalho em Equipe – Fábrica de Software I"</em> e
+  <em>"... IV"</em> detalham particularidades de cada etapa e devem ser lidos em conjunto com este documento.
+</p>
+
+<!-- ─── SEÇÃO 1 ─── -->
+<h1 id="sec-1"><span class="section-num">1</span> Visão Geral do Processo por Fase</h1>
+<p>A Fábrica de Software é um processo contínuo, distribuído ao longo de quatro semestres, no qual cada fase aprofunda o produto desenvolvido na fase anterior e se integra a disciplinas específicas do período.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Fase</th><th>Semestre</th><th>Escopo</th><th>Disciplinas Integradas</th></tr></thead>
+  <tbody>
+    <tr><td><strong>FS I</strong></td><td>2º</td><td>Elicitação e análise de requisitos</td>
+      <td>Banco de Dados II (80h); Engenharia de Software (80h); Fábrica de Software I (80h)</td></tr>
+    <tr><td><strong>FS II</strong></td><td>3º</td><td>Desenvolvimento de uma API REST</td>
+      <td>Devops e Cloud I (40h); Teste de Software I (40h); Programação Web: front-end (80h); Programação Web: back-end (40h); Fábrica de Software II (80h)</td></tr>
+    <tr><td><strong>FS III</strong></td><td>4º</td><td>Desenvolvimento de uma API REST e WebApp</td>
+      <td>Devops e Cloud II (40h); Teste de Software II (40h); Frameworks para front-end (80h); Web Services (40h); Fábrica de Software III (80h)</td></tr>
+    <tr><td><strong>FS IV</strong></td><td>5º</td><td>Desenvolvimento de uma API REST e um WebApp ou App (Android e/ou iOS)</td>
+      <td>Dispositivos Móveis I (80h); Dispositivos Móveis II (40h); Fábrica de Software IV (80h)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ─── SEÇÃO 2 ─── -->
+<h1 id="sec-2"><span class="section-num">2</span> Metodologia de Gestão e Métricas</h1>
+<p>A metodologia ágil de gestão do trabalho é definida por fase. As diretrizes específicas de cada fase, quando publicadas pelo professor responsável, podem detalhar variações (por exemplo, permitir escolha entre Scrum ou Kanban); na ausência de indicação específica, prevalece o padrão a seguir.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Fase</th><th>Metodologia</th><th>Métricas obrigatórias</th></tr></thead>
+  <tbody>
+    <tr><td><strong>FS I</strong></td><td><span class="method-badge method-kanban">KANBAN</span></td><td>Cycle Time, Lead Time, Throughput, WIP</td></tr>
+    <tr><td><strong>FS II</strong></td><td><span class="method-badge method-scrum">SCRUM</span></td><td>Burndown Chart</td></tr>
+    <tr><td><strong>FS III</strong></td><td><span class="method-badge method-kanban">KANBAN</span><span class="method-badge method-scrum">SCRUM</span><span class="method-badge method-free">LIVRE</span></td><td>Conforme a metodologia escolhida — <strong>Kanban:</strong> Cycle Time, Lead Time, Throughput, WIP, Rework Rate; <strong>Scrum:</strong> Burndown Chart</td></tr>
+    <tr><td><strong>FS IV</strong></td><td><span class="method-badge method-kanban">KANBAN</span><span class="method-badge method-scrum">SCRUM</span><span class="method-badge method-free">LIVRE</span></td><td>Conforme a metodologia escolhida — <strong>Kanban:</strong> Cycle Time, Lead Time, Throughput, WIP, Rework Rate; <strong>Scrum:</strong> Burndown Chart</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Nas fases <strong>FS III</strong> e <strong>FS IV</strong>, a escolha entre <strong>Kanban</strong> e <strong>Scrum</strong> é livre: cada equipe define a metodologia no início da fase, registra a decisão no GitLab e adota as métricas obrigatórias correspondentes. Em FS I e FS II a metodologia permanece fixa.</p>
+<ul>
+  <li><strong>Kanban</strong> — gestão obrigatoriamente coletiva; nenhum integrante atua como líder único do board.</li>
+  <li><strong>Scrum</strong> — deve haver definição explícita de Scrum Master no início da fase, registrada no GitLab.</li>
+</ul>
+
+<!-- ─── SEÇÃO 3 ─── -->
+<h1 id="sec-3"><span class="section-num">3</span> Cronograma e Etapas Comuns</h1>
+<p>Independentemente da fase, o processo segue a mesma estrutura de etapa inicial e três milestones, com monitoria obrigatória antes de cada apresentação.</p>
+
+<h2 id="sec-3-1">3.1 Etapa Inicial (1ª e 2ª aulas)</h2>
+<ul>
+  <li><strong>1ª aula:</strong> RFP e definição dos grupos; Oficina de PM Canvas; reunião com o cliente.</li>
+  <li><strong>2ª aula:</strong> Apresentação do PM Canvas.</li>
+</ul>
+
+<h2 id="sec-3-2">3.2 Semanas e Marcos por Fase</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Etapa</th><th>FS I</th><th>FS II, III e IV</th></tr></thead>
+  <tbody>
+    <tr><td>Etapa inicial</td><td>Semanas 1ª–2ª</td><td>Semanas 1ª–2ª</td></tr>
+    <tr><td>Milestone 1 — construção de artefatos</td><td>Semanas 3ª–7ª</td><td>Semanas 3ª–6ª</td></tr>
+    <tr><td>Milestone 1 — monitoria</td><td>5ª semana</td><td>5ª semana</td></tr>
+    <tr><td>Milestone 1 — apresentação</td><td>7ª semana</td><td>6ª semana</td></tr>
+    <tr><td>Milestone 2 — construção/implementação</td><td>Semanas 8ª–12ª</td><td>Semanas 7ª–12ª</td></tr>
+    <tr><td>Milestone 2 — monitoria</td><td>10ª semana</td><td>10ª semana</td></tr>
+    <tr><td>Milestone 2 — apresentação</td><td>12ª semana</td><td>12ª semana</td></tr>
+    <tr><td>Milestone 3 — construção/implementação</td><td>Semanas 13ª–18ª</td><td>Semanas 13ª–18ª</td></tr>
+    <tr><td>Milestone 3 — monitoria</td><td>16ª semana</td><td>16ª semana</td></tr>
+    <tr><td>Milestone 3 — apresentação final</td><td>18ª semana</td><td>18ª semana</td></tr>
+  </tbody>
+</table>
+</div>
+<blockquote><strong>Monitorias:</strong> na monitoria, os artefatos ou a implementação dos requisitos selecionados são pré-avaliados; as correções apontadas são obrigatórias para a apresentação do milestone correspondente.</blockquote>
+
+<!-- ─── SEÇÃO 4 ─── -->
+<h1 id="sec-4"><span class="section-num">4</span> Organização e Trabalho em Grupo</h1>
+<ul>
+  <li><strong>Grupos</strong> são definidos previamente (por sorteio ou pelo professor) e mantidos ao longo da fase.</li>
+  <li><strong>Gestão coletiva ou com Scrum Master</strong>, conforme a metodologia da fase (§2) — nenhuma fase admite condução unilateral por um único integrante.</li>
+  <li><strong>GitLab</strong> (<code>gitlab.fslab.dev</code>) é a plataforma oficial e obrigatória em todas as fases: repositório, issues, milestones, board e merge requests.</li>
+  <li><strong>Todas as decisões</strong> técnicas e organizacionais devem estar registradas no GitLab (issues, comentários, merge requests).</li>
+  <li><strong>Comunicação externa</strong> (WhatsApp, Discord etc.) não substitui os registros oficiais.</li>
+  <li><strong>Nenhuma atividade ou entrega</strong> tem validade se não estiver registrada no GitLab.</li>
+  <li><strong>Cada integrante</strong> é responsável por criar e movimentar suas próprias tarefas; não é permitido que apenas uma pessoa crie e mova todas as tarefas do grupo.</li>
+</ul>
+
+<!-- ─── SEÇÃO 5 ─── -->
+<h1 id="sec-5"><span class="section-num">5</span> Uso Obrigatório de Ferramentas</h1>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Ferramenta</th><th>Uso</th></tr></thead>
+  <tbody>
+    <tr><td><strong>GitLab</strong></td><td>Repositório, issues, milestones, board (Kanban/Scrum), merge requests. Obrigatório em todas as fases.</td></tr>
+    <tr><td><strong>Figma</strong></td><td>Prototipação; ferramenta principal nas fases I a III e de uso residual (ajustes pontuais) na fase IV.</td></tr>
+    <tr><td><strong>CI/CD</strong></td><td>Pipeline configurado para build, testes e deploy, a partir da fase II (quando aplicável).</td></tr>
+    <tr><td><strong>Swagger / OpenAPI</strong></td><td>Documentação obrigatória da API, a partir da fase II.</td></tr>
+    <tr><td><strong>Postman</strong></td><td>Validação das rotas da API, a partir da fase II.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Cada integrante deve ter evidências claras de contribuição (commits, issues, merge requests) registradas nessas ferramentas.</p>
+
+<!-- ─── SEÇÃO 6 ─── -->
+<h1 id="sec-6"><span class="section-num">6</span> Fluxo de Trabalho no Board e Labels (Padrão Institucional)</h1>
+<p>Colunas obrigatórias do board, a partir das fases em que há codificação:</p>
+<ul>
+  <li><strong>Backlog</strong> — item não priorizado.</li>
+  <li><strong>Opened / To Do</strong> — pronto para desenvolvimento (critério de aceite definido).</li>
+  <li><strong>Doing</strong> — em desenvolvimento (conta para o WIP).</li>
+  <li><strong>Review</strong> — merge request aberto.</li>
+  <li><strong>QA</strong> — testes funcionais e validação.</li>
+  <li><strong>Closed / Done</strong> — concluído e aceito.</li>
+</ul>
+<blockquote>Na Fábrica de Software I, cujo escopo é elicitação e análise de requisitos, o fluxo mínimo obrigatório é <strong>To Do (Abrir) → Doing (Fazendo) → Done (Fechado)</strong>, podendo ser expandido conforme as diretrizes específicas da fase.</blockquote>
+
+<p><strong>Como o GitLab exibe essas colunas na prática:</strong> todo board do GitLab mantém, além das colunas de label configuradas, duas colunas fixas nas pontas — <strong>Open</strong>, que reúne toda issue aberta sem nenhuma label de workflow (funciona como uma entrada/backlog não classificado), e <strong>Closed</strong>, com as issues efetivamente fechadas no GitLab. As colunas de label (<code>workflow::Opened</code>, <code>workflow::Doing</code> etc.) ficam sempre entre essas duas — por exemplo, o fluxo mínimo da FS I aparece no board como <code>Open → workflow::Opened → workflow::Doing → workflow::Closed → Closed</code>.</p>
+<p>Aplicar a label <code>workflow::Closed</code> <strong>não fecha a issue automaticamente</strong>: ela continua aberta nessa coluna até alguém encerrá-la de fato no GitLab. Essa separação é proposital — <code>workflow::Closed</code> marca que o item foi concluído e aceito pela equipe; o fechamento real da issue deve ocorrer só após validação (ex.: na monitoria), e é esse fechamento — não a label — que deve ser usado para calcular o Throughput.</p>
+
+<h2 id="sec-6-1">6.1 Labels Obrigatórias</h2>
+<ul>
+  <li><strong>Workflow:</strong> <code>workflow::Backlog</code>, <code>workflow::Opened</code>, <code>workflow::Doing</code>, <code>workflow::Review</code>, <code>workflow::QA</code>, <code>workflow::Closed</code>.</li>
+  <li><strong>Auxiliares:</strong> <code>blocked</code> (bloqueado por dependência externa/decisão); <code>rework</code> (retorno para ajustes após review ou QA).</li>
+  <li><strong>Tipo de trabalho:</strong> <code>type::Feature</code>, <code>type::Bug</code>, <code>type::Chore</code>, <code>type::Spike</code>.</li>
+  <li><strong>Prioridade:</strong> <code>prio::P1</code> (alta), <code>prio::P2</code> (média), <code>prio::P3</code> (baixa).</li>
+  <li><strong>Tamanho (estimativa):</strong> <code>size::XS</code>, <code>S</code>, <code>M</code>, <code>L</code>, <code>XL</code> — usado para WIP e análise de lead time por classe.</li>
+  <li><strong>Tipos técnicos:</strong> <code>type::Code</code>, <code>type::Code Test</code>, <code>type::Plan Test</code>, <code>type::Documentation</code>.</li>
+</ul>
+
+<!-- ─── SEÇÃO 7 ─── -->
+<h1 id="sec-7"><span class="section-num">7</span> Redistribuição de Tarefas e Contribuição Individual</h1>
+<ul>
+  <li>A redistribuição de tarefas é <strong>permitida</strong>, desde que justificada e registrada na issue correspondente.</li>
+  <li>Ela impacta diretamente a <strong>avaliação individual</strong>: positivamente para quem assume a tarefa e negativamente para quem a abandona sem justificativa.</li>
+  <li>Tarefas devem ser divididas de forma equilibrada entre os integrantes, com evidência de contribuição de cada um no GitLab.</li>
+</ul>
+
+<!-- ─── SEÇÃO 8 ─── -->
+<h1 id="sec-8"><span class="section-num">8</span> Entregas por Milestone — O que Deve Ser Apresentado</h1>
+<p>Os artefatos exigidos variam conforme o escopo de cada fase, mas alguns itens são comuns a todas as apresentações:</p>
+<ul>
+  <li>Descrição do produto</li>
+  <li>Equipe</li>
+  <li>Métricas do processo</li>
+  <li>Dificuldades encontradas</li>
+  <li>Aprendizagem com o processo</li>
+</ul>
+
+<h2 id="sec-8-1">8.1 Milestone 1</h2>
+<ul>
+  <li><strong>FS I</strong> — PM Canvas, Requisitos, métricas de processo. <em>Apresentação: 10 minutos.</em></li>
+  <li><strong>FS II, III e IV</strong> — Wireframes, Protótipos, Site Map, Modelagem do banco de dados, Requisitos. <em>Apresentação: 10 a 15 minutos.</em></li>
+</ul>
+
+<h2 id="sec-8-2">8.2 Milestone 2</h2>
+<ul>
+  <li><strong>FS I</strong> — Wireframes (componentes e telas), Protótipos e Site Map. <em>Apresentação: 10 a 15 minutos.</em></li>
+  <li><strong>FS II, III e IV</strong> — Fluxo de commits, requisitos implementados e não implementados, demonstração prática do produto (Postman, Swagger, WebApp ou App), explicação dos testes do fluxo principal, publicação e explicação do fluxo de deploy. <em>Apresentação: 15 a 20 minutos.</em></li>
+</ul>
+
+<h2 id="sec-8-3">8.3 Milestone 3 (Apresentação Final)</h2>
+<ul>
+  <li><strong>FS I</strong> — Modelagem do banco de dados. <em>Apresentação: 10 a 15 minutos.</em></li>
+  <li><strong>FS II, III e IV</strong> — Produto final (API + WebApp/App), deploy final, testes automatizados e funcionais, documentação completa (Swagger, README, instruções de uso), demonstração prática. <em>Apresentação: 15 a 20 minutos.</em></li>
+</ul>
+
+<!-- ─── SEÇÃO 9 ─── -->
+<h1 id="sec-9"><span class="section-num">9</span> Critérios de Avaliação</h1>
+<ul>
+  <li>A avaliação de cada fase considera: uso correto do processo (GitLab e Kanban/Scrum), qualidade técnica da solução, funcionamento do sistema, testes e documentação, contribuição individual registrada e avaliação 360°.</li>
+  <li>Nas fases II, III e IV, a nota final é composta por <strong>60% referente à Fábrica de Software</strong> e <strong>40% referente às disciplinas integradas</strong> do período. Na fase I, a avaliação segue o PPC das disciplinas integradas (Banco de Dados II, Engenharia de Software e Fábrica de Software I).</li>
+  <li>A ausência de contribuições registradas no GitLab pode resultar em redução da nota individual, mesmo que o grupo entregue o projeto completo.</li>
+  <li>Em cada milestone, o grupo deve preencher uma autoavaliação/avaliação 360° coletiva, refletindo sobre aprendizagem com o processo, dificuldades encontradas e participação de cada membro.</li>
+</ul>
+
+<p><em>As tabelas desta seção refletem os templates de avaliação (critérios e pesos) cadastrados no sistema FSQA para cada milestone. Cada milestone é avaliado separadamente, totalizando 100 pontos.</em></p>
+
+<h2 id="sec-9-1">9.1 Distribuição de Pontos — Fábrica de Software I</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 1</td><td>PM Canvas</td><td class="num">5</td></tr>
+    <tr><td>Milestone 1</td><td>Requisitos</td><td class="num">20</td></tr>
+    <tr><td>Milestone 1</td><td>Wireframes</td><td class="num">25</td></tr>
+    <tr><td>Milestone 1</td><td>Site Map</td><td class="num">5</td></tr>
+    <tr><td>Milestone 1</td><td>Métricas do Processo</td><td class="num">20</td></tr>
+    <tr><td>Milestone 1</td><td>Apresentação</td><td class="num">15</td></tr>
+    <tr><td>Milestone 1</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 1</td><td>Nota do Cliente</td><td class="num">5</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 1</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 2</td><td>Modelagem do Banco de Dados</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Diagramas UML</td><td class="num">20</td></tr>
+    <tr><td>Milestone 2</td><td>Protótipos</td><td class="num">25</td></tr>
+    <tr><td>Milestone 2</td><td>Métricas do Processo</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Apresentação</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 2</td><td>Nota do Cliente</td><td class="num">5</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 2</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 3</td><td>Modelagem do Banco de Dados</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Diagramas UML</td><td class="num">20</td></tr>
+    <tr><td>Milestone 3</td><td>Processos</td><td class="num">5</td></tr>
+    <tr><td>Milestone 3</td><td>Documentação do Projeto</td><td class="num">40</td></tr>
+    <tr><td>Milestone 3</td><td>Apresentação</td><td class="num">15</td></tr>
+    <tr><td>Milestone 3</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 3</td><td>Nota do Cliente</td><td class="num">5</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 3</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+
+<h2 id="sec-9-2">9.2 Distribuição de Pontos — Fábrica de Software II</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 1</td><td>Apresentação</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>História de Usuário</td><td class="num">15</td></tr>
+    <tr><td>Milestone 1</td><td>Modelagem do Banco de Dados</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>Protótipos</td><td class="num">15</td></tr>
+    <tr><td>Milestone 1</td><td>Documentação do Projeto</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>Processos e Etapas</td><td class="num">30</td></tr>
+    <tr><td>Milestone 1</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 1</td><td>Nota do Cliente</td><td class="num">5</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 1</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 2</td><td>Documentação (plano de teste + rota)</td><td class="num">10</td></tr>
+    <tr><td>Milestone 2</td><td>Testes</td><td class="num">10</td></tr>
+    <tr><td>Milestone 2</td><td>Apresentação (slides)</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Apresentação prática do produto</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Processos e Etapas</td><td class="num">40</td></tr>
+    <tr><td>Milestone 2</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 2</td><td>Nota do Cliente</td><td class="num">5</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 2</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 3</td><td>API REST funcional (completa)</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Testes</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Apresentação prática do produto</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Documentação do Projeto</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Processos e Etapas</td><td class="num">50</td></tr>
+    <tr><td>Milestone 3</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 3</td><td>Nota do Cliente</td><td class="num">5</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 3</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+
+<h2 id="sec-9-3">9.3 Distribuição de Pontos — Fábrica de Software III</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 1</td><td>PM Canvas</td><td class="num">15</td></tr>
+    <tr><td>Milestone 1</td><td>Wireframes</td><td class="num">20</td></tr>
+    <tr><td>Milestone 1</td><td>Protótipos</td><td class="num">20</td></tr>
+    <tr><td>Milestone 1</td><td>Site Map</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>Modelagem do Banco de Dados</td><td class="num">20</td></tr>
+    <tr><td>Milestone 1</td><td>Avaliação 360°</td><td class="num">5</td></tr>
+    <tr><td>Milestone 1</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 1</td><td>Nota do Cliente</td><td class="num">5</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 1</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 2</td><td>Codificação</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Testes</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Deploy</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Documentação</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Processos</td><td class="num">25</td></tr>
+    <tr><td>Milestone 2</td><td>Auto-avaliação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 2</td><td>Nota do Cliente</td><td class="num">10</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 2</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 3</td><td>Codificação</td><td class="num">15</td></tr>
+    <tr><td>Milestone 3</td><td>Testes</td><td class="num">15</td></tr>
+    <tr><td>Milestone 3</td><td>Deploy</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Documentação</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Processos</td><td class="num">20</td></tr>
+    <tr><td>Milestone 3</td><td>Auto-avaliação</td><td class="num">15</td></tr>
+    <tr><td>Milestone 3</td><td>Nota do Cliente</td><td class="num">15</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 3</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+
+<h2 id="sec-9-4">9.4 Distribuição de Pontos — Fábrica de Software IV</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 1</td><td>PM Canvas</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>Wireframes</td><td class="num">25</td></tr>
+    <tr><td>Milestone 1</td><td>Requisitos</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>Modelagem do Banco de Dados</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>Planejamento técnico no GitLab (Uso)</td><td class="num">25</td></tr>
+    <tr><td>Milestone 1</td><td>Auto-avaliação</td><td class="num">10</td></tr>
+    <tr><td>Milestone 1</td><td>Nota do Cliente</td><td class="num">10</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 1</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 2</td><td>Documentação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 2</td><td>Testes</td><td class="num">10</td></tr>
+    <tr><td>Milestone 2</td><td>Processos e Etapas</td><td class="num">20</td></tr>
+    <tr><td>Milestone 2</td><td>API REST funcional (completa)</td><td class="num">5</td></tr>
+    <tr><td>Milestone 2</td><td>Deploy</td><td class="num">5</td></tr>
+    <tr><td>Milestone 2</td><td>README (Descrição do produto, Equipe e Métricas)</td><td class="num">10</td></tr>
+    <tr><td>Milestone 2</td><td>Planejamento técnico no GitLab (Uso)</td><td class="num">15</td></tr>
+    <tr><td>Milestone 2</td><td>Apresentação (slides)</td><td class="num">10</td></tr>
+    <tr><td>Milestone 2</td><td>Auto-avaliação</td><td class="num">10</td></tr>
+    <tr><td>Milestone 2</td><td>Nota do Cliente</td><td class="num">10</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 2</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Milestone</th><th>Item</th><th>Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Milestone 3</td><td>Deploy</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Testes</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Especificação da API (OpenAPI/Swagger)</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Documentação</td><td class="num">5</td></tr>
+    <tr><td>Milestone 3</td><td>App Mobile</td><td class="num">30</td></tr>
+    <tr><td>Milestone 3</td><td>Apresentação (slides)</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Auto-avaliação</td><td class="num">10</td></tr>
+    <tr><td>Milestone 3</td><td>Nota do Cliente</td><td class="num">15</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="2">Total Milestone 3</td><td class="num">100</td></tr></tfoot>
+</table>
+</div>
+
+<!-- ─── SEÇÃO 10 ─── -->
+<h1 id="sec-10"><span class="section-num">10</span> Qualidade e Boas Práticas</h1>
+<ul>
+  <li>Commits devem ser pequenos, objetivos e com mensagens claras.</li>
+  <li>Merge Requests devem conter descrição técnica.</li>
+  <li>O código deve seguir padrões de organização e legibilidade.</li>
+  <li>A documentação é parte obrigatória da entrega, a partir da fase em que há codificação.</li>
+  <li>No Figma, a biblioteca de componentes deve ser organizada e reutilizável.</li>
+</ul>
+
+<!-- ─── SEÇÃO 11 ─── -->
+<h1 id="sec-11"><span class="section-num">11</span> Compromisso Profissional</h1>
+<p>Ao participar de qualquer fase da Fábrica de Software, os integrantes se comprometem a:</p>
+<ul>
+  <li>Cumprir prazos e responsabilidades atribuídas;</li>
+  <li>Utilizar corretamente o GitLab e a metodologia ágil da fase (Kanban ou Scrum);</li>
+  <li>Participar ativamente do processo de desenvolvimento;</li>
+  <li>Manter postura profissional e respeitar a contribuição dos colegas e as decisões coletivas.</li>
+</ul>
+
+<!-- ─── SEÇÃO 12 ─── -->
+<h1 id="sec-12"><span class="section-num">12</span> Recursos de Apoio</h1>
+<ul>
+  <li>Oficina PM Canvas (slides + canvas)</li>
+  <li>Oficina Metodologias e Métricas Ágeis (slides)</li>
+  <li>Telas de exemplo Figma (Desktop e Mobile)</li>
+  <li>Template Next.js (com autenticação) e FSLab UI (componentes React front-end)</li>
+  <li>Projeto exemplo Next.js (CRUD e autenticação)</li>
+  <li>Template Node e Prisma (com autenticação) e projeto exemplo (CRUD e autenticação)</li>
+  <li>Template Node e Drizzle ORM (com autenticação) e projeto exemplo (CRUD e autenticação)</li>
+  <li>Serviço de arquivos e serviço de e-mail</li>
+  <li>Cloud para aluno(a) (coder, git, docker, node)</li>
+</ul>
+
+<!-- ─── SEÇÃO 13 ─── -->
+<h1 id="sec-13"><span class="section-num">13</span> Relação com as Diretrizes Específicas de Cada Fase</h1>
+<p>Este documento estabelece o padrão geral do processo. As diretrizes específicas de cada fase — quando publicadas pelo professor responsável no início do semestre — podem detalhar ou ajustar pontos deste documento (por exemplo, flexibilizar a escolha entre Scrum e Kanban). Em caso de conflito explícito, prevalece o que estiver definido no documento específico da fase e no cronograma publicado no AVA.</p>
+
+</main>
+</div>
+
+<button class="back-top" onclick="window.scrollTo({top:0})" title="Voltar ao topo">↑</button>
+
+<script>
+  // Back to top button visibility
+  const btn = document.querySelector('.back-top');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Active TOC highlight
+  const links = document.querySelectorAll('.sidebar a');
+  const sections = [];
+  links.forEach(link => {
+    const id = link.getAttribute('href')?.slice(1);
+    if (id) {
+      const el = document.getElementById(id);
+      if (el) sections.push({ link, el });
+    }
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.style.borderLeftColor = 'transparent');
+        links.forEach(l => l.style.color = '');
+        const active = sections.find(s => s.el === entry.target);
+        if (active) {
+          active.link.style.borderLeftColor = 'var(--accent)';
+          active.link.style.color = 'var(--primary)';
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s.el));
+</script>
+
+<footer class="doc-footer">
+  Diretrizes GERAIS de Trabalho em Equipe — Fábrica de Software (I a IV) · Curso de Análise e Desenvolvimento de Sistemas
+</footer>
+
+</body>
+</html>
