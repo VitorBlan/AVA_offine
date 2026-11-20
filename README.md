@@ -1,4 +1,4 @@
-# AVA Offline
+# AVA Offline ![pirata.ifro](pirata-ifro-300x64.png)
 
 Este repositório contém uma **cópia offline (espelho estático)** do Ambiente Virtual de Aprendizagem (AVA/Moodle) da minha faculdade, feita a partir das páginas que eu, como aluno, tenho acesso normalmente.
 
