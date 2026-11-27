@@ -1,42 +1,96 @@
 # AVA Offline ![pirata.ifro](pirata-ifro-300x64.png)
 
-Este repositório contém uma **cópia offline (espelho estático)** do Ambiente Virtual de Aprendizagem (AVA/Moodle) da minha faculdade, feita a partir das páginas que eu, como aluno, tenho acesso normalmente.
+Cópia offline e estática do AVA (Moodle) da faculdade, para consultar o material das disciplinas **fora da rede do campus**, sem internet e sem instalar nada.
 
-## Por que esta cópia existe
+> 📌 **Atalho:** clone o repositório e abra o arquivo `Abrir AVA.html` no navegador.
 
-O AVA da instituição só pode ser acessado **de dentro da rede do campus**. Fora do campus, o site fica indisponível, o que impede os alunos de consultar o material de estudo, ler os conteúdos das disciplinas e revisar as páginas das matérias quando estão em casa ou em qualquer outro lugar.
+---
 
-Para resolver esse problema, as páginas às quais eu tenho acesso como aluno foram salvas localmente, permitindo a consulta do conteúdo das disciplinas mesmo sem estar conectado à rede do campus ou sem o AVA estar disponível.
+## Sumário
 
-## O que é / Natureza do material
+- [Por que existe](#por-que-existe)
+- [Como usar](#como-usar)
+- [O que tem aqui](#o-que-tem-aqui)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [O que funciona e o que não funciona](#o-que-funciona-e-o-que-não-funciona)
+- [Aviso sobre o conteúdo](#aviso-sobre-o-conteúdo)
 
-Esta cópia se qualifica como um **Recurso Educacional Aberto (REA)**: trata-se de material didático produzido/disponibilizado pela instituição de ensino para os próprios alunos, reorganizado aqui apenas como um espelho estático (HTML/CSS/imagens) para fins de **estudo pessoal e continuidade de acesso**, sem fins comerciais e sem alteração do conteúdo original.
+---
 
-- O conteúdo (textos, materiais de disciplina, estrutura das páginas) pertence à instituição de ensino e/ou aos respectivos autores/professores.
-- Esta cópia **não substitui** o AVA oficial e deve ser usada apenas como **referência de consulta offline** quando o acesso original não está disponível.
-- Nenhuma funcionalidade dinâmica do Moodle (fóruns, envio de atividades, notas, etc.) está presente — é apenas uma cópia estática das páginas de conteúdo.
+## Por que existe
 
-## Estrutura do repositório
+O AVA da instituição só abre **de dentro da rede do campus**. Em casa, ou em qualquer outro lugar, não dá para reler os conteúdos, baixar os PDFs ou revisar as aulas.
 
-| Pasta | Conteúdo |
-|---|---|
-| `Abrir AVA.html` | Atalho/porta de entrada que redireciona para a página inicial offline |
-| `PaginaInicial_offline/` | Página inicial do AVA |
-| `Painel_offline/` | Painel/dashboard do aluno |
-| `MeusCursos_offline/` | Listagem dos cursos/disciplinas matriculadas |
-| `BancoDeDadosII_offline/` | Material da disciplina Banco de Dados II |
-| `EngenhariaDeSoftware_offline/` | Material da disciplina Engenharia de Software |
-| `FabricaDeSoftwareI_offline/` | Material da disciplina Fábrica de Software I |
-| `LinguagensDeProgramacao_offline/` | Material da disciplina Linguagens de Programação |
-| `RedesDeComputadores_offline/` | Material da disciplina Redes de Computadores |
-| `SistemasOperacionais_offline/` | Material da disciplina Sistemas Operacionais |
-| `_recursos_AVA/` | Recursos compartilhados (CSS, imagens, ícones, fontes, scripts) usados pelas páginas |
+Este repositório guarda as páginas que eu acesso normalmente como aluno, salvas localmente, para que o material continue disponível quando o AVA oficial não está.
 
 ## Como usar
 
-Basta abrir o arquivo [Abrir AVA.html](Abrir%20AVA.html) em um navegador. Ele redireciona automaticamente para a página inicial offline, de onde é possível navegar pelas disciplinas normalmente, como em uma cópia local do site.
+**1. Baixe o projeto**
 
-## Observações
+```bash
+git clone git@github.com:VitorBlan/AVA_offine.git
+```
 
-- Este material é de uso pessoal, para estudo próprio enquanto o AVA oficial estiver fora do ar ou inacessível fora do campus.
-- Caso a instituição disponibilize uma forma oficial de acesso remoto, ela deve ser preferida — esta cópia é apenas uma solução alternativa.
+Ou, no GitHub, clique em **Code → Download ZIP** e extraia.
+
+**2. Abra no navegador**
+
+Dê dois cliques em **`Abrir AVA.html`**. Ele leva à página inicial offline, e de lá você navega pelas disciplinas como no site original.
+
+Também dá para abrir uma disciplina direto pelo `index.html` dentro da pasta dela, por exemplo `BancoDeDadosII_offline/index.html`.
+
+> Não precisa de servidor, internet nem instalar nada: são só arquivos HTML, CSS e imagens.
+
+## O que tem aqui
+
+| Disciplina | Pasta | Tamanho aprox. |
+|---|---|---|
+| Banco de Dados II | [`BancoDeDadosII_offline/`](BancoDeDadosII_offline/) | 34 MB |
+| Linguagens de Programação | [`LinguagensDeProgramacao_offline/`](LinguagensDeProgramacao_offline/) | 7 MB |
+| Redes de Computadores | [`RedesDeComputadores_offline/`](RedesDeComputadores_offline/) | 3 MB |
+| Engenharia de Software | [`EngenhariaDeSoftware_offline/`](EngenhariaDeSoftware_offline/) | 2 MB |
+| Fábrica de Software I | [`FabricaDeSoftwareI_offline/`](FabricaDeSoftwareI_offline/) | < 1 MB |
+| Sistemas Operacionais | [`SistemasOperacionais_offline/`](SistemasOperacionais_offline/) | < 1 MB |
+
+Em cada disciplina:
+
+- `index.html`: página da disciplina, com seções e tópicos.
+- `paginas/`: páginas internas (links, tarefas, fóruns, questionários), salvas como HTML.
+- `arquivos/`: materiais para download (PDFs de slides, listas de exercícios, scripts `.sql`, bases `.json` etc.).
+- `assets/`: imagens, estilos e fontes usados pelas páginas.
+
+## Estrutura do repositório
+
+```
+AVA_offline/
+├── Abrir AVA.html              # porta de entrada: redireciona para a página inicial
+├── PaginaInicial_offline/      # página inicial do AVA
+├── Painel_offline/             # painel (dashboard) do aluno
+├── MeusCursos_offline/         # lista de disciplinas matriculadas
+├── <Disciplina>_offline/       # uma pasta por disciplina (ver tabela acima)
+├── _recursos_AVA/              # CSS, ícones, fontes e scripts compartilhados
+│   └── tema_pirata.css         # tema visual pirata.ifro
+├── pirata-ifro-300x64.png      # logo usada neste README
+└── _make_logo.py               # script (Pillow) usado para gerar a logo
+```
+
+## O que funciona e o que não funciona
+
+✅ **Funciona**
+
+- Navegar entre a página inicial, o painel, os cursos e as disciplinas.
+- Ler os conteúdos, abrir os links internos e baixar os arquivos das aulas.
+- Abrir e fechar as seções das disciplinas. O JavaScript do Moodle, que depende do servidor, foi trocado por um script local (`assets/offline.js`).
+- Tema visual próprio (`tema_pirata.css`), nas cores vermelho, preto e vinho.
+
+❌ **Não funciona** (precisa do servidor do Moodle)
+
+- Login, notas e calendário.
+- Enviar tarefas, responder questionários e postar em fóruns.
+- Links que apontam para sites externos continuam precisando de internet.
+
+## Aviso sobre o conteúdo
+
+- Todo o conteúdo (textos, slides, listas, estrutura das páginas) **pertence à instituição de ensino e aos respectivos professores**. Este repositório só reorganiza esse material como cópia estática, **sem alterar o conteúdo e sem fins comerciais**.
+- Esta cópia **não substitui o AVA oficial**. Serve apenas para consulta quando o acesso original não está disponível. Se a instituição oferecer acesso remoto oficial, prefira ele.
+- Se você é autor de algum material aqui e quer que ele seja removido, abra uma *issue* que eu removo.
