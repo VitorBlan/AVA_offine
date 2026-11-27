@@ -4,7 +4,9 @@
 
 # AVA Offline
 
-Cópia offline e estática do AVA (Moodle) da faculdade, para consultar o material das disciplinas **fora da rede do campus**, sem internet e sem instalar nada.
+Cópia offline e estática do AVA (Moodle) da faculdade que foi criado com REA, para consultar o material das disciplinas **fora da rede do campus**,
+
+> 🤖 **Aviso:** este repositório é atualizado \*_toda semana com a ajuda de REA_, que adiciona os conteúdos novos publicados dos no AVA. .
 
 > 📌 **Atalho:** clone o repositório e abra o arquivo `Abrir AVA.html` no navegador.
 
