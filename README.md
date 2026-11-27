@@ -1,4 +1,8 @@
-# AVA Offline ![pirata.ifro](pirata-ifro-300x64.png)
+<p align="center">
+  <img src="banner.svg" alt="offline.ifro — Campus Vilhena" width="100%">
+</p>
+
+# AVA Offline
 
 Cópia offline e estática do AVA (Moodle) da faculdade, para consultar o material das disciplinas **fora da rede do campus**, sem internet e sem instalar nada.
 
@@ -43,14 +47,14 @@ Também dá para abrir uma disciplina direto pelo `index.html` dentro da pasta d
 
 ## O que tem aqui
 
-| Disciplina | Pasta | Tamanho aprox. |
-|---|---|---|
-| Banco de Dados II | [`BancoDeDadosII_offline/`](BancoDeDadosII_offline/) | 34 MB |
-| Linguagens de Programação | [`LinguagensDeProgramacao_offline/`](LinguagensDeProgramacao_offline/) | 7 MB |
-| Redes de Computadores | [`RedesDeComputadores_offline/`](RedesDeComputadores_offline/) | 3 MB |
-| Engenharia de Software | [`EngenhariaDeSoftware_offline/`](EngenhariaDeSoftware_offline/) | 2 MB |
-| Fábrica de Software I | [`FabricaDeSoftwareI_offline/`](FabricaDeSoftwareI_offline/) | < 1 MB |
-| Sistemas Operacionais | [`SistemasOperacionais_offline/`](SistemasOperacionais_offline/) | < 1 MB |
+| Disciplina                | Pasta                                                                  | Tamanho aprox. |
+| ------------------------- | ---------------------------------------------------------------------- | -------------- |
+| Banco de Dados II         | [`BancoDeDadosII_offline/`](BancoDeDadosII_offline/)                   | 34 MB          |
+| Linguagens de Programação | [`LinguagensDeProgramacao_offline/`](LinguagensDeProgramacao_offline/) | 7 MB           |
+| Redes de Computadores     | [`RedesDeComputadores_offline/`](RedesDeComputadores_offline/)         | 3 MB           |
+| Engenharia de Software    | [`EngenhariaDeSoftware_offline/`](EngenhariaDeSoftware_offline/)       | 2 MB           |
+| Fábrica de Software I     | [`FabricaDeSoftwareI_offline/`](FabricaDeSoftwareI_offline/)           | < 1 MB         |
+| Sistemas Operacionais     | [`SistemasOperacionais_offline/`](SistemasOperacionais_offline/)       | < 1 MB         |
 
 Em cada disciplina:
 
@@ -70,7 +74,7 @@ AVA_offline/
 ├── <Disciplina>_offline/       # uma pasta por disciplina (ver tabela acima)
 ├── _recursos_AVA/              # CSS, ícones, fontes e scripts compartilhados
 │   └── tema_pirata.css         # tema visual pirata.ifro
-├── pirata-ifro-300x64.png      # logo usada neste README
+├── banner.svg                  # banner do topo deste README
 └── _make_logo.py               # script (Pillow) usado para gerar a logo
 ```
 
@@ -93,4 +97,4 @@ AVA_offline/
 
 - Todo o conteúdo (textos, slides, listas, estrutura das páginas) **pertence à instituição de ensino e aos respectivos professores**. Este repositório só reorganiza esse material como cópia estática, **sem alterar o conteúdo e sem fins comerciais**.
 - Esta cópia **não substitui o AVA oficial**. Serve apenas para consulta quando o acesso original não está disponível. Se a instituição oferecer acesso remoto oficial, prefira ele.
-- Se você é autor de algum material aqui e quer que ele seja removido, abra uma *issue* que eu removo.
+- Se você é autor de algum material aqui e quer que ele seja removido, abra uma _issue_ que eu removo.

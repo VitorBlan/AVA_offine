@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <radialGradient id="bg" cx="62%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#D3262C"/>
+      <stop offset="0.55" stop-color="#A3151B"/>
+      <stop offset="1" stop-color="#6E080D"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.8" fill="#FFFFFF" fill-opacity="0.16"/>
+    </pattern>
+    <pattern id="plus" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M28 22v12M22 28h12" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2" stroke-linecap="round"/>
+    </pattern>
+    <filter id="glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feFlood flood-color="#FF6A6A" flood-opacity="0.55"/>
+      <feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- fundo -->
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="780" height="320" fill="url(#plus)"/>
+  <rect x="780" width="500" height="320" fill="url(#panel)"/>
+  <rect x="780" width="500" height="320" fill="url(#dots)"/>
+  <rect x="0" y="312" width="1280" height="8" fill="#000000" fill-opacity="0.35"/>
+
+  <!-- título -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#FFFFFF">
+    <text x="72" y="178" font-size="112" font-weight="800" letter-spacing="-2" filter="url(#glow)">offline.ifro</text>
+    <text x="76" y="236" font-size="30" font-weight="500" fill-opacity="0.88">O AVA do campus, disponível fora da rede.</text>
+  </g>
+
+  <!-- ícone: tablet + cursor -->
+  <g transform="translate(850 92)" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round">
+    <rect x="0" y="0" width="84" height="136" rx="14"/>
+    <g fill="#FFFFFF" stroke="none" fill-opacity="0.9">
+      <rect x="18" y="34" width="20" height="20" rx="5"/>
+      <rect x="46" y="34" width="20" height="20" rx="5"/>
+      <rect x="18" y="62" width="20" height="20" rx="5"/>
+      <rect x="46" y="62" width="20" height="20" rx="5"/>
+    </g>
+    <path d="M70 92 L70 148 L84 134 L95 156 L105 151 L94 129 L113 129 Z" fill="#B3171D" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+
+  <!-- divisor -->
+  <line x1="1000" y1="88" x2="1000" y2="232" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3"/>
+
+  <!-- campus -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-style="italic" fill="#FFFFFF">
+    <text x="1036" y="152" font-size="44">Campus</text>
+    <text x="1036" y="204" font-size="44">Vilhena</text>
+  </g>
+</svg>
