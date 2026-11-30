@@ -1,0 +1,44 @@
+name: Aplicar tema offline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 16 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fluent2-main
+  cancel-in-progress: false
+
+jobs:
+  aplicar:
+    if: github.repository == 'VitorBlan/AVA_offine' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obter publicação atual
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Transformar e validar
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 fluent2/publicar.py
+      - name: Publicar somente alterações do tema
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then
+            echo "Tema já aplicado."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "chore: aplicar tema Fluent 2 à exportação"
+          git push origin HEAD:refs/heads/main
