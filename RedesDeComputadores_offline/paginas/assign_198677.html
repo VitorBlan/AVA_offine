@@ -21,9 +21,9 @@
   
   
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="../../_recursos_AVA/a514bf6bdf65.css"><link rel="stylesheet" type="text/css" href="../../_recursos_AVA/tema_pirata.css">
-</head>
-<body  id="page-mod-assign-view" class="format-topics limitedwidth  path-mod path-mod-assign chrome dir-ltr lang-pt_br yui-skin-sam yui3-skin-sam virtual-ifro-edu-br--vilhena pagelayout-incourse course-6266 context-282210 cmid-198677 cm-type-assign category-1192 uses-drawers drawer-open-index">
+<link rel="stylesheet" href="../../_recursos_AVA/a514bf6bdf65.css">
+<!-- fluent2:inicio --><link rel="stylesheet" href="../../_recursos_AVA/fluent2/tokens.css"><link rel="stylesheet" href="../../_recursos_AVA/fluent2/moodle.css"><script src="../../_recursos_AVA/fluent2/rotas.js"></script><script src="../../_recursos_AVA/fluent2/theme.js"></script><!-- fluent2:fim --></head>
+<body  id="page-mod-assign-view" class="format-topics limitedwidth path-mod path-mod-assign chrome dir-ltr lang-pt_br yui-skin-sam yui3-skin-sam virtual-ifro-edu-br--vilhena pagelayout-incourse course-6266 context-282210 cmid-198677 cm-type-assign category-1192 uses-drawers drawer-open-index ava-offline ava-familia-curso ava-familia-atividade">
 <div class="toast-wrapper mx-auto py-0 fixed-top" role="status" aria-live="polite"></div>
 <div id="page-wrapper" class="d-print-block">
 
@@ -856,7 +856,7 @@
         </div>
     </div>
 </div>
-                                    <div class="activity-description" id="intro">
+                                    <div class="ava-message" role="note" aria-label="Informação sobre a atividade"><strong>Atividade disponível apenas para consulta</strong><p>Não é possível enviar atividades pelo AVA Offline. Nesta página, você pode consultar as instruções, os prazos e os materiais disponibilizados pelo professor.</p><p>Para realizar o envio da atividade, acesse normalmente o AVA oficial utilizando a rede do campus.</p></div><div class="activity-description" id="intro">
                                         <div class="box py-3 generalbox boxaligncenter"><div class="no-overflow"><p dir="ltr" style="text-align: left;"></p><h1><span style="font-size: 1.875rem;">Objetivo</span></h1><h2></h2><p>Construir, configurar e testar uma infraestrutura pequena com <strong>duas redes</strong>, configuração automática de clientes, resolução de nomes e servidor HTTP.</p><h2>Resultado obrigatório</h2><p>Ao final da atividade, <strong>os dois clientes devem conseguir abrir</strong>, no navegador do Packet Tracer:</p><p><a href="http://www.ads.local/"><strong>http://www.ads.local</strong></a></p><div><hr></div><h1>Topologia</h1><h2>Rede A — 192.168.10.0/24</h2><ul><li><p><strong>Cliente 1:</strong> DHCP</p></li><li><p><strong>Cliente 2:</strong> DHCP</p></li><li><p><strong>Servidor DHCP:</strong> 192.168.10.2/24</p></li><li><p><strong>Interface do roteador:</strong> 192.168.10.1/24</p></li></ul><h2>Rede B — 192.168.20.0/24</h2><ul><li><p><strong>Servidor DNS:</strong> 192.168.20.2/24</p></li><li><p><strong>Servidor HTTP:</strong> 192.168.20.3/24</p></li><li><p><strong>Interface do roteador:</strong> 192.168.20.1/24</p></li></ul><h2>Equipamentos</h2><ul><li><p>1 roteador com pelo menos duas interfaces Ethernet</p></li><li><p>2 switches</p></li><li><p>2 PCs</p></li><li><p>3 servidores</p></li></ul><div><hr></div><h1>Etapa 1 — Montagem</h1><ol start="1"><li><p>Conecte <strong>Cliente 1, Cliente 2 e Servidor DHCP</strong> ao Switch A.</p></li><li><p>Conecte o <strong>Switch A</strong> a uma interface do roteador.</p></li><li><p>Conecte <strong>Servidor DNS e Servidor HTTP</strong> ao Switch B.</p></li><li><p>Conecte o <strong>Switch B</strong> a outra interface do roteador.</p></li><li><p>Aguarde todos os enlaces ficarem verdes.</p></li></ol><p><strong>Pergunta:</strong> quais equipamentos pertencem à Rede A e quais pertencem à Rede B?</p><div><hr></div><h1>Etapa 2 — Roteador</h1><h2>Interface conectada à Rede A</h2><ul><li><p><strong>IPv4:</strong> 192.168.10.1</p></li><li><p><strong>Máscara:</strong> 255.255.255.0</p></li><li><p><strong>Port Status:</strong> On</p></li></ul><h2>Interface conectada à Rede B</h2><ul><li><p><strong>IPv4:</strong> 192.168.20.1</p></li><li><p><strong>Máscara:</strong> 255.255.255.0</p></li><li><p><strong>Port Status:</strong> On</p></li></ul><p><strong>Não configure rota estática ou protocolo de roteamento.</strong> As duas redes estão diretamente conectadas.</p><p><strong>Pergunta:</strong> por que <strong>192.168.10.1</strong> será o gateway dos clientes?</p><div><hr></div><h1>Etapa 3 — Servidores</h1><h2>Servidor DHCP</h2><ul><li><p><strong>IPv4:</strong> 192.168.10.2</p></li><li><p><strong>Máscara:</strong> 255.255.255.0</p></li><li><p><strong>Gateway:</strong> 192.168.10.1</p></li></ul><h2>Servidor DNS</h2><ul><li><p><strong>IPv4:</strong> 192.168.20.2</p></li><li><p><strong>Máscara:</strong> 255.255.255.0</p></li><li><p><strong>Gateway:</strong> 192.168.20.1</p></li></ul><h2>Servidor HTTP</h2><ul><li><p><strong>IPv4:</strong> 192.168.20.3</p></li><li><p><strong>Máscara:</strong> 255.255.255.0</p></li><li><p><strong>Gateway:</strong> 192.168.20.1</p></li></ul><h3>Teste antes de continuar</h3><p>Antes de prosseguir, teste se <strong>cada servidor consegue pingar o gateway da própria rede</strong>.</p><div><hr></div><h1>Etapa 4 — Serviços</h1><h2>Servidor DHCP</h2><p>Abra <strong>Services &gt; DHCP</strong> e configure:</p><ul><li><p><strong>Service:</strong> On</p></li><li><p><strong>Pool Name:</strong> REDE_A</p></li><li><p><strong>Default Gateway:</strong> 192.168.10.1</p></li><li><p><strong>DNS Server:</strong> 192.168.20.2</p></li><li><p><strong>Start IP Address:</strong> 192.168.10.100</p></li><li><p><strong>Subnet Mask:</strong> 255.255.255.0</p></li><li><p><strong>Maximum Number of Users:</strong> 51</p></li></ul><h2>Servidor DNS</h2><p>Abra <strong>Services &gt; DNS</strong> e configure:</p><ul><li><p><strong>Service:</strong> On</p></li><li><p><strong>Name:</strong> <a href="http://www.ads.local/">www.ads.local</a></p></li><li><p><strong>Address:</strong> 192.168.20.3</p></li><li><p><strong>Tipo:</strong> A Record</p></li></ul><h2>Servidor HTTP</h2><p>Abra <strong>Services &gt; HTTP</strong>:</p><ul><li><p><strong>HTTP:</strong> On</p></li><li><p><strong>Opcional:</strong> edite o arquivo <code>index.html</code> para identificar sua equipe.</p></li></ul><h3>Perguntas</h3><ol start="1"><li><p>Por que o DNS aponta para um endereço fixo?</p></li><li><p>O que poderia acontecer se o servidor HTTP usasse DHCP?</p></li></ol><div><hr></div><h1>Etapa 5 — Clientes</h1><p>Em cada PC, abra:</p><p><strong>Desktop &gt; IP Configuration &gt; DHCP</strong></p><p>Registre os dados recebidos.</p><h2>Cliente 1</h2><ul><li><p><strong>IPv4:</strong> ______________________________</p></li><li><p><strong>Máscara:</strong> ___________________________</p></li><li><p><strong>Gateway:</strong> ___________________________</p></li><li><p><strong>DNS:</strong> _______________________________</p></li></ul><h2>Cliente 2</h2><ul><li><p><strong>IPv4:</strong> ______________________________</p></li><li><p><strong>Máscara:</strong> ___________________________</p></li><li><p><strong>Gateway:</strong> ___________________________</p></li><li><p><strong>DNS:</strong> _______________________________</p></li></ul><p>Os clientes devem receber <strong>endereços diferentes entre 192.168.10.100 e 192.168.10.150</strong>.</p><p><strong>Pergunta:</strong> quais valores vieram do servidor DHCP?</p><div><hr></div><h1>Etapa 6 — Testes em ordem</h1><p>Realize os testes <strong>na ordem apresentada</strong>.</p><h3>1. Cliente 1 → Cliente 2</h3><p><code>ping IP_DO_CLIENTE_2</code></p><h3>2. Cliente → Gateway</h3><p><code>ping 192.168.10.1</code></p><h3>3. Cliente → DNS</h3><p><code>ping 192.168.20.2</code></p><h3>4. Cliente → HTTP</h3><p><code>ping 192.168.20.3</code></p><h3>5. Navegador usando o endereço IP</h3><p><code>http://192.168.20.3</code></p><h3>6. Navegador usando o nome</h3><p><code>http://www.ads.local</code></p><blockquote><p><strong>Se um teste falhar, não pule diretamente para o último. Corrija a primeira dependência que não funcionou.</strong></p></blockquote><div><hr></div><h1>Questões de raciocínio</h1><h3>1.</h3><p>Por que os clientes podem usar DHCP, enquanto roteador e servidores usam endereços fixos?</p><h3>2.</h3><p>Quem encaminha o pacote entre <strong>192.168.10.0/24</strong> e <strong>192.168.20.0/24</strong>?</p><h3>3.</h3><p>Por que o servidor DNS pode estar em outra rede?</p><h3>4.</h3><p>O servidor HTTP precisa conhecer previamente o endereço de cada cliente?</p><h3>5.</h3><p>Por que acessar <strong>192.168.20.3</strong> pode funcionar quando <a href="http://www.ads.local/"><strong>www.ads.local</strong></a> não funciona?</p><h3>6.</h3><p>Quais configurações devem ser verificadas quando o cliente recebe um endereço, mas não alcança a Rede B?</p><div><hr></div><h1>Desafios de diagnóstico</h1><h2>Caso 1</h2><p>O cliente abre:</p><p><code>http://192.168.20.3</code></p><p>Porém, não abre:</p><p><code>http://www.ads.local</code></p><p><strong>Indique a primeira configuração que deve ser investigada e justifique.</strong></p><div><hr></div><h2>Caso 2</h2><p>O cliente recebeu:</p><ul><li><p><strong>IP:</strong> 192.168.10.100</p></li><li><p><strong>Máscara:</strong> 255.255.255.0</p></li><li><p><strong>Gateway:</strong> 192.168.10.254</p></li></ul><p><strong>Explique por que ele não consegue acessar a Rede B.</strong></p><div><hr></div><h2>Caso 3</h2><p>O servidor HTTP está conectado ao Switch B, mas foi configurado como:</p><p><strong>192.168.30.3/24</strong></p><p><strong>Explique o problema e indique a configuração correta.</strong></p><div><hr></div><h1>Entrega</h1><ol start="1"><li><p>Salve o arquivo como <strong>Aula09-NomeSobrenome.pkt</strong>.</p></li><li><p>Entregue uma <strong>captura da topologia completa</strong>.</p></li><li><p>Informe os <strong>quatro dados recebidos por cada cliente</strong>:</p><ul><li><p>IPv4;</p></li><li><p>máscara;</p></li><li><p>gateway;</p></li><li><p>DNS.</p></li></ul></li><li><p>Responda às <strong>questões de raciocínio</strong> e aos <strong>três desafios de diagnóstico</strong>.</p></li><li><p>Confirme que <a href="http://www.ads.local/"><strong>http://www.ads.local</strong></a> abriu nos dois clientes.</p></li></ol><br><p></p></div></div>
                                     </div>
                                 </div>
@@ -865,59 +865,16 @@
     <div class="row">
         <div class="col-xs-6 mr-3">
                     <div class="singlebutton">
-                        <form method="get" action="javascript:void(0)" data-sem-copia="1" >
-                                <input type="hidden" name="id" value="198677">
-                                <input type="hidden" name="action" value="editsubmission">
-                            <button type="submit" class="btn btn-secondary"
-                                id="single_button6af7b5bc726f96"
-                                
-                                
-                                >Editar envio</button>
-                        </form>
+                        
                     </div>
         </div>
         <div class="col-xs-6">
                 <div class="singlebutton">
-                    <form method="get" action="javascript:void(0)" data-sem-copia="1" >
-                            <input type="hidden" name="id" value="198677">
-                            <input type="hidden" name="action" value="removesubmissionconfirm">
-                        <button type="submit" class="btn btn-secondary"
-                            id="single_button6af7b5bc726f97"
-                            
-                            
-                            >Remover envio</button>
-                    </form>
+                    
                 </div>
         </div>
     </div>
-</div><div class="submissionstatustable"><h3>Status de envio</h3><div class="box py-3 boxaligncenter submissionsummarytable"><div class="table-responsive"><table class="generaltable table-bordered">
-<tbody><tr class="">
-<th class="cell c0" style="" scope="row">Status de envio</th>
-<td class="submissionstatussubmitted cell c1 lastcol" style="">Enviado para avaliação</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Status da avaliação</th>
-<td class="submissionnotgraded cell c1 lastcol" style="">Não há notas</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Tempo restante</th>
-<td class="earlysubmission cell c1 lastcol" style="">A tarefa foi enviada 1 hora 22 minutos adiantado</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Última modificação</th>
-<td class="cell c1 lastcol" style="">sexta-feira, 2 out. 2026, 22:36</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Envios de arquivo</th>
-<td class="cell c1 lastcol" style=""><div class="box py-3 boxaligncenter plugincontentsummary summary_assignsubmission_file_445958"><div id="assign_files_tree6af7b5bc726f98"><ul><li yuiConfig='{"type":"html"}'><div><div class="fileuploadsubmission"><img class="icon icon" alt="Aula09-Vitor_gabriel.pkt" title="Aula09-Vitor_gabriel.pkt" src="../../_recursos_AVA/f0518a254351.png" /> <a target="_blank" href="../arquivos/164_Aula09-Vitor_gabriel.pkt">Aula09-Vitor_gabriel.pkt</a>   </div><div class="fileuploadsubmissiontime">2 outubro 2026, 22:36 PM</div></div></li><li yuiConfig='{"type":"html"}'><div><div class="fileuploadsubmission"><img class="icon icon" alt="Document 14-1.pdf" title="Document 14-1.pdf" src="../../_recursos_AVA/e91926050096.png" /> <a target="_blank" href="../arquivos/165_Document 14-1.pdf">Document 14-1.pdf</a>   </div><div class="fileuploadsubmissiontime">2 outubro 2026, 22:36 PM</div></div></li></ul></div></div></td>
-</tr>
-<tr class="lastrow">
-<th class="cell c0" style="" scope="row">Comentários sobre o envio</th>
-<td class="cell c1 lastcol" style=""><div class="box py-3 boxaligncenter plugincontentsummary summary_assignsubmission_comments_445958"><div class="commentscontainer"><div style="display:none" id="cmt-tmpl"><div class="comment-message"><div class="comment-message-meta mr-3"><span class="picture">___picture___</span><span class="user">___name___</span> - <span class="time">___time___</span></div><div class="text">___content___</div></div></div><div class="mdl-left"><a class="showcommentsnonjs" href="../paginas/assign_198677.html">Mostrar comentários</a><a class="comment-link" id="comment-link-6af7b5bc9dcf9" href="#" role="button" aria-expanded="false"><i class="icon fa fa-caret-right fa-fw "  title="Comentários" role="img" aria-label="Comentários"></i><span id="comment-link-text-6af7b5bc9dcf9">Comentários (0)</span></a><div id="comment-ctrl-6af7b5bc9dcf9" class="comment-ctrl"><ul id="comment-list-6af7b5bc9dcf9" class="comment-list"><li class="first"></li></ul><div id="comment-pagination-6af7b5bc9dcf9" class="comment-pagination"></div><div class="comment-area"><div class="db"><textarea name="content" rows="2" id="dlg-content-6af7b5bc9dcf9" aria-label="Adicionar um comentário..." cols="20"></textarea></div><div class="fd" id="comment-action-6af7b5bc9dcf9"><a id="comment-action-post-6af7b5bc9dcf9" href="#">Salvar comentário</a><span> | </span><a id="comment-action-cancel-6af7b5bc9dcf9" href="#">Cancelar</a></div></div><div class="clearer"></div></div></div></div></div></td>
-</tr>
-</tbody>
-</table>
-</div></div></div></div>
+</div></div>
                         
                         
 

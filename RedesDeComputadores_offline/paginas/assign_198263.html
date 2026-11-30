@@ -21,9 +21,9 @@
   
   
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="../../_recursos_AVA/a514bf6bdf65.css"><link rel="stylesheet" type="text/css" href="../../_recursos_AVA/tema_pirata.css">
-</head>
-<body  id="page-mod-assign-view" class="format-topics limitedwidth  path-mod path-mod-assign chrome dir-ltr lang-pt_br yui-skin-sam yui3-skin-sam virtual-ifro-edu-br--vilhena pagelayout-incourse course-6266 context-281646 cmid-198263 cm-type-assign category-1192 uses-drawers drawer-open-index">
+<link rel="stylesheet" href="../../_recursos_AVA/a514bf6bdf65.css">
+<!-- fluent2:inicio --><link rel="stylesheet" href="../../_recursos_AVA/fluent2/tokens.css"><link rel="stylesheet" href="../../_recursos_AVA/fluent2/moodle.css"><script src="../../_recursos_AVA/fluent2/rotas.js"></script><script src="../../_recursos_AVA/fluent2/theme.js"></script><!-- fluent2:fim --></head>
+<body  id="page-mod-assign-view" class="format-topics limitedwidth path-mod path-mod-assign chrome dir-ltr lang-pt_br yui-skin-sam yui3-skin-sam virtual-ifro-edu-br--vilhena pagelayout-incourse course-6266 context-281646 cmid-198263 cm-type-assign category-1192 uses-drawers drawer-open-index ava-offline ava-familia-curso ava-familia-atividade">
 <div class="toast-wrapper mx-auto py-0 fixed-top" role="status" aria-live="polite"></div>
 <div id="page-wrapper" class="d-print-block">
 
@@ -856,7 +856,7 @@
         </div>
     </div>
 </div>
-                                    <div class="activity-description" id="intro">
+                                    <div class="ava-message" role="note" aria-label="Informação sobre a atividade"><strong>Atividade disponível apenas para consulta</strong><p>Não é possível enviar atividades pelo AVA Offline. Nesta página, você pode consultar as instruções, os prazos e os materiais disponibilizados pelo professor.</p><p>Para realizar o envio da atividade, acesse normalmente o AVA oficial utilizando a rede do campus.</p></div><div class="activity-description" id="intro">
                                         <div class="box py-3 generalbox boxaligncenter"><div class="no-overflow"><p dir="ltr" style="text-align: left;"></p><h1><span style="font-size: 1.64062rem;">Objetivo</span></h1><h3></h3><p>Utilizar endereço IPv4, máscara de sub-rede e gateway para identificar a rede de um host, decidir se um destino é local ou remoto e diagnosticar falhas básicas de conectividade.</p><h3>Orientações</h3><ul><li><p>Responda apresentando o <strong>raciocínio</strong>, e não apenas “sim” ou “não”.</p></li><li><p>Nos cálculos, informe <strong>endereço de rede, primeiro host, último host e broadcast</strong> quando solicitado.</p></li><li><p>Considere que os equipamentos, interfaces e cabos estão funcionando corretamente, salvo quando o enunciado indicar o contrário.</p></li></ul><h3>1. Comunicação dentro de uma sub-rede</h3><p>Dois computadores possuem os seguintes endereços:</p><p><strong>PC A:</strong> <code inline="">192.168.10.70/26</code><br><strong>PC B:</strong> <code inline="">192.168.10.120/26</code></p><p>a) Qual é o endereço de rede de cada computador?<br>b) Eles podem se comunicar diretamente pela rede local?<br>c) Um roteador é necessário entre eles? Justifique.</p><h3>2. Comunicação entre sub-redes</h3><p>Agora compare os seguintes endereços:</p><p><strong>PC A:</strong> <code inline="">192.168.10.70/26</code><br><strong>PC B:</strong> <code inline="">192.168.10.130/26</code></p><p>a) Qual é o endereço de rede de cada host?<br>b) Para o primeiro host, o destino é considerado <strong>local ou remoto</strong>?<br>c) Qual informação de configuração será necessária para que a comunicação entre as duas redes aconteça?</p><h3>3. Identificação de rede e broadcast</h3><p>Um servidor foi configurado com:</p><p><strong>IP:</strong> <code inline="">192.168.1.130</code><br><strong>Máscara:</strong> <code inline="">255.255.255.192</code></p><p>a) Escreva a máscara no formato CIDR.<br>b) Informe o endereço de rede, primeiro host, último host e endereço de broadcast.<br>c) O endereço <code inline="">192.168.1.130</code> pode ser utilizado pelo servidor? Explique.</p><h3>4. Análise de uma rede /25</h3><p>Para a rede <code inline="">192.168.50.128/25</code>, determine:</p><p>a) a máscara em formato decimal;<br>b) o intervalo completo da sub-rede;<br>c) o primeiro e o último endereço utilizável por hosts;<br>d) o endereço de broadcast.</p><h3>5. Quantidade de endereços</h3><p>Uma sub-rede <code inline="">/27</code> possui quantos endereços IPv4 no total?</p><p>Quantos desses endereços podem ser atribuídos a hosts em uma rede IPv4 convencional?</p><p>Explique por que os dois valores são diferentes.</p><h3>6. Destino local ou remoto</h3><p>Um computador possui o endereço <code inline="">10.0.0.50/24</code> e deseja enviar dados para <code inline="">10.0.1.80</code>.</p><p>a) O destino é local ou remoto?<br>b) O computador entrega o quadro diretamente ao host de destino ou ao gateway?<br>c) Qual equipamento normalmente é responsável por encaminhar o pacote entre essas redes?</p><h3>7. Gateway configurado incorretamente</h3><p>Analise a seguinte configuração:</p><p><strong>IP do PC:</strong> <code inline="">192.168.20.15/24</code><br><strong>Gateway:</strong> <code inline="">192.168.30.1</code></p><p>Por que esse gateway é inválido para o computador?</p><p>Indique um exemplo de endereço de gateway coerente para essa configuração, supondo que esse endereço esteja configurado em uma interface do roteador.</p><h3>8. Comunicação local funciona, mas a remota não</h3><p>Em uma rede, o <strong>PC A consegue pingar o PC B</strong>, que está na mesma sub-rede, mas não consegue pingar um servidor localizado em outra sub-rede.</p><p>O endereço IP e a máscara do PC A estão corretos, porém o campo de <strong>gateway está vazio</strong>.</p><p>a) Por que o ping para o computador da mesma rede funciona?<br>b) Por que o ping para o servidor remoto falha?<br>c) Qual ajuste deve ser realizado?</p><h3>9. Endereço de rede e broadcast</h3><p>Um aluno afirmou:</p><blockquote><p>“Em <code inline="">192.168.10.0/24</code>, o endereço <code inline="">192.168.10.0</code> é o primeiro host e <code inline="">192.168.10.255</code> é o último host.”</p></blockquote><p>Corrija a afirmação e explique qual é a função de cada um desses dois endereços.</p><h3>10. Prática no Packet Tracer</h3><p>Antes de configurar os gateways, registre o resultado esperado para os seguintes testes:</p><p><strong>PC0:</strong> <code inline="">192.168.10.20/24</code><br><strong>PC1:</strong> <code inline="">192.168.10.30/24</code><br><strong>Servidor:</strong> <code inline="">192.168.20.80/24</code></p><p>a) Ping entre PC0 e PC1.<br>b) Ping do PC0 para o servidor.<br>c) Acesso HTTP do PC0 ao servidor.</p><p>Depois, configure corretamente os gateways e descreva <strong>o que deve mudar nos resultados dos testes</strong>.</p><h3>11. Loopback</h3><p>O que representa o endereço <code inline="">127.0.0.1</code>?</p><p>Explique por que acessar um serviço utilizando <code inline="">127.0.0.1</code> <strong>não testa a comunicação com outro computador da rede</strong>.</p><h3>12. Endereços de escuta de um servidor</h3><p>Diferencie os seguintes endereços no contexto de um servidor executado no seu computador:</p><p>a) <code inline="">127.0.0.1</code><br>b) o endereço IPv4 real da interface de rede, como <code inline="">192.168.10.20</code><br>c) <code inline="">0.0.0.0</code>, quando utilizado como endereço de escuta (<em>bind</em>)</p><p>Explique o que acontece em cada caso.</p><h3>13. Servidor acessível apenas localmente</h3><p>Uma aplicação web foi iniciada no endereço:</p><p><code inline="">127.0.0.1:8000</code></p><p>Ela funciona normalmente no navegador da própria máquina, mas não pode ser acessada pelo computador ao lado.</p><p>a) Qual hipótese deve ser verificada primeiro?<br>b) Qual alteração no endereço de escuta pode permitir o acesso pela rede, considerando que firewall e demais configurações também estejam corretos?</p><h3>14. Processo de envio de um pacote IPv4</h3><p>Descreva, <strong>em ordem</strong>, as decisões tomadas por um computador ao enviar um pacote IPv4.</p><p>Sua resposta deve mencionar obrigatoriamente:</p><ul><li><p>IP de destino;</p></li><li><p>máscara de sub-rede;</p></li><li><p>comparação entre a rede de origem e a rede de destino;</p></li><li><p>decisão entre entrega direta ou envio ao gateway;</p></li><li><p>papel do roteador quando o destino pertence a outra rede.</p></li></ul><h3>Entrega</h3><p>Envie as respostas pelo <strong>Ava</strong>.</p><p>Na <strong>Questão 10</strong>, anexe também uma captura de tela da topologia criada no Packet Tracer, com os endereços visíveis.</p><p>Caso não seja possível anexar a captura, informe ao professor o <strong>nome do arquivo <code inline="">.pkt</code> salvo</strong>.</p><br><p></p></div></div>
                                     </div>
                                 </div>
@@ -865,59 +865,16 @@
     <div class="row">
         <div class="col-xs-6 mr-3">
                     <div class="singlebutton">
-                        <form method="get" action="javascript:void(0)" data-sem-copia="1" >
-                                <input type="hidden" name="id" value="198263">
-                                <input type="hidden" name="action" value="editsubmission">
-                            <button type="submit" class="btn btn-secondary"
-                                id="single_button6af7b5bbc73f86"
-                                
-                                
-                                >Editar envio</button>
-                        </form>
+                        
                     </div>
         </div>
         <div class="col-xs-6">
                 <div class="singlebutton">
-                    <form method="get" action="javascript:void(0)" data-sem-copia="1" >
-                            <input type="hidden" name="id" value="198263">
-                            <input type="hidden" name="action" value="removesubmissionconfirm">
-                        <button type="submit" class="btn btn-secondary"
-                            id="single_button6af7b5bbc73f87"
-                            
-                            
-                            >Remover envio</button>
-                    </form>
+                    
                 </div>
         </div>
     </div>
-</div><div class="submissionstatustable"><h3>Status de envio</h3><div class="box py-3 boxaligncenter submissionsummarytable"><div class="table-responsive"><table class="generaltable table-bordered">
-<tbody><tr class="">
-<th class="cell c0" style="" scope="row">Status de envio</th>
-<td class="submissionstatussubmitted cell c1 lastcol" style="">Enviado para avaliação</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Status da avaliação</th>
-<td class="submissionnotgraded cell c1 lastcol" style="">Não há notas</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Tempo restante</th>
-<td class="earlysubmission cell c1 lastcol" style="">A tarefa foi enviada 1 dia 7 horas adiantado</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Última modificação</th>
-<td class="cell c1 lastcol" style="">quarta-feira, 30 set. 2026, 16:52</td>
-</tr>
-<tr class="">
-<th class="cell c0" style="" scope="row">Envios de arquivo</th>
-<td class="cell c1 lastcol" style=""><div class="box py-3 boxaligncenter plugincontentsummary summary_assignsubmission_file_443476"><div id="assign_files_tree6af7b5bbc73f88"><ul><li yuiConfig='{"type":"html"}'><div><div class="fileuploadsubmission"><img class="icon icon" alt="AULA 08 IPv4, Máscara e Gateway.pdf" title="AULA 08 IPv4, Máscara e Gateway.pdf" src="../../_recursos_AVA/e91926050096.png" /> <a target="_blank" href="../arquivos/162_AULA 08 IPv4_ Máscara e Gateway.pdf">AULA 08 IPv4, Máscara e Gateway.pdf</a>   </div><div class="fileuploadsubmissiontime">30 setembro 2026, 16:49 PM</div></div></li><li yuiConfig='{"type":"html"}'><div><div class="fileuploadsubmission"><img class="icon icon" alt="exercicio10_com_gateway.pkt" title="exercicio10_com_gateway.pkt" src="../../_recursos_AVA/f0518a254351.png" /> <a target="_blank" href="../arquivos/163_exercicio10_com_gateway.pkt">exercicio10_com_gateway.pkt</a>   </div><div class="fileuploadsubmissiontime">30 setembro 2026, 16:52 PM</div></div></li></ul></div></div></td>
-</tr>
-<tr class="lastrow">
-<th class="cell c0" style="" scope="row">Comentários sobre o envio</th>
-<td class="cell c1 lastcol" style=""><div class="box py-3 boxaligncenter plugincontentsummary summary_assignsubmission_comments_443476"><div class="commentscontainer"><div style="display:none" id="cmt-tmpl"><div class="comment-message"><div class="comment-message-meta mr-3"><span class="picture">___picture___</span><span class="user">___name___</span> - <span class="time">___time___</span></div><div class="text">___content___</div></div></div><div class="mdl-left"><a class="showcommentsnonjs" href="../paginas/assign_198263.html">Mostrar comentários</a><a class="comment-link" id="comment-link-6af7b5bbf0778" href="#" role="button" aria-expanded="false"><i class="icon fa fa-caret-right fa-fw "  title="Comentários" role="img" aria-label="Comentários"></i><span id="comment-link-text-6af7b5bbf0778">Comentários (0)</span></a><div id="comment-ctrl-6af7b5bbf0778" class="comment-ctrl"><ul id="comment-list-6af7b5bbf0778" class="comment-list"><li class="first"></li></ul><div id="comment-pagination-6af7b5bbf0778" class="comment-pagination"></div><div class="comment-area"><div class="db"><textarea name="content" rows="2" id="dlg-content-6af7b5bbf0778" aria-label="Adicionar um comentário..." cols="20"></textarea></div><div class="fd" id="comment-action-6af7b5bbf0778"><a id="comment-action-post-6af7b5bbf0778" href="#">Salvar comentário</a><span> | </span><a id="comment-action-cancel-6af7b5bbf0778" href="#">Cancelar</a></div></div><div class="clearer"></div></div></div></div></div></td>
-</tr>
-</tbody>
-</table>
-</div></div></div></div>
+</div></div>
                         
                         
 
