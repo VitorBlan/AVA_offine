@@ -95,6 +95,10 @@ AVA_offline/
 - Enviar tarefas, responder questionários e postar em fóruns.
 - Links que apontam para sites externos continuam precisando de internet.
 
+## Camada visual Fluent 2
+
+A [integração Fluent 2](fluent2/README.md) pode ser aplicada após cada exportação do REA.
+
 ## Aviso sobre o conteúdo
 
 - Todo o conteúdo (textos, slides, listas, estrutura das páginas) **pertence à instituição de ensino e aos respectivos professores**. Este repositório só reorganiza esse material como cópia estática, **sem alterar o conteúdo e sem fins comerciais**.

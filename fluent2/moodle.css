@@ -1,0 +1,163 @@
+/* Componentes Moodle com os tokens de tokens.css. */
+body.ava-offline{font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300);color:var(--colorNeutralForeground1);background:var(--colorNeutralBackground2)}
+.ava-offline #page,.ava-offline #page-content,.ava-offline #region-main-box,.ava-offline #region-main{background:var(--colorNeutralBackground1)!important;color:var(--colorNeutralForeground1)!important}
+.ava-offline .navbar,.ava-offline #page-footer,.ava-offline .drawer,.ava-offline .dropdown-menu,.ava-offline .popover,.ava-offline .modal-content,.ava-offline .dashboard-card,.ava-offline .card-footer,.ava-offline .card{background-color:var(--colorNeutralBackground1)!important;color:var(--colorNeutralForeground1)!important;border-color:var(--colorNeutralStroke1)!important}
+.ava-offline #page .bg-white,.ava-offline .drawer.bg-white,.ava-offline .drawer .bg-white,.ava-offline #page-footer.bg-white{background-color:var(--colorNeutralBackground1)!important;color:var(--colorNeutralForeground1)}
+.ava-offline #page .bg-light,.ava-offline .drawer .bg-light{background-color:var(--colorNeutralBackground2)!important;color:var(--colorNeutralForeground1)}
+.ava-offline #page .text-body,.ava-offline .drawer .text-body{color:var(--colorNeutralForeground1)!important}
+.ava-offline:not(.ava-familia-pagina):not(.ava-familia-conteudo) #page :is(h1,h2,h3,h4,h5,h6),.ava-offline #page-footer :is(h1,h2),.ava-offline .drawer :is(h2,h3){color:var(--colorNeutralForeground1)!important}
+.ava-offline #page .text-muted,.ava-offline #page .text-secondary{color:var(--colorNeutralForeground2)!important}
+.ava-offline .navbar .nav-link,.ava-offline #page .dashboard-card .coursename,.ava-offline #page .dashboard-card .coursename a,.ava-offline #page-footer a{color:var(--colorBrandForegroundLink)!important}
+.ava-offline .dropdown-menu .dropdown-item{color:var(--colorNeutralForeground1)!important;background:var(--colorNeutralBackground1)!important}
+.ava-offline .dropdown-menu .dropdown-item:hover,.ava-offline .dropdown-menu .dropdown-item:focus{color:var(--colorNeutralForeground1)!important;background:var(--colorNeutralBackground1Hover)!important}
+.ava-offline .btn,.ava-offline .form-control,.ava-offline .custom-select{font-family:var(--fontFamilyBase);border-radius:var(--borderRadiusMedium);border-color:var(--colorNeutralStroke1)}
+.ava-offline .btn:not(.btn-primary),.ava-offline .form-control,.ava-offline .custom-select{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1)}
+.ava-offline .btn:not(.btn-primary):hover{background-color:var(--colorNeutralBackground1Hover);color:var(--colorNeutralForeground1)}
+.ava-offline .btn-primary{background:var(--colorBrandBackground);color:var(--colorNeutralForegroundOnBrand);border-color:var(--colorBrandBackground)}
+.ava-offline .btn-primary:hover,.ava-offline .btn-primary:active{background:var(--colorBrandBackgroundHover);color:var(--colorNeutralForegroundOnBrand)}
+.ava-offline :focus-visible{outline:2px solid var(--colorStrokeFocus2)!important;outline-offset:2px}
+.ava-offline .ava-theme-button{font:600 14px/20px var(--fontFamilyBase);background:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);border:1px solid var(--colorNeutralStroke1);border-radius:var(--borderRadiusMedium);padding:5px 12px;cursor:pointer;margin:4px 8px;white-space:nowrap}
+.ava-offline .ava-theme-button:hover{background:var(--colorNeutralBackground1Hover)}
+.ava-offline .navbar .logo{max-height:44px;width:auto}.ava-offline .dashboard-card-deck .dashboard-card .dashboard-card-img{height:6.3rem}
+@media(min-width:1200px){.ava-offline .dashboard-card-deck:not(.fixed-width-cards) .dashboard-card{width:calc(20% - .5rem)}}
+/* Superfície da moldura e categorias com cor fixa na folha legada. */
+.ava-offline #topofscroll.main-inner{background-color:var(--colorNeutralBackground1)!important;color:var(--colorNeutralForeground1)}
+.ava-offline #page .dashboard-card .categoryname{color:var(--colorNeutralForeground2)!important}
+.ava-offline a.sr-only-focusable:focus{color:var(--colorBrandForegroundLink)!important;background:var(--colorNeutralBackground1)!important}
+.ava-offline .ava-theme-button:focus{outline:2px solid var(--colorStrokeFocus2)!important;outline-offset:2px!important}
+.ava-offline .navbar .nav-link.active,.ava-offline .navbar .nav-link[aria-current=page]{color:var(--colorBrandForegroundLink)!important;border-bottom-color:var(--colorBrandForegroundLink)!important}
+.ava-offline #page .dashboard-card .fa-star{color:var(--colorBrandForegroundLink)!important}
+.ava-offline #page .form-control::placeholder{color:var(--colorNeutralForeground3);opacity:1}
+/* botão compacto e recalibração da área flexível do menu. */
+.ava-offline .navbar .primary-navigation{min-width:0;flex:1 1 auto}
+/* Em páginas Moodle móveis, o layout viewport pode exceder o visual viewport por causa de tabelas extensas. */
+.ava-offline .navbar.fixed-top{width:var(--ava-client-width,100%);max-width:var(--ava-client-width,100%);box-sizing:border-box}
+.ava-offline .popover-region-container{max-width:var(--ava-client-width,100%);box-sizing:border-box}
+@media(max-width:480px){
+ .ava-offline .navbar{min-height:52px}
+ .ava-offline .navbar:not(.fixed-top):not(.sticky-top){position:relative}
+ .ava-offline .navbar .ava-theme-button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;min-width:44px;height:44px;padding:0;gap:0}
+ .ava-offline .navbar .ava-theme-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .ava-offline .navbar #usernavigation{margin-right:52px}
+}
+
+.ava-offline .navbar #usernavigation{flex:0 0 auto}
+.ava-offline .ava-theme-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;flex:0 0 auto}
+.ava-offline .ava-theme-icon{display:block;width:24px;height:24px;flex:0 0 24px;fill:currentColor}
+@media(max-width:1199px){.ava-offline .ava-theme-button{width:44px;padding:0;margin-inline:4px}.ava-offline .ava-theme-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+/* ícones de controles da interface, inclusive pseudoelementos Font Awesome. */
+.ava-offline #page .btn-icon .fa,.ava-offline #page .btn-icon .icon,.ava-offline #page-footer .btn-footer-popover .fa,.ava-offline #back-to-top .fa{color:var(--colorNeutralForeground1)!important}
+.ava-offline #page .btn-icon .fa::before,.ava-offline #page-footer .btn-footer-popover .fa::before,.ava-offline #back-to-top .fa::before{color:inherit}
+.ava-offline #page .btn-icon svg,.ava-offline #page-footer .btn-footer-popover svg{fill:currentColor;stroke:currentColor}
+.ava-offline #page-footer .btn-footer-popover,.ava-offline #back-to-top{color:var(--colorNeutralForeground1)!important;background:var(--colorNeutralBackground1)!important;border:1px solid var(--colorNeutralStroke1)!important}
+.ava-offline #page-footer .btn-footer-popover:hover,.ava-offline #back-to-top:hover{background:var(--colorNeutralBackground1Hover)!important}
+.ava-offline .navbar .popover-region-toggle .fa,.ava-offline .navbar .navbar-toggler .fa{color:var(--colorNeutralForeground1)!important}
+/* Link de salto deve continuar legível quando exposto pelo foco. */
+body.ava-offline a.sr-only-focusable:focus,body.ava-offline a.sr-only-focusable:focus-visible{color:var(--colorBrandForegroundLink)!important;background-color:var(--colorNeutralBackground1)!important;transition:none!important;z-index:1100}
+/* Cores legadas herdadas por links de imagem, perfil e ícones da interface. */
+.ava-offline .navbar .navbar-brand,.ava-offline .navbar .usermenu .dropdown-toggle{color:var(--colorNeutralForeground1)!important}
+.ava-offline #page .dashboard-card a:not(.coursename),.ava-offline #page .btn-icon.btn-link{color:var(--colorNeutralForeground1)!important}
+.ava-offline #page .dashboard-card .text-primary{color:var(--colorBrandForegroundLink)!important}
+/* Estados dos botões de ícone, sem transição de contraste herdada. */
+.ava-offline #page .btn-icon,.ava-offline #page-footer .btn-footer-popover,.ava-offline #back-to-top{transition:none}
+.ava-offline #page .btn-icon:hover,.ava-offline #page-footer .btn-footer-popover:hover,.ava-offline #back-to-top:hover{background-color:var(--colorNeutralBackground1Hover)!important}
+.ava-offline #page .btn-icon:active,.ava-offline #page-footer .btn-footer-popover:active,.ava-offline #back-to-top:active{background-color:var(--colorNeutralBackground2)!important}
+.ava-offline #page .btn-icon:focus,.ava-offline #page-footer .btn-footer-popover:focus,.ava-offline #back-to-top:focus{outline:2px solid var(--colorStrokeFocus2)!important;outline-offset:2px!important}
+/* Componentes da página inicial e do painel. */
+.ava-familia-inicio #region-main .block a,.ava-familia-inicio #region-main .course_category_tree a,.ava-familia-inicio #region-main .activityname a,.ava-familia-inicio #region-main .collapsible-actions a,.ava-familia-inicio #page .skip-block{color:var(--colorBrandForegroundLink)!important}
+.ava-familia-inicio #region-main .activity-altcontent{color:#242424}
+.ava-familia-painel #region-main .calendar-controls a,.ava-familia-painel #region-main .calendar-controls .arrow,.ava-familia-painel #region-main .calendar-controls .arrow_text,.ava-familia-painel #region-main .calendar a,.ava-familia-painel #region-main .timeline-event-list-item a,.ava-familia-painel #region-main .timeline-event-list-item .eventname,.ava-familia-painel #region-main .timeline-event-list-item .day-number,.ava-familia-painel #region-main .footer-link a{color:var(--colorBrandForegroundLink)!important}
+.ava-familia-painel #region-main .timeline-event-list-item{background:var(--colorNeutralBackground1)!important;color:var(--colorNeutralForeground1)!important;border-color:var(--colorNeutralStroke1)!important}
+.ava-familia-painel #region-main .list-group-item-action.btn-outline-secondary{color:var(--colorNeutralForeground2)!important}
+.ava-familia-inicio #region-main a:not([style]){color:var(--colorBrandForegroundLink)!important}
+.ava-familia-painel #region-main .day-number,.ava-familia-painel #region-main .eventname{color:var(--colorBrandForegroundLink)!important}
+.ava-familia-painel #region-main .pagination .page-link{background:var(--colorNeutralBackground1)!important;color:var(--colorBrandForegroundLink)!important;border-color:var(--colorNeutralStroke1)!important}
+.ava-familia-painel #region-main .pagination .page-link .fa{color:inherit!important}
+.ava-familia-painel #region-main .pagination .page-link:hover{background:var(--colorNeutralBackground1Hover)!important}
+.ava-familia-painel #region-main .pagination .page-link:focus{outline:2px solid var(--colorStrokeFocus2)!important;outline-offset:2px}
+/* Índice e componentes de disciplinas. */
+.ava-familia-curso .courseindex,.ava-familia-curso .courseindex .courseindex-item{color:var(--colorNeutralForeground1)}
+.ava-familia-curso .courseindex .courseindex-link,.ava-familia-curso .courseindex .courseindex-section-title a,.ava-familia-curso .courseindex .courseindex-chevron{color:var(--colorNeutralForeground1)!important}
+.ava-familia-curso .courseindex .courseindex-item.pageitem{background:var(--colorNeutralBackground1Hover)!important;color:var(--colorNeutralForeground1)!important}
+.ava-familia-curso .courseindex .courseindex-item.pageitem a.courseindex-link{color:var(--colorNeutralForeground1)!important}
+.ava-familia-curso #region-main .course-content-item,.ava-familia-curso #region-main .activity-item{background:var(--colorNeutralBackground1)!important;color:var(--colorNeutralForeground1);border-color:var(--colorNeutralStroke1)!important}
+.ava-familia-curso #region-main .activityname .aalink,.ava-familia-curso #region-main .activityname .instancename,.ava-familia-curso #region-main .sectionname a,.ava-familia-curso #region-main .collapsible-actions a{color:var(--colorBrandForegroundLink)!important}
+.ava-familia-curso #region-main .section-collapsemenu,.ava-familia-curso #region-main .collapseall{color:var(--colorBrandForegroundLink)!important}
+.ava-familia-curso #region-main .activity-altcontent{color:#242424}
+.ava-familia-curso #page .secondary-navigation,.ava-familia-curso #page .secondary-navigation .moremenu,.ava-familia-curso #page .secondary-navigation .moremenu .nav{background-color:var(--colorNeutralBackground1)!important;color:var(--colorNeutralForeground1);border-color:var(--colorNeutralStroke1)!important}
+.ava-familia-curso #page .secondary-navigation .nav-link{color:var(--colorNeutralForeground2)!important}
+.ava-familia-curso #page .secondary-navigation .nav-link.active{color:var(--colorBrandForegroundLink)!important;border-bottom-color:var(--colorBrandForegroundLink)!important}
+.ava-familia-curso #region-main .activity-count{color:var(--colorNeutralForeground2)!important}
+.ava-familia-curso #page .breadcrumb a,.ava-familia-curso #region-main .summarytext a:not([style]){color:var(--colorBrandForegroundLink)!important}
+/* Banco: a cópia contém conteúdo de autoria com cores explícitas para fundo claro. */
+.ava-familia-banco #region-main .activity-altcontent.contentwithoutlink{background-color:#fff;color:#242424}
+.ava-familia-banco #region-main .activity-altcontent.contentwithoutlink .description-inner{min-width:0}
+.ava-familia-banco #region-main .activity-altcontent.contentwithoutlink .no-overflow{max-width:100%;overflow-x:auto}
+.ava-familia-banco #region-main .activity-altcontent.contentwithoutlink code:not([style]){color:#242424}
+.ava-familia-banco #region-main .activity-altcontent.contentwithoutlink :is(h1,h2,h3,h4,h5,h6):not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]){color:#242424!important}
+/* Atividade: barra informativa; não ativa nenhuma forma de entrega. */
+.ava-familia-atividade #region-main .ava-message{background:var(--colorNeutralBackground3);color:var(--colorNeutralForeground1);border:1px solid var(--colorNeutralStroke1);border-radius:var(--borderRadiusMedium);padding:12px 16px;margin:16px 0;font:14px/20px var(--fontFamilyBase)}
+.ava-familia-atividade #region-main .ava-message strong{display:block;font-weight:600;margin-bottom:4px}
+.ava-familia-atividade #region-main .ava-message p{margin:0 0 8px}.ava-familia-atividade #region-main .ava-message p:last-child{margin:0}
+/* A moldura legada do cabeçalho de atividades conserva fundo cinza; neutraliza a herança branca sem reestilizar cores inline do material. */
+.ava-familia-atividade #region-main .activity-header{background-color:var(--colorNeutralBackground2)!important;color:var(--colorNeutralForeground1)!important;border:1px solid var(--colorNeutralStroke1)}
+/* O índice é navegação do AVA e aparece também nas páginas internas, independentemente da família do conteúdo. */
+.ava-offline .courseindex .courseindex-item .courseindex-link,.ava-offline .courseindex .courseindex-item .courseindex-chevron,.ava-offline .courseindex .courseindex-section-title a{color:var(--colorNeutralForeground1)!important}
+.ava-offline .courseindex .courseindex-item.pageitem{background-color:var(--colorNeutralBackground1Hover)!important;color:var(--colorNeutralForeground1)!important}
+.ava-offline .courseindex .courseindex-item.pageitem a.courseindex-link{color:var(--colorNeutralForeground1)!important}
+/* Links sem estilo autoral explícito e código inline seguem tokens semânticos nas superfícies Moodle. */
+.ava-familia-pagina #region-main a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active),.ava-familia-atividade #region-main a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active){color:var(--colorBrandForegroundLink)!important}
+.ava-familia-pagina #region-main a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active):hover,.ava-familia-pagina #region-main a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active):focus,.ava-familia-atividade #region-main a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active):hover,.ava-familia-atividade #region-main a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active):focus{color:var(--colorBrandForegroundLink)!important;text-decoration:underline}
+.ava-offline #page .breadcrumb a{color:var(--colorBrandForegroundLink)!important}
+.ava-offline #region-main .list-group-item.active a{color:var(--colorNeutralForegroundOnBrand)!important}
+.ava-offline:not(.ava-familia-pagina):not(.ava-familia-conteudo):not(.ava-familia-atividade) #region-main code:not([class]):not([style]){color:var(--colorNeutralForeground1)!important;background-color:var(--colorNeutralBackground3)}
+.ava-offline:not(.ava-familia-pagina):not(.ava-familia-conteudo):not(.ava-familia-atividade) #region-main pre:not([style]){color:var(--colorNeutralForeground1)!important;background-color:var(--colorNeutralBackground3)!important;max-width:100%;overflow:auto}
+/* Listas de fórum têm colunas maiores que o viewport intermediário; a tabela mantém o DOM e ganha rolagem local. */
+.ava-familia-pagina #region-main .ava-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.ava-familia-pagina #region-main .ava-table-scroll table.discussion-list{display:table!important;width:100%;max-width:none;overflow:visible}
+.ava-familia-pagina #region-main .ava-table-scroll:focus-visible{outline:2px solid var(--colorStrokeFocus2);outline-offset:2px}
+@media(max-width:576px){
+ .ava-familia-pagina #region-main [data-content="forum-discussion"]>.d-flex.flex-row.mb-1{flex-wrap:wrap;gap:8px;max-width:100%}
+ .ava-familia-pagina #region-main [data-content="forum-discussion"]>.d-flex.flex-row.mb-1>*{min-width:0;max-width:100%}
+ .ava-familia-pagina #region-main [data-content="forum-discussion"] select.singleselect{max-width:100%}
+ .ava-familia-pagina #region-main [data-container="discussion-tools"]{margin-left:0!important}
+}
+.ava-offline #region-main .urlworkaround{max-width:100%;overflow-wrap:anywhere}.ava-offline #region-main .urlworkaround a{overflow-wrap:anywhere;word-break:break-word}
+.ava-offline #region-main .description-inner{min-width:0;max-width:100%;box-sizing:border-box}
+.ava-offline #region-main .no-overflow{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.ava-offline #region-main .btn-link:not(.active){color:var(--colorBrandForegroundLink)!important}
+.ava-offline #region-main .btn:not(.btn-primary):not(.active){color:var(--colorNeutralForeground1)!important}
+.ava-offline #region-main .list-group-item.active .btn{color:var(--colorNeutralForegroundOnBrand)!important}
+.ava-offline #region-main .list-group-item.active.btn,.ava-offline #region-main .list-group-item.active.btn-link{color:var(--colorNeutralForegroundOnBrand)!important}
+.ava-offline #region-main .list-group-item.active{background-color:var(--colorBrandBackground)!important;border-color:var(--colorBrandBackground)!important;color:var(--colorNeutralForegroundOnBrand)!important}
+.ava-offline #region-main .list-group-item.active .btn:not(.btn-primary):not(.active){color:var(--colorNeutralForegroundOnBrand)!important}
+.ava-familia-pagina #region-main .discussion-list :not(a){color:var(--colorNeutralForeground1)!important}
+.ava-familia-pagina #region-main .noreviewmessage{color:var(--colorNeutralForeground2)!important}
+/* Conteúdo pedagógico capturado em superfícies Moodle claras mantém esse plano de fundo no tema escuro. */
+.ava-familia-pagina #region-main .activity-altcontent.contentwithoutlink:not([style*="background" i]){background-color:#fff!important;color:#242424!important}
+.ava-familia-pagina #region-main .activity-altcontent.course-description-item:not([style*="background" i]){background-color:#f8f9fa!important;color:#242424!important}
+.ava-familia-pagina #region-main .activity-altcontent .text-white:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]){color:#242424!important}
+.ava-familia-pagina #region-main .activity-altcontent a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active){color:var(--avaColorBrandForegroundLinkOnLightSurface)!important}
+/* Páginas HTML de conteúdo têm um contêiner Moodle, mas o corpo é material autoral e permanece em superfície clara. */
+.ava-familia-conteudo #region-main .activity-description .no-overflow:not([style*="background" i]){background-color:#fff!important;color:#242424!important}
+.ava-familia-conteudo #region-main .generalbox:not([style*="background" i]){background-color:#fff!important;color:#242424!important}
+.ava-familia-conteudo #region-main .activity-description .no-overflow a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]){color:var(--avaColorBrandForegroundLinkOnLightSurface)!important}
+.ava-familia-pagina.ava-familia-conteudo #region-main .generalbox .no-overflow a:not([style^="color:" i]):not([style^=" color:" i]):not([style*=";color:" i]):not([style*="; color:" i]):not(.btn):not(.active){color:var(--avaColorBrandForegroundLinkOnLightSurface)!important}
+/* A navegação entre atividades usa controles Fluent neutros, sem o fundo vermelho herdado do Moodle. */
+.ava-offline #region-main .activity-navigation a.btn-link{background-color:var(--colorNeutralBackground1)!important;color:var(--colorBrandForegroundLink)!important;border:1px solid var(--colorNeutralStroke1)!important}
+.ava-offline #region-main .activity-navigation a.btn-link:hover,.ava-offline #region-main .activity-navigation a.btn-link:focus{background-color:var(--colorNeutralBackground1Hover)!important}
+/* Moldura de atividade do Moodle também aparece em páginas de fórum, URL e recurso. */
+.ava-familia-pagina #region-main .activity-header{background-color:var(--colorNeutralBackground2)!important;color:var(--colorNeutralForeground1)!important;border:1px solid var(--colorNeutralStroke1)}
+.ava-familia-pagina #region-main .activity-header :is(h1,h2,h3,h4,h5,h6,.activityname){color:var(--colorNeutralForeground1)!important}
+/* Tabelas sem cores inline são superfícies de interface; estilos explicitamente definidos pelo professor permanecem intactos. */
+.ava-familia-pagina #region-main table.generaltable:not([style]),.ava-familia-pagina #region-main table.generaltable:not([style]) th,.ava-familia-pagina #region-main table.generaltable:not([style]) td{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);border-color:var(--colorNeutralStroke1)}
+
+/* Em material de aula, preserva as cores semânticas verde/amarelo e corrige apenas o texto branco de baixo contraste. */
+.ava-familia-conteudo #region-main .generalbox span[style*="#4caf50" i],.ava-familia-conteudo #region-main .generalbox span[style*="#d4b106" i]{color:#242424!important}
+/* Inline code Moodle sem estilo é uma superfície de código própria; em conteúdo autoral claro, combina foreground escuro e fundo neutro claro nos dois temas. */
+.ava-familia-pagina #region-main .activity-altcontent code:not([style]),.ava-familia-conteudo #region-main .generalbox code:not([style]),.ava-familia-atividade #region-main .activity-altcontent code:not([style]){color:#242424!important;background-color:#f5f5f5!important}
+/* Atividades informativas: instruções preservadas usam .activity-description; blocos não autorais seguem os tokens e cores inline explícitas permanecem prioritárias. */
+.ava-familia-atividade #region-main .activity-description pre:not([style]){color:var(--colorNeutralForeground1)!important;background-color:var(--colorNeutralBackground3)!important;max-width:100%;overflow:auto}
+.ava-familia-atividade #region-main .activity-description code:not([style]){color:#242424!important;background-color:#f5f5f5!important}
+.ava-familia-atividade #region-main .activity-description code[style*="#f0f0f0" i]{color:#242424}
+.ava-familia-conteudo #region-main .generalbox code[style*="#f0f0f0" i]{color:#242424}
