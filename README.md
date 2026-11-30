@@ -97,7 +97,7 @@ AVA_offline/
 
 ## Camada visual Fluent 2
 
-A [integração Fluent 2](fluent2/README.md) pode ser aplicada após cada exportação do REA.
+A [camada Fluent 2](fluent2/README.md) oferece temas claro e escuro. O GitHub Actions reaplica a personalização após as atualizações em `main`, quando habilitado e autorizado a publicar. A aplicação continua acessível offline pelo arquivo `Abrir AVA.html`.
 
 ## Aviso sobre o conteúdo
 
