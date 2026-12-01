@@ -137,3 +137,11 @@
   }, true);
   document.addEventListener('submit', function (e) { e.preventDefault(); }, true);
 })();
+/* Janela de notificações (arquivo separado). */
+(function () {
+  var atual = document.currentScript;
+  if (!atual) return;
+  var s = document.createElement('script');
+  s.src = new URL('notificacoes.js', atual.src).href;
+  document.head.appendChild(s);
+})();
