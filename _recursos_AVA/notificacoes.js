@@ -3,7 +3,7 @@
   'use strict';
   var NOTIFICACOES = [
     { id: 2710716, t: 'Você enviou sua tarefa para Avaliação prática de Redes de Computadores',
-      quando: '2026-11-27T22:50:00', aproximado: true, lida: true, url: null },
+      quando: '2026-11-27T22:43:00', aproximado: true, lida: true, url: 'RedesDeComputadores_offline/paginas/assign_199470.html' },
     { id: 2701690, t: 'Você enviou sua tarefa para Atividade ES-04 — UML',
       quando: '2026-11-04T19:02:00', lida: true, url: 'EngenhariaDeSoftware_offline/paginas/assign_198908.html' }
   ];

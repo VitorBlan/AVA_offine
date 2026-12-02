@@ -1,4 +1,4 @@
-/* Datas do calendário: AVA (consulta de 30/11/2026) e vencimentos das páginas copiadas. */
+/* Datas do calendário: AVA (consulta de 01/12/2026) e vencimentos das páginas copiadas. */
 window.AVA_CALENDARIO={cursos:{"6262":"Sistemas Operacionais","6263":"Engenharia de Software","6264":"Banco de Dados II","6265":"Linguagens de Programação","6266":"Redes de Computadores","6267":"Fábrica de Software I"},
 eventos:[
 {"c":6264,"d":"2025-10-10","h":"00:00","t":"DCL está marcado(a) para esta data","tipo":"due","url":"BancoDeDadosII_offline/paginas/assign_193955.html"},
@@ -27,5 +27,8 @@ eventos:[
 {"c":6264,"d":"2026-11-30","h":"19:00","t":"Início de Prova - Banco não Relacional Valendo 40 pontos","tipo":"open","url":"BancoDeDadosII_offline/paginas/quiz_193895.html"},
 {"c":6264,"d":"2026-11-30","h":"20:40","t":"Término de Prova - Banco não Relacional Valendo 40 pontos","tipo":"close","url":"BancoDeDadosII_offline/paginas/quiz_193895.html"},
 {"c":6264,"d":"2026-12-02","h":"00:00","t":"Trabalho Disciplina Erick está marcado(a) para esta data","tipo":"due","url":"BancoDeDadosII_offline/paginas/assign_199489.html"},
-{"c":6264,"d":"2026-12-03","h":"22:00","t":"Envie aqui o trabalho está marcado(a) para esta data","tipo":"due","url":"BancoDeDadosII_offline/paginas/assign_199431.html"}
+{"c":6264,"d":"2026-12-03","h":"22:00","t":"Envie aqui o trabalho está marcado(a) para esta data","tipo":"due","url":"BancoDeDadosII_offline/paginas/assign_199431.html"},
+{"c":6266,"d":"2026-11-27","h":"22:35","t":"Avaliação prática de Redes de Computadores está marcado(a) para esta data","tipo":"due","url":"RedesDeComputadores_offline/paginas/assign_199470.html"},
+{"c":6267,"d":"2026-12-02","h":"15:50","t":"Milestone 3 está marcado(a) para esta data","tipo":"due","url":"FabricaDeSoftwareI_offline/paginas/assign_199548.html"},
+{"c":6263,"d":"2026-12-11","h":"23:59","t":"Atividade ES-06 — Metodologias ágeis está marcado(a) para esta data","tipo":"due","url":"EngenhariaDeSoftware_offline/paginas/assign_199526.html"}
 ]};
